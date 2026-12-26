@@ -30,7 +30,7 @@ input,select{width:100%;background:var(--card);color:var(--text);border:1px soli
 input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,197,24,.15)}
 .row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
 main{max-width:920px;margin:auto;padding:16px 16px 44px;display:grid;gap:12px}
-.card{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.32);overflow:hidden}
+.card{content-visibility:auto;contain-intrinsic-size:auto 190px;position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.32);overflow:hidden}
 .card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
 .card.seen{border-color:rgba(53,178,111,.65)}
 .card.seen::before{background:var(--seen)}
@@ -101,6 +101,7 @@ footer{max-width:920px;margin:auto;padding:0 16px 34px;color:var(--muted);font-s
 <button class="primary addbtn" id="addOpen"></button>
 </div></div>
 <main id="list"></main>
+<div style="max-width:920px;margin:auto;padding:0 16px"><button id="more" class="addbtn" style="display:none;width:100%"></button></div>
 <footer>این فهرست به‌صورت خودکار به‌روزرسانی می‌شود. «دیده‌ام»، حذف و افزودن فقط در مرورگر همین دستگاه ذخیره می‌شوند و بین دستگاه‌ها همگام نیستند؛ عنوان حذف‌شده با به‌روزرسانی فهرست هم برنمی‌گردد.</footer>
 
 <div class="modal" id="delModal"><div class="sheet">
@@ -161,47 +162,90 @@ function typeIcon(t){return t==='film'?ICONS.film:t==='series'?ICONS.tv:ICONS.he
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let toastTimer;
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
-function render(){
- const titles=allTitles();
- const q=$('q').value.trim().toLowerCase(),ty=$('type').value,sn=$('seen').value,rt=$('rated').value,so=$('sort').value;
- let items=titles.filter(t=>{
+let catalog=[],filtered=[],shown=60,statEls=null;
+function normalize(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function rebuildCatalog(){
+ catalog=allTitles();
+ catalog.forEach(t=>{t._k=keyOf(t);t._s=normalize((t.title||'')+' '+(t.altTitle||'')+' '+(t.year||''))});
+ statEls=null;
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function iconSpan(name){const e=el('span');e.innerHTML=ICONS[name];return e.firstChild}
+function posterEl(t){
+ if(!t.poster){const f=el('div','poster-fallback');f.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'));return f}
+ const img=el('img','poster');img.loading='lazy';img.decoding='async';img.alt='';img.src=t.poster;
+ img.addEventListener('error',()=>{const f=el('div','poster-fallback');f.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'));img.replaceWith(f)},{once:true});
+ return img;
+}
+function buildCard(t){
+ const isSeen=!!(seen[t._k]||seen[t.id]);
+ const card=el('article','card'+(isSeen?' seen':''));card.dataset.key=t._k;
+ const top=el('div','top');top.append(posterEl(t));
+ const body=el('div','cardbody'),head=el('div','cardhead'),tw=el('div');
+ tw.append(el('div','title',t.title||''));
+ if(t.altTitle)tw.append(el('div','alt',t.altTitle));
+ const meta=el('div','meta');
+ const rc=el('span','chip'+(t.rating?' rating':''));rc.append(iconSpan('star'),document.createTextNode(t.rating?Number(t.rating).toFixed(1):'بدون نمره'));meta.append(rc);
+ if(t.year){const yc=el('span','chip');yc.append(iconSpan('calendar'),document.createTextNode(String(t.year)));meta.append(yc)}
+ const tc=el('span','chip type-'+(t.type||'unknown'));tc.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'),document.createTextNode(typeFa(t.type)));meta.append(tc);
+ head.append(tw,meta);body.append(head);
+ const act=el('div','actions');
+ const seenBtn=el('button',isSeen?'on':'');seenBtn.dataset.act='seen';seenBtn.dataset.key=t._k;
+ seenBtn.append(iconSpan(isSeen?'check':'eye'),document.createTextNode('دیده‌ام'));act.append(seenBtn);
+ if(t.imdbId){const a=el('a','btn');a.target='_blank';a.rel='noopener';a.href='https://www.imdb.com/title/'+encodeURIComponent(t.imdbId)+'/';a.append(iconSpan('star'),document.createTextNode('IMDb'));act.append(a)}
+ (t.links||[]).forEach((l,i)=>{const a=el('a','btn');a.target='_blank';a.rel='noopener';a.href=l;a.append(iconSpan('link'),document.createTextNode('پست منبع'+(t.links.length>1?' '+fa(i+1):'')));act.append(a)});
+ const del=el('button','del');del.dataset.act='del';del.dataset.key=t._k;del.append(iconSpan('trash'),document.createTextNode('حذف'));act.append(del);
+ body.append(act);top.append(body);card.append(top);
+ return card;
+}
+function updateStats(){
+ const seenCount=catalog.filter(t=>seen[t._k]||seen[t.id]).length;
+ if(!statEls){
+  const defs=[['chart',catalog.length,'مجموع عنوان'],['film',catalog.filter(t=>t.type==='film').length,'فیلم'],['tv',catalog.filter(t=>t.type==='series').length,'سریال'],['eye','','دیده‌ام'],['search','','در حال نمایش']];
+  $('stats').replaceChildren(...defs.map(([ic,val,label])=>{
+   const d=el('div','stat');d.append(iconSpan(ic));
+   const w=el('div'),b=el('b',null,val===''? '' : fa(val));w.append(b,el('span',null,label));d.append(w);d._b=b;return d}));
+  statEls=[...$('stats').children];
+ }
+ statEls[3]._b.textContent=fa(seenCount)+' از '+fa(catalog.length);
+ statEls[4]._b.textContent=fa(filtered.length);
+ $('progress').style.width=(catalog.length?seenCount/catalog.length*100:0)+'%';
+}
+function render(keepShown){
+ const q=normalize($('q').value),ty=$('type').value,sn=$('seen').value,rt=$('rated').value,so=$('sort').value;
+ const words=q?q.split(' '):[];
+ filtered=catalog.filter(t=>{
   if(ty&&t.type!==ty)return false;
   if(rt&&!t.rating)return false;
-  if(sn==='seen'&&!seen[keyOf(t)]&&!seen[t.id])return false;
-  if(sn==='unseen'&&(seen[keyOf(t)]||seen[t.id]))return false;
-  if(q&&!((t.title||'')+' '+(t.altTitle||'')).toLowerCase().includes(q))return false;
-  return true});
- items.sort((a,b)=>so==='rating'?((b.rating||0)-(a.rating||0)):so==='year'?((b.year||0)-(a.year||0)):(a.title||'').localeCompare(b.title||''));
- const seenCount=titles.filter(t=>seen[keyOf(t)]||seen[t.id]).length;
- $('stats').innerHTML=
-  '<div class="stat">'+ICONS.chart+'<div><b>'+fa(titles.length)+'</b><span>مجموع عنوان</span></div></div>'+
-  '<div class="stat">'+ICONS.film+'<div><b>'+fa(titles.filter(t=>t.type==='film').length)+'</b><span>فیلم</span></div></div>'+
-  '<div class="stat">'+ICONS.tv+'<div><b>'+fa(titles.filter(t=>t.type==='series').length)+'</b><span>سریال</span></div></div>'+
-  '<div class="stat">'+ICONS.eye+'<div><b>'+fa(seenCount)+' از '+fa(titles.length)+'</b><span>دیده‌ام</span></div></div>'+
-  '<div class="stat">'+ICONS.search+'<div><b>'+fa(items.length)+'</b><span>در حال نمایش</span></div></div>';
- $('progress').style.width=(titles.length?seenCount/titles.length*100:0)+'%';
- $('list').innerHTML=items.length?items.map(t=>{
-  const k=keyOf(t),isSeen=!!(seen[k]||seen[t.id]);
-  const imdb=t.imdbId?'<a class="btn" target="_blank" rel="noopener" href="https://www.imdb.com/title/'+encodeURIComponent(t.imdbId)+'/">'+ICONS.star+'IMDb</a>':'';
-  const src=(t.links||[]).map((l,i)=>'<a class="btn" target="_blank" rel="noopener" href="'+escapeHtml(l)+'">'+ICONS.link+'پست منبع'+(t.links.length>1?' '+fa(i+1):'')+'</a>').join('');
-  const poster=t.poster?'<img class="poster" loading="lazy" alt="" src="'+escapeHtml(t.poster)+'" onerror="this.outerHTML=\'<div class=&quot;poster-fallback&quot;>'+typeIcon(t.type)+'</div>\'">':'<div class="poster-fallback">'+typeIcon(t.type)+'</div>';
-  return '<article class="card'+(isSeen?' seen':'')+'"><div class="top">'+poster+'<div class="cardbody"><div class="cardhead"><div><div class="title">'+escapeHtml(t.title)+'</div>'+
-   (t.altTitle?'<div class="alt">'+escapeHtml(t.altTitle)+'</div>':'')+'</div>'+
-   '<div class="meta">'+(t.rating?'<span class="chip rating">'+ICONS.star+Number(t.rating).toFixed(1)+'</span>':'<span class="chip">'+ICONS.star+'بدون نمره</span>')+
-   (t.year?'<span class="chip">'+ICONS.calendar+escapeHtml(t.year)+'</span>':'')+
-   '<span class="chip type-'+escapeHtml(t.type||'unknown')+'">'+typeIcon(t.type)+typeFa(t.type)+'</span></div></div>'+
-   '<div class="actions"><button class="'+(isSeen?'on':'')+'" data-act="seen" data-key="'+escapeHtml(k)+'">'+(isSeen?ICONS.check+'دیده‌ام':ICONS.eye+'دیده‌ام')+'</button>'+imdb+src+
-   '<button class="del" data-act="del" data-key="'+escapeHtml(k)+'">'+ICONS.trash+'حذف</button></div></div></div></article>'}).join('')
-  :'<div class="empty">چیزی پیدا نشد.</div>';
+  const isSeen=!!(seen[t._k]||seen[t.id]);
+  if(sn==='seen'&&!isSeen)return false;
+  if(sn==='unseen'&&isSeen)return false;
+  return words.every(w=>t._s.includes(w))});
+ filtered.sort((a,b)=>so==='rating'?((b.rating||0)-(a.rating||0)):so==='year'?((b.year||0)-(a.year||0)):(a.title||'').localeCompare(b.title||''));
+ if(!keepShown)shown=60;
+ const frag=document.createDocumentFragment();
+ if(!filtered.length)frag.append(el('div','empty','چیزی پیدا نشد.'));
+ else filtered.slice(0,shown).forEach(t=>frag.append(buildCard(t)));
+ $('list').replaceChildren(frag);
+ const more=$('more'),rest=filtered.length-shown;
+ more.style.display=rest>0?'':'none';
+ if(rest>0)more.textContent='نمایش بیشتر ('+fa(rest)+' عنوان دیگر)';
+ updateStats();
 }
-function findTitle(k){return allTitles().find(t=>keyOf(t)===k)}
+$('more').addEventListener('click',()=>{shown+=60;render(true)});
+function findTitle(k){return catalog.find(t=>t._k===k)}
 $('list').addEventListener('click',e=>{
  const btn=e.target.closest('button[data-act]');if(!btn)return;
  const t=findTitle(btn.dataset.key);if(!t)return;
  if(btn.dataset.act==='seen'){
   const k=keyOf(t);
   if(seen[k]||seen[t.id]){delete seen[k];delete seen[t.id]}else seen[k]=true;
-  saveAll();render();
+  saveAll();
+  if($('seen').value)render(true);
+  else{const card=btn.closest('.card'),isSeen=!!seen[k];
+   card.classList.toggle('seen',isSeen);btn.classList.toggle('on',isSeen);
+   btn.replaceChildren(iconSpan(isSeen?'check':'eye'),document.createTextNode('دیده‌ام'));
+   updateStats()}
  }else{
   pendingDelete=t;
   $('delText').innerHTML='«<b dir="ltr">'+escapeHtml(t.title)+'</b>» از فهرست حذف شود؟ حذف روی همین دستگاه ذخیره می‌شود و با به‌روزرسانی فهرست هم برنمی‌گردد.';
@@ -215,13 +259,13 @@ $('delYes').onclick=()=>{
  deleted.add(k);
  added=added.filter(t=>keyOf(t)!==k);
  delete seen[k];delete seen[pendingDelete.id];
- saveAll();pendingDelete=null;$('delModal').classList.remove('open');render();toast('حذف شد.');
+ saveAll();pendingDelete=null;$('delModal').classList.remove('open');rebuildCatalog();render(true);toast('حذف شد.');
 };
 function addTitle(t){
  const k=keyOf(t);
  if(allTitles().some(x=>keyOf(x)===k)){toast('این عنوان از قبل در فهرست هست.');return false}
  deleted.delete(k);
- added.push(t);saveAll();render();toast('«'+t.title+'» اضافه شد.');
+ added.push(t);saveAll();rebuildCatalog();render();toast('«'+t.title+'» اضافه شد.');
  return true;
 }
 $('addOpen').onclick=()=>{$('addModal').classList.add('open');setTimeout(()=>$('addQ').focus(),50)};
@@ -269,9 +313,12 @@ async function imdbSearch(){
    if(!isSeries&&!isFilm)return;
    const date=claim(e,'P577')||claim(e,'P580');
    const year=date&&date.time?Number(String(date.time).replace('+','').slice(0,4)):null;
-   if(!results.has(imdbId))
-    results.set(imdbId,{title:x.label,year:year||null,type:isSeries?'series':'film',
-     imdbId:imdbId,poster:null,desc:desc});
+   const imgFile=claim(e,'P18');
+   const poster=imgFile?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(imgFile)+'?width=182':null;
+   const prev=results.get(imdbId);
+   if(prev){if(!prev.poster&&poster)prev.poster=poster;if(!prev.year&&year)prev.year=year}
+   else results.set(imdbId,{title:x.label,year:year||null,type:isSeries?'series':'film',
+     imdbId:imdbId,poster:poster,desc:desc});
   });
  })().catch(()=>{}));
  await Promise.all(jobs);
@@ -309,7 +356,9 @@ $('mAdd').onclick=()=>{
   rating:(isNaN(rating)||rating<0||rating>10)?null:rating,imdbId:null,links:[]};
  if(addTitle(t)){$('addModal').classList.remove('open');$('mTitle').value='';$('mYear').value='';$('mRating').value=''}
 };
-['q','type','seen','sort','rated'].forEach(id=>$(id).addEventListener('input',render));
+let qTimer;
+$('q').addEventListener('input',()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>render(),120)});
+['type','seen','sort','rated'].forEach(id=>$(id).addEventListener('change',()=>render()));
 $('h1').innerHTML=ICONS.film+'فیلم‌های سیوشده من';
 $('searchIc').innerHTML=ICONS.search;$('addSearchIc').innerHTML=ICONS.search;
 $('addOpen').innerHTML=ICONS.plus+'افزودن فیلم';
@@ -321,7 +370,7 @@ $('mAdd').innerHTML=ICONS.plus+'افزودن دستی';
 fetch('data.json').then(r=>r.json()).then(d=>{
  base=d.titles||[];
  if(!seen){seen={};base.forEach(t=>{if(t.seenInitial)seen[keyOf(t)]=true});saveAll()}
- render();
+ rebuildCatalog();render();
 }).catch(()=>{$('list').innerHTML='<div class="empty">بارگذاری فهرست ناموفق بود.</div>'});
 </script>
 </body>
