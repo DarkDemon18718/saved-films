@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>فیلم‌های سیوشده من</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0e14;--card:#171c28;--card2:#1e2536;--text:#f4f6fb;--muted:#9aa7bd;--accent:#f5c518;--accent2:#ff7a45;--border:#2a3348;--seen:#35b26f;--danger:#e5534b}
@@ -434,7 +435,7 @@ $('delYes').innerHTML=ICONS.trash+'آره، حذفش کن';
 $('addTitle').innerHTML=ICONS.plus+'افزودن فیلم';
 $('addSearch').innerHTML=ICONS.search+'جست‌وجو';
 $('mAdd').innerHTML=ICONS.plus+'افزودن دستی';
-fetch('data.json').then(r=>r.json()).then(d=>{
+fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
  base=d.titles||[];
  if(!seen){seen={};base.forEach(t=>{if(t.seenInitial)seen[keyOf(t)]=true});saveAll()}
  rebuildCatalog();render();backfillPosters();
