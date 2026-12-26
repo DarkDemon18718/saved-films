@@ -333,27 +333,94 @@ async function imdbSearch(){
   $('addResults').innerHTML='<div class="note">نتیجه‌ای پیدا نشد؛ پایین دستی اضافه‌اش کن.</div>';
   $('mTitle').value=q;return;
  }
+ for(const x of searchResults){if(!x.poster)x.poster=await fetchPoster(x.title,x.imdbId)}
  $('addResults').innerHTML=searchResults.map((x,i)=>{
   const thumb=x.poster?'<img class="thumb" loading="lazy" alt="" src="'+escapeHtml(x.poster)+'">':'<span class="thumb-fallback">'+typeIcon(x.type)+'</span>';
   return '<button class="result" data-i="'+i+'">'+thumb+'<span class="grow"><span class="t">'+escapeHtml(x.title)+'</span><span class="m" style="display:block">'+typeFa(x.type)+(x.year?' • '+x.year:'')+(x.desc?' • '+escapeHtml(x.desc):'')+'</span></span>'+ICONS.plus+'</button>'}).join('')+
   '<div class="note">نمره IMDb در نتیجه جست‌وجو نیست، پس عنوان بدون نمره اضافه می‌شود؛ اگر نمره‌اش را مطمئنی، دستی واردش کن.</div>';
 }
+// پوستر از هر منبعی که در مرورگر کار کند: TVmaze، مقاله ویکی‌پدیا (فایل پوستر)، Wikidata P18
+async function fetchRetry(url){
+ for(let i=0;i<3;i++){
+  try{const r=await fetch(url);if(r.ok)return r}catch(e){}
+  await new Promise(r=>setTimeout(r,800*(i+1)));
+ }
+ return null;
+}
+async function wikiPoster(articleTitle){
+ try{
+  const r=await fetchRetry('https://en.wikipedia.org/w/api.php?action=query&prop=images&format=json&imlimit=50&titles='+encodeURIComponent(articleTitle)+'&origin=*');
+  if(!r)return null;
+  const pages=(await r.json()).query.pages;
+  const page=Object.values(pages)[0];
+  const files=(page.images||[]).map(i=>i.title).filter(f=>/\.(jpe?g|png)$/i.test(f));
+  const base=articleTitle.replace(/ \([^)]*\)$/,'').toLowerCase();
+  const pick=files.find(f=>/poster|key.?art|theatrical/i.test(f))
+   ||files.find(f=>f.toLowerCase().startsWith('file:'+base)&&/\((\d{4} )?(film|tv series)\)\./i.test(f));
+  if(!pick)return null;
+  const ir=await fetchRetry('https://en.wikipedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url&iiurlwidth=182&format=json&titles='+encodeURIComponent(pick)+'&origin=*');
+  if(!ir)return null;
+  const ip=Object.values((await ir.json()).query.pages)[0];
+  const info=ip.imageinfo&&ip.imageinfo[0];
+  return info?(info.thumburl||info.url):null;
+ }catch(e){return null}
+}
+async function fetchPoster(title,imdbId){
+ if(imdbId){
+  try{
+   const r=await fetch('https://api.tvmaze.com/lookup/shows?imdb='+encodeURIComponent(imdbId));
+   if(r.ok){const sh=await r.json();if(sh&&sh.image&&sh.image.medium)return sh.image.medium}
+  }catch(e){}
+  try{
+   const q='SELECT ?image ?article WHERE { ?item wdt:P345 "'+imdbId+'". OPTIONAL { ?item wdt:P18 ?image. } OPTIONAL { ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>. } }';
+   const r=await fetchRetry('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q));
+   if(r){
+    const b=((await r.json()).results.bindings||[])[0];
+    if(b){
+     if(b.article){
+      const art=decodeURIComponent(b.article.value.split('/wiki/')[1]||'').replace(/_/g,' ');
+      const p=await wikiPoster(art);
+      if(p)return p;
+     }
+     if(b.image)return b.image.value+'?width=182';
+    }
+   }
+  }catch(e){}
+ }
+ if(title){
+  for(const cand of [title,title+' (film)',title+' (TV series)']){
+   const p=await wikiPoster(cand);
+   if(p)return p;
+  }
+ }
+ return null;
+}
+async function backfillPosters(){
+ let changed=false;
+ for(const t of added){
+  if(t.poster)continue;
+  const p=await fetchPoster(t.title,t.imdbId);
+  if(p){t.poster=p;changed=true}
+ }
+ if(changed){saveAll();rebuildCatalog();render(true)}
+}
 $('addSearch').onclick=imdbSearch;
 $('addQ').addEventListener('keydown',e=>{if(e.key==='Enter')imdbSearch()});
-$('addResults').addEventListener('click',e=>{
+$('addResults').addEventListener('click',async e=>{
  const btn=e.target.closest('button[data-i]');if(!btn)return;
  const x=searchResults[Number(btn.dataset.i)];if(!x)return;
+ if(!x.poster)x.poster=await fetchPoster(x.title,x.imdbId);
  if(addTitle({id:'local-'+(x.imdbId||Date.now()),title:x.title,altTitle:null,year:x.year||null,type:x.type,rating:null,imdbId:x.imdbId||null,poster:x.poster||null,links:[]}))
   $('addModal').classList.remove('open');
 });
-$('mAdd').onclick=()=>{
+$('mAdd').onclick=async()=>{
  const title=$('mTitle').value.trim();
  if(!title){toast('اسم فیلم را بزن.');return}
  const year=parseInt($('mYear').value,10);
  const rating=parseFloat($('mRating').value);
  const t={id:'local-'+Date.now(),title:title,altTitle:null,
   year:isNaN(year)?null:year,type:$('mType').value,
-  rating:(isNaN(rating)||rating<0||rating>10)?null:rating,imdbId:null,links:[]};
+  rating:(isNaN(rating)||rating<0||rating>10)?null:rating,imdbId:null,poster:await fetchPoster(title,null),links:[]};
  if(addTitle(t)){$('addModal').classList.remove('open');$('mTitle').value='';$('mYear').value='';$('mRating').value=''}
 };
 let qTimer;
@@ -370,7 +437,7 @@ $('mAdd').innerHTML=ICONS.plus+'افزودن دستی';
 fetch('data.json').then(r=>r.json()).then(d=>{
  base=d.titles||[];
  if(!seen){seen={};base.forEach(t=>{if(t.seenInitial)seen[keyOf(t)]=true});saveAll()}
- rebuildCatalog();render();
+ rebuildCatalog();render();backfillPosters();
 }).catch(()=>{$('list').innerHTML='<div class="empty">بارگذاری فهرست ناموفق بود.</div>'});
 </script>
 </body>
