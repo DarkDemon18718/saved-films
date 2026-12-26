@@ -35,7 +35,12 @@ main{max-width:920px;margin:auto;padding:16px 16px 44px;display:grid;gap:12px}
 .card.seen{border-color:rgba(53,178,111,.65)}
 .card.seen::before{background:var(--seen)}
 .card.seen .title{color:#b9e7cb}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.top{display:flex;gap:14px;align-items:flex-start}
+.poster{width:72px;height:108px;flex:none;border-radius:12px;object-fit:cover;background:rgba(255,255,255,.05);border:1px solid var(--border)}
+.poster-fallback{width:72px;height:108px;flex:none;border-radius:12px;background:linear-gradient(160deg,#2a3350,#1a2133);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.poster-fallback .ic{width:30px;height:30px}
+.cardbody{flex:1;min-width:0}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .title{font-size:18px;font-weight:bold;direction:ltr;text-align:left;unicode-bidi:plaintext;overflow-wrap:anywhere}
 .alt{color:var(--muted);font-size:13px;margin-top:3px}
 .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:100%}
@@ -64,11 +69,14 @@ footer{max-width:920px;margin:auto;padding:0 16px 34px;color:var(--muted);font-s
 .result{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;margin-top:8px;padding:12px}
 .result .t{direction:ltr;text-align:left;font-weight:bold}
 .result .m{color:var(--muted);font-size:12px;margin-top:3px}
+.result .thumb{width:44px;height:66px;flex:none;border-radius:8px;object-fit:cover;background:rgba(255,255,255,.05);border:1px solid var(--border)}
+.result .thumb-fallback{width:44px;height:66px;flex:none;border-radius:8px;background:linear-gradient(160deg,#2a3350,#1a2133);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.result .grow{flex:1;min-width:0}
 .note{font-size:12px;color:var(--muted);line-height:1.9;margin-top:10px}
 .toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#20293d;border:1px solid var(--border);color:var(--text);border-radius:14px;padding:11px 18px;font-size:14px;z-index:60;display:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .toast.show{display:block}
 @media(min-width:640px){.modal{align-items:center}}
-@media(max-width:480px){.row{flex-wrap:wrap}.row>*{flex:1 1 46%}.card{padding:14px}.title{font-size:16px}}
+@media(max-width:480px){.row{flex-wrap:wrap}.row>*{flex:1 1 46%}.card{padding:14px}.title{font-size:16px}.poster,.poster-fallback{width:58px;height:87px}}
 </style>
 </head>
 <body>
@@ -103,7 +111,7 @@ footer{max-width:920px;margin:auto;padding:0 16px 34px;color:var(--muted);font-s
 
 <div class="modal" id="addModal"><div class="sheet">
 <h2 id="addTitle"></h2>
-<p>اسم فیلم یا سریال را بزن تا در IMDb جست‌وجو شود و از نتیجه‌ها انتخاب کنی. اگر جست‌وجو جواب نداد، دستی اضافه‌اش کن.</p>
+<p>اسم فیلم یا سریال را بزن تا جست‌وجو شود و از نتیجه‌ها انتخاب کنی؛ عنوان انتخاب‌شده با شناسه IMDb اضافه می‌شود. اگر جست‌وجو جواب نداد، دستی اضافه‌اش کن.</p>
 <div class="search"><span id="addSearchIc"></span><input id="addQ" type="search" placeholder="مثلاً Inception"></div>
 <div class="actions"><button class="primary" id="addSearch"></button><button id="addClose">بستن</button></div>
 <div id="addResults"></div>
@@ -176,13 +184,14 @@ function render(){
   const k=keyOf(t),isSeen=!!(seen[k]||seen[t.id]);
   const imdb=t.imdbId?'<a class="btn" target="_blank" rel="noopener" href="https://www.imdb.com/title/'+encodeURIComponent(t.imdbId)+'/">'+ICONS.star+'IMDb</a>':'';
   const src=(t.links||[]).map((l,i)=>'<a class="btn" target="_blank" rel="noopener" href="'+escapeHtml(l)+'">'+ICONS.link+'پست منبع'+(t.links.length>1?' '+fa(i+1):'')+'</a>').join('');
-  return '<article class="card'+(isSeen?' seen':'')+'"><div class="top"><div><div class="title">'+escapeHtml(t.title)+'</div>'+
+  const poster=t.poster?'<img class="poster" loading="lazy" alt="" src="'+escapeHtml(t.poster)+'" onerror="this.outerHTML=\'<div class=&quot;poster-fallback&quot;>'+typeIcon(t.type)+'</div>\'">':'<div class="poster-fallback">'+typeIcon(t.type)+'</div>';
+  return '<article class="card'+(isSeen?' seen':'')+'"><div class="top">'+poster+'<div class="cardbody"><div class="cardhead"><div><div class="title">'+escapeHtml(t.title)+'</div>'+
    (t.altTitle?'<div class="alt">'+escapeHtml(t.altTitle)+'</div>':'')+'</div>'+
    '<div class="meta">'+(t.rating?'<span class="chip rating">'+ICONS.star+Number(t.rating).toFixed(1)+'</span>':'<span class="chip">'+ICONS.star+'بدون نمره</span>')+
    (t.year?'<span class="chip">'+ICONS.calendar+escapeHtml(t.year)+'</span>':'')+
    '<span class="chip type-'+escapeHtml(t.type||'unknown')+'">'+typeIcon(t.type)+typeFa(t.type)+'</span></div></div>'+
    '<div class="actions"><button class="'+(isSeen?'on':'')+'" data-act="seen" data-key="'+escapeHtml(k)+'">'+(isSeen?ICONS.check+'دیده‌ام':ICONS.eye+'دیده‌ام')+'</button>'+imdb+src+
-   '<button class="del" data-act="del" data-key="'+escapeHtml(k)+'">'+ICONS.trash+'حذف</button></div></article>'}).join('')
+   '<button class="del" data-act="del" data-key="'+escapeHtml(k)+'">'+ICONS.trash+'حذف</button></div></div></div></article>'}).join('')
   :'<div class="empty">چیزی پیدا نشد.</div>';
 }
 function findTitle(k){return allTitles().find(t=>keyOf(t)===k)}
@@ -221,30 +230,73 @@ document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if
 async function imdbSearch(){
  const q=$('addQ').value.trim();
  if(!q){toast('اول اسم فیلم را بزن.');return}
- $('addResults').innerHTML='<div class="note">در حال جست‌وجو در IMDb…</div>';
- try{
-  const slug=encodeURIComponent(q.toLowerCase().replace(/\s+/g,'_'));
-  const r=await fetch('https://v2.sg.media-imdb.com/suggestion/x/'+slug+'.json');
-  if(!r.ok)throw new Error('bad');
-  const d=await r.json();
-  searchResults=(d.d||[]).filter(x=>x.id&&x.id.startsWith('tt')).slice(0,8);
-  if(!searchResults.length){$('addResults').innerHTML='<div class="note">نتیجه‌ای پیدا نشد؛ دستی اضافه‌اش کن.</div>';return}
-  $('addResults').innerHTML=searchResults.map((x,i)=>{
-   const type=x.qid==='tvSeries'||x.q==='TV series'?'series':'film';
-   return '<button class="result" data-i="'+i+'"><span><span class="t">'+escapeHtml(x.l)+'</span><span class="m" style="display:block">'+typeFa(type)+(x.y?' • '+x.y:'')+(x.s?' • '+escapeHtml(x.s):'')+'</span></span>'+ICONS.plus+'</button>'}).join('')+
-   '<div class="note">نمره IMDb در نتیجه جست‌وجو نیست، پس عنوان بدون نمره اضافه می‌شود؛ اگر نمره‌اش را مطمئنی، دستی واردش کن.</div>';
- }catch(e){
-  $('addResults').innerHTML='<div class="note">جست‌وجوی IMDb از مرورگر جواب نداد؛ پایین دستی اضافه‌اش کن.</div>';
-  $('mTitle').value=q;
+ $('addResults').innerHTML='<div class="note">در حال جست‌وجو…</div>';
+ const results=new Map();
+ const jobs=[];
+ // TVmaze: سریال‌ها با پوستر و شناسه IMDb (CORS دارد)
+ jobs.push(fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q))
+  .then(r=>r.ok?r.json():[]).then(list=>{
+   (list||[]).slice(0,6).forEach(x=>{
+    const sh=x.show;if(!sh)return;
+    const imdbId=sh.externals&&sh.externals.imdb?sh.externals.imdb:null;
+    const key=imdbId||('tv:'+sh.name.toLowerCase());
+    results.set(key,{title:sh.name,year:sh.premiered?Number(sh.premiered.slice(0,4)):null,
+     type:'series',imdbId:imdbId,poster:sh.image?sh.image.medium:null,
+     desc:(sh.genres||[]).join('، ')});
+   });
+  }).catch(()=>{}));
+ // Wikidata: فیلم و سریال با شناسه IMDb (CORS دارد؛ خود IMDb از مرورگر بلاک است)
+ jobs.push((async()=>{
+  let sr=await fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(q)+'&language=en&limit=20&format=json&origin=*');
+  if(sr.status===429){await new Promise(r=>setTimeout(r,1500));
+   sr=await fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(q)+'&language=en&limit=20&format=json&origin=*');}
+  if(!sr.ok)return;
+  const found=(await sr.json()).search||[];
+  if(!found.length)return;
+  const ids=found.map(x=>x.id).join('|');
+  const er=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+ids+'&props=claims&format=json&origin=*');
+  if(!er.ok)return;
+  const ents=(await er.json()).entities||{};
+  const claim=(e,p)=>{const c=e.claims&&e.claims[p];return c&&c[0]&&c[0].mainsnak&&c[0].mainsnak.datavalue?c[0].mainsnak.datavalue.value:null};
+  found.forEach(x=>{
+   const e=ents[x.id];if(!e)return;
+   const imdbId=claim(e,'P345');
+   if(!imdbId||!String(imdbId).startsWith('tt'))return;
+   const desc=x.description||'';
+   const p31=(e.claims&&e.claims.P31||[]).map(c=>c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value&&c.mainsnak.datavalue.value.id);
+   const isSeries=p31.includes('Q5398426')||/television series|TV series/i.test(desc);
+   const isFilm=p31.includes('Q11424')||/\bfilm\b/i.test(desc);
+   if(!isSeries&&!isFilm)return;
+   const date=claim(e,'P577')||claim(e,'P580');
+   const year=date&&date.time?Number(String(date.time).replace('+','').slice(0,4)):null;
+   if(!results.has(imdbId))
+    results.set(imdbId,{title:x.label,year:year||null,type:isSeries?'series':'film',
+     imdbId:imdbId,poster:null,desc:desc});
+  });
+ })().catch(()=>{}));
+ await Promise.all(jobs);
+ const ql=q.toLowerCase();
+ searchResults=[...results.values()]
+  .filter(x=>x.title.toLowerCase().includes(ql)||ql.split(/\s+/).every(w=>x.title.toLowerCase().includes(w)))
+  .sort((a,b)=>{
+   const rank=x=>x.title.toLowerCase()===ql?0:x.title.toLowerCase().startsWith(ql)?1:2;
+   return rank(a)-rank(b)||(b.year||0)-(a.year||0)})
+  .slice(0,8);
+ if(!searchResults.length){
+  $('addResults').innerHTML='<div class="note">نتیجه‌ای پیدا نشد؛ پایین دستی اضافه‌اش کن.</div>';
+  $('mTitle').value=q;return;
  }
+ $('addResults').innerHTML=searchResults.map((x,i)=>{
+  const thumb=x.poster?'<img class="thumb" loading="lazy" alt="" src="'+escapeHtml(x.poster)+'">':'<span class="thumb-fallback">'+typeIcon(x.type)+'</span>';
+  return '<button class="result" data-i="'+i+'">'+thumb+'<span class="grow"><span class="t">'+escapeHtml(x.title)+'</span><span class="m" style="display:block">'+typeFa(x.type)+(x.year?' • '+x.year:'')+(x.desc?' • '+escapeHtml(x.desc):'')+'</span></span>'+ICONS.plus+'</button>'}).join('')+
+  '<div class="note">نمره IMDb در نتیجه جست‌وجو نیست، پس عنوان بدون نمره اضافه می‌شود؛ اگر نمره‌اش را مطمئنی، دستی واردش کن.</div>';
 }
 $('addSearch').onclick=imdbSearch;
 $('addQ').addEventListener('keydown',e=>{if(e.key==='Enter')imdbSearch()});
 $('addResults').addEventListener('click',e=>{
  const btn=e.target.closest('button[data-i]');if(!btn)return;
  const x=searchResults[Number(btn.dataset.i)];if(!x)return;
- const type=x.qid==='tvSeries'||x.q==='TV series'?'series':'film';
- if(addTitle({id:'local-'+x.id,title:x.l,altTitle:null,year:x.y||null,type:type,rating:null,imdbId:x.id,links:[]}))
+ if(addTitle({id:'local-'+(x.imdbId||Date.now()),title:x.title,altTitle:null,year:x.year||null,type:x.type,rating:null,imdbId:x.imdbId||null,poster:x.poster||null,links:[]}))
   $('addModal').classList.remove('open');
 });
 $('mAdd').onclick=()=>{
@@ -264,7 +316,7 @@ $('addOpen').innerHTML=ICONS.plus+'افزودن فیلم';
 $('delTitle').innerHTML=ICONS.trash+'حذف عنوان';
 $('delYes').innerHTML=ICONS.trash+'آره، حذفش کن';
 $('addTitle').innerHTML=ICONS.plus+'افزودن فیلم';
-$('addSearch').innerHTML=ICONS.search+'جست‌وجو در IMDb';
+$('addSearch').innerHTML=ICONS.search+'جست‌وجو';
 $('mAdd').innerHTML=ICONS.plus+'افزودن دستی';
 fetch('data.json').then(r=>r.json()).then(d=>{
  base=d.titles||[];
