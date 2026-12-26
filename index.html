@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فیلم‌های سیوشده من</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1115;--card:#1a1e27;--text:#f2f3f7;--muted:#9aa3b2;--accent:#f5c518;--border:#2a2f3a;--seen:#2e7d4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,system-ui,sans-serif}
+header{padding:20px 16px 8px;max-width:900px;margin:auto}
+h1{margin:0 0 6px;font-size:26px}.sub{color:var(--muted);font-size:13px;line-height:1.9}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 14px;font-size:13px}
+.stat b{color:var(--accent);font-size:17px}
+.bar{height:8px;background:var(--card);border:1px solid var(--border);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--seen);width:0;transition:width .3s}
+.controls{position:sticky;top:0;background:var(--bg);padding:10px 16px;z-index:5;border-bottom:1px solid var(--border)}
+.controls .inner{max-width:900px;margin:auto;display:flex;flex-direction:column;gap:8px}
+input,select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;width:100%}
+.row{display:flex;gap:8px}.row>*{flex:1}
+main{max-width:900px;margin:auto;padding:14px 16px 40px;display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
+.card.seen{opacity:.62;border-color:var(--seen)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.title{font-size:17px;font-weight:bold;direction:ltr;text-align:left;unicode-bidi:plaintext}
+.alt{color:var(--muted);font-size:13px;margin-top:2px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--border);border-radius:99px;padding:2px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.rating{color:#111;background:var(--accent);border-color:var(--accent);font-weight:bold}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button,a.btn{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+button.on{background:var(--seen);border-color:var(--seen);color:#fff}
+a.btn:hover,button:hover{border-color:var(--accent)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+footer{max-width:900px;margin:auto;padding:0 16px 30px;color:var(--muted);font-size:12px;line-height:2}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 فیلم‌های سیوشده من</h1>
+<div class="sub">فهرست فیلم و سریال‌هایی که سیو کرده‌ام، با نمره IMDb. علامت «دیده‌ام» در مرورگر همین دستگاه ذخیره می‌شود.</div>
+<div class="stats" id="stats"></div>
+<div class="bar"><i id="progress"></i></div>
+</header>
+<div class="controls"><div class="inner">
+<input id="q" type="search" placeholder="جست‌وجوی اسم فیلم یا سریال…">
+<div class="row">
+<select id="type"><option value="">همه</option><option value="film">فیلم</option><option value="series">سریال</option><option value="unknown">نامشخص</option></select>
+<select id="seen"><option value="">دیده‌ام و ندیده‌ام</option><option value="seen">فقط دیده‌ام</option><option value="unseen">فقط ندیده‌ام</option></select>
+</div>
+<div class="row">
+<select id="sort"><option value="rating">مرتب‌سازی: نمره IMDb</option><option value="year">مرتب‌سازی: سال</option><option value="title">مرتب‌سازی: نام</option></select>
+<select id="rated"><option value="">همه نمره‌ها</option><option value="1">فقط دارای نمره</option></select>
+</div>
+</div></div>
+<main id="list"></main>
+<footer>این فهرست به‌صورت خودکار به‌روزرسانی می‌شود. حذف و افزودن دستی در این نسخه وجود ندارد؛ علامت «دیده‌ام» فقط در مرورگر خودتان ذخیره می‌شود و بین دستگاه‌ها همگام نیست.</footer>
+<script>
+const KEY='saved-films-seen-v1';
+let titles=[],seen={};
+try{seen=JSON.parse(localStorage.getItem(KEY)||'null')||null}catch(e){seen=null}
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n).toLocaleString('fa-IR');
+function save(){localStorage.setItem(KEY,JSON.stringify(seen))}
+function typeFa(t){return t==='film'?'فیلم':t==='series'?'سریال':'نامشخص'}
+function render(){
+ const q=$('q').value.trim().toLowerCase(),ty=$('type').value,sn=$('seen').value,rt=$('rated').value,so=$('sort').value;
+ let items=titles.filter(t=>{
+  if(ty&&t.type!==ty)return false;
+  if(rt&&!t.rating)return false;
+  if(sn==='seen'&&!seen[t.id])return false;
+  if(sn==='unseen'&&seen[t.id])return false;
+  if(q&&!((t.title||'')+' '+(t.altTitle||'')).toLowerCase().includes(q))return false;
+  return true});
+ items.sort((a,b)=>so==='rating'?((b.rating||0)-(a.rating||0)):so==='year'?((b.year||0)-(a.year||0)):(a.title||'').localeCompare(b.title||''));
+ const seenCount=titles.filter(t=>seen[t.id]).length;
+ $('stats').innerHTML=
+  '<div class="stat">مجموع <b>'+fa(titles.length)+'</b></div>'+
+  '<div class="stat">فیلم <b>'+fa(titles.filter(t=>t.type==='film').length)+'</b></div>'+
+  '<div class="stat">سریال <b>'+fa(titles.filter(t=>t.type==='series').length)+'</b></div>'+
+  '<div class="stat">دیده‌ام <b>'+fa(seenCount)+'</b> از '+fa(titles.length)+'</div>'+
+  '<div class="stat">نمایش <b>'+fa(items.length)+'</b></div>';
+ $('progress').style.width=(titles.length?seenCount/titles.length*100:0)+'%';
+ $('list').innerHTML=items.length?items.map(t=>{
+  const imdb=t.imdbId?'<a class="btn" target="_blank" rel="noopener" href="https://www.imdb.com/title/'+t.imdbId+'/">IMDb</a>':'';
+  const src=(t.links||[]).map((l,i)=>'<a class="btn" target="_blank" rel="noopener" href="'+l+'">پست منبع'+(t.links.length>1?' '+(i+1):'')+'</a>').join('');
+  return '<article class="card'+(seen[t.id]?' seen':'')+'"><div class="top"><div><div class="title">'+escapeHtml(t.title)+'</div>'+
+   (t.altTitle?'<div class="alt">'+escapeHtml(t.altTitle)+'</div>':'')+'</div>'+
+   '<div class="meta">'+(t.rating?'<span class="chip rating">⭐ '+t.rating+'</span>':'<span class="chip">بدون نمره</span>')+
+   (t.year?'<span class="chip">'+t.year+'</span>':'')+'<span class="chip">'+typeFa(t.type)+'</span></div></div>'+
+   '<div class="actions"><button class="'+(seen[t.id]?'on':'')+'" onclick="toggleSeen('+t.id+')">'+(seen[t.id]?'✓ دیده‌ام':'دیده‌ام')+'</button>'+imdb+src+'</div></article>'}).join('')
+  :'<div class="empty">چیزی پیدا نشد.</div>';
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleSeen(id){seen[id]=!seen[id];if(!seen[id])delete seen[id];save();render()}
+['q','type','seen','sort','rated'].forEach(id=>$(id).addEventListener('input',render));
+fetch('data.json').then(r=>r.json()).then(d=>{
+ titles=d.titles||[];
+ if(!seen){seen={};titles.forEach(t=>{if(t.seenInitial)seen[t.id]=true});save()}
+ render();
+}).catch(()=>{$('list').innerHTML='<div class="empty">بارگذاری فهرست ناموفق بود.</div>'});
+</script>
+</body>
+</html>
