@@ -125,6 +125,15 @@ footer{max-width:920px;margin:auto;padding:0 16px 34px;color:var(--muted);font-s
 .result .thumb-fallback{width:44px;height:66px;flex:none;border-radius:8px;background:linear-gradient(160deg,#2a3350,#1a2133);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent)}
 .result .grow{flex:1;min-width:0}
 .note{font-size:12px;color:var(--muted);line-height:1.9;margin-top:10px}
+.syncrow{display:flex;gap:9px}.syncrow>*{flex:1;min-width:0;justify-content:center;padding:12px;font-size:14px;font-weight:bold}
+#exportOpen{color:#62d894;border-color:rgba(53,178,111,.5);background:rgba(53,178,111,.10)}
+#importOpen{color:#6ec3ff;border-color:rgba(56,150,255,.5);background:rgba(56,150,255,.10)}
+textarea{width:100%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:13px;padding:11px 13px;font:inherit;font-size:12px;outline:none;direction:ltr;text-align:left;resize:vertical;min-height:90px}
+textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,197,24,.15)}
+input[type=file]{padding:10px 13px;font-size:13px}
+.preview{border:1px solid rgba(53,178,111,.45);background:rgba(53,178,111,.10);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:2}
+.preview.error{border-color:rgba(229,83,75,.55);background:rgba(229,83,75,.10);color:#ffb4ae}
+button:disabled{opacity:.45;cursor:default;transform:none}
 .toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#20293d;border:1px solid var(--border);color:var(--text);border-radius:14px;padding:11px 18px;font-size:14px;z-index:60;display:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .toast.show{display:block}
 @media(min-width:640px){.modal{align-items:center}}
@@ -135,7 +144,7 @@ footer{max-width:920px;margin:auto;padding:0 16px 34px;color:var(--muted);font-s
 <header>
 <div class="hero">
 <h1 id="h1"></h1>
-<div class="sub">همهٔ فیلم و سریال‌هایی که از سیوهای اینستاگرام درآمده‌اند. این فهرست از <b style="color:var(--accent)">۱٬۸۹۲ سیویی</b> که اینستاگرام برگرداند استخراج شده، نه هر ۲٬۷۷۶ سیو. هرکدام را دیدی، دکمهٔ «دیده‌ام» زیرش را بزن؛ چرت‌وپرت‌ها را با دکمهٔ حذف پاک کن و فیلم تازه را با «افزودن فیلم» اضافه کن.<br>در نسخه گیت‌هاب، «دیده‌ام»، حذف و افزودن روی مرورگر همین دستگاه ذخیره می‌شود و بین دستگاه‌ها همگام نیست.</div>
+<div class="sub">همهٔ فیلم و سریال‌هایی که از سیوهای اینستاگرام درآمده‌اند. این فهرست از <b style="color:var(--accent)">۱٬۸۹۲ سیویی</b> که اینستاگرام برگرداند استخراج شده، نه هر ۲٬۷۷۶ سیو. هرکدام را دیدی، دکمهٔ «دیده‌ام» زیرش را بزن؛ چرت‌وپرت‌ها را با دکمهٔ حذف پاک کن و فیلم تازه را با «افزودن فیلم» اضافه کن.<br>در نسخه گیت‌هاب، «دیده‌ام»، حذف و افزودن روی مرورگر همین دستگاه ذخیره می‌شود؛ برای همگام‌کردن با نسخه دیگر از «اکسپورت» و «ایمپورت» استفاده کن.</div>
 <div class="stats" id="stats"></div>
 <div class="progress-label"><span id="progressLabel"></span><b id="progressPct"></b></div><div class="bar" style="margin-top:7px"><i id="progress"></i></div>
 </div>
@@ -153,10 +162,11 @@ footer{max-width:920px;margin:auto;padding:0 16px 34px;color:var(--muted);font-s
 <div class="counter" id="counter"></div>
 <button class="tonightbtn" id="tonightOpen"></button>
 <button class="toolbar-add addbtn" id="addOpen"></button>
+<div class="syncrow"><button type="button" id="exportOpen"></button><button type="button" id="importOpen"></button></div>
 </div></div>
 <main id="list"></main>
 <div style="max-width:920px;margin:auto;padding:0 16px"><button id="more" class="addbtn" style="display:none;width:100%"></button></div>
-<footer><b style="color:var(--text)">دربارهٔ این فهرست</b><br>همهٔ نمره‌ها با دیتاست رسمی IMDb (دسامبر ۲۰۲۶) تطبیق و بازبینی شده‌اند؛ نمره‌هایی که از کپشن پست‌ها آمده بودند هم هرجا با IMDb اختلاف داشتند اصلاح شدند (مثلاً V for Vengeance از ۱۰ به نمرهٔ واقعی IMDb برگشت). فقط ۷ عنوان نمره ندارند: چندتایشان اصلاً فیلم نیستند (آهنگ، میم، نمایش تئاتر یا اسم بازیگر) و برای بقیه در IMDb نمره‌ای ثبت نشده است. نمره‌ها با گذر زمان ممکن است کمی تغییر کنند.<br>عنوان‌های تکراری ادغام شده‌اند و همه لینک‌های پست و اسم دیگر عنوان زیر نام اصلی مانده‌اند. سال و نوع از IMDb کامل شده‌اند؛ کلیک روی نمره صفحه IMDb را باز می‌کند و لینک پست اینستاگرام هم کنار هر عنوان هست.<br>حذف بعد از تأیید برای همیشه است و عنوان حذف‌شده با سیو دوباره برنمی‌گردد. در نسخه گیت‌هاب، «دیده‌ام»، حذف و افزودن فقط در مرورگر همین دستگاه ذخیره می‌شوند و بین دستگاه‌ها همگام نیستند.</footer>
+<footer><b style="color:var(--text)">دربارهٔ این فهرست</b><br>همهٔ نمره‌ها با دیتاست رسمی IMDb (دسامبر ۲۰۲۶) تطبیق و بازبینی شده‌اند؛ نمره‌هایی که از کپشن پست‌ها آمده بودند هم هرجا با IMDb اختلاف داشتند اصلاح شدند (مثلاً V for Vengeance از ۱۰ به نمرهٔ واقعی IMDb برگشت). فقط ۷ عنوان نمره ندارند: چندتایشان اصلاً فیلم نیستند (آهنگ، میم، نمایش تئاتر یا اسم بازیگر) و برای بقیه در IMDb نمره‌ای ثبت نشده است. نمره‌ها با گذر زمان ممکن است کمی تغییر کنند.<br>عنوان‌های تکراری ادغام شده‌اند و همه لینک‌های پست و اسم دیگر عنوان زیر نام اصلی مانده‌اند. سال و نوع از IMDb کامل شده‌اند؛ کلیک روی نمره صفحه IMDb را باز می‌کند و لینک پست اینستاگرام هم کنار هر عنوان هست.<br>حذف بعد از تأیید برای همیشه است و عنوان حذف‌شده با سیو دوباره برنمی‌گردد. در نسخه گیت‌هاب، «دیده‌ام»، حذف و افزودن فقط در مرورگر همین دستگاه ذخیره می‌شوند و با اکسپورت/ایمپورت به نسخه دیگر منتقل می‌شوند.</footer>
 
 <div class="modal" id="delModal"><div class="sheet">
 <h2 id="delTitle"></h2>
@@ -180,6 +190,25 @@ footer{max-width:920px;margin:auto;padding:0 16px 34px;color:var(--muted);font-s
 <div class="actions"><button class="primary" id="mAdd"></button></div>
 <div class="note">عنوان اضافه‌شده روی همین دستگاه ذخیره می‌شود. نمره را فقط اگر مطمئنی وارد کن؛ خالی بماند «بدون نمره» نشان داده می‌شود.</div>
 </div></div>
+<div class="modal" id="exportModal"><div class="sheet">
+<h2 id="exportTitle"></h2>
+<p id="exportSummary"></p>
+<div class="actions"><button class="primary" id="exportDownload"></button><button id="exportCopy"></button><button id="exportClose">بستن</button></div>
+<div class="note">اگر دانلود روی گوشی سخت بود، دکمه «کپی متن» را بزن یا متن زیر را خودت کپی کن و در ایمپورت نسخه دیگر بچسبان.</div>
+<textarea id="exportText" readonly rows="6" style="margin-top:8px"></textarea>
+</div></div>
+
+<div class="modal" id="importModal"><div class="sheet">
+<h2 id="importTitle"></h2>
+<p>فایل اکسپورت نسخه دیگر را انتخاب کن یا متنش را بچسبان. اول پیش‌نمایش را می‌بینی و فقط با تأیید خودت اعمال می‌شود.</p>
+<input type="file" id="importFile" accept=".json,application/json">
+<textarea id="importText" rows="6" placeholder='{"format":"saved-films-sync","version":1,...}' style="margin-top:8px"></textarea>
+<div class="actions"><button id="importPreviewBtn"></button></div>
+<div class="preview" id="importPreview" style="display:none"></div>
+<div class="actions"><button class="primary" id="importApply" disabled></button><button id="importClose">لغو</button></div>
+<div class="note">عنوان‌های تازه اضافه می‌شوند، «دیده‌ام» عنوان‌های موجود دقیقاً مثل فایل می‌شود و حذف‌شده‌های داخل فایل از فهرست برداشته می‌شوند. بقیه داده‌های فعلی‌ات دست نمی‌خورد.</div>
+</div></div>
+
 <div class="modal" id="pickModal"><div class="sheet pick" id="pickSheet">
 <h2 id="pickTitle" style="justify-content:center"></h2>
 <div id="pickBody"></div>
@@ -211,14 +240,17 @@ const ICONS={
  list:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',
  eyeOff:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M10.6 6C11 5.7 11.5 5.5 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.7M6.6 7.6A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5c1.2 0 2.3-.3 3.3-.7"/></svg>',
  sliders:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
- shuffle:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5h4.5V8M4 20 20.5 3.5M16 20.5h4.5V16M4 4l5.5 5.5M13.5 13.5 20.5 20.5"/></svg>'
+ shuffle:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5h4.5V8M4 20 20.5 3.5M16 20.5h4.5V16M4 4l5.5 5.5M13.5 13.5 20.5 20.5"/></svg>',
+ download:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5m0 0 4.2-4.2M12 14.5 7.8 10.3M5 20h14"/></svg>',
+ upload:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4.5m0 0L7.8 8.7M12 4.5l4.2 4.2M5 20h14"/></svg>',
+ copy:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V6"/></svg>'
 };
 const SEEN_KEY='saved-films-seen-v1',DEL_KEY='saved-films-deleted-v1',ADD_KEY='saved-films-added-v1',SEEN_BASE_KEY='saved-films-seen-base-v1';
 const $=id=>document.getElementById(id);
 const fa=n=>Number(n).toLocaleString('fa-IR');
 function load(k,f){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?f:v}catch(e){return f}}
 let base=[],seen=load(SEEN_KEY,null),deleted=new Set(load(DEL_KEY,[])),added=load(ADD_KEY,[]);
-let pendingDelete=null,searchResults=[];
+let pendingDelete=null,searchResults=[],dataLoaded=false;
 function saveAll(){localStorage.setItem(SEEN_KEY,JSON.stringify(seen||{}));localStorage.setItem(DEL_KEY,JSON.stringify([...deleted]));localStorage.setItem(ADD_KEY,JSON.stringify(added))}
 function keyOf(t){return t.imdbId||('t:'+String(t.title||'').trim().toLowerCase())}
 function allTitles(){
@@ -344,6 +376,128 @@ function addTitle(t){
  added.push(t);saveAll();rebuildCatalog();render();toast('«'+t.title+'» اضافه شد.');
  return true;
 }
+/* sync-core:start */
+// فرمت مشترک ایمپورت/اکسپورت با نسخه Muse: saved-films-sync نسخه ۱
+function exportDeletedKey(k){return /^tt\d+$/.test(k)?'imdb:'+k:k}
+function buildExport(){
+ const seenMap=seen||{};
+ const titles=allTitles().map(t=>({
+  title:t.title||'',
+  altTitle:t.altTitle||null,
+  year:t.year?Number(t.year):null,
+  type:['film','series','unknown'].includes(t.type)?t.type:'unknown',
+  rating:(t.rating!=null&&isFinite(Number(t.rating)))?Number(t.rating):null,
+  imdbId:t.imdbId||null,
+  links:Array.isArray(t.links)?t.links:[],
+  poster:t.poster||null,
+  seen:!!(seenMap[keyOf(t)]||seenMap[t.id])
+ }));
+ return {format:'saved-films-sync',version:1,exportedAt:new Date().toISOString(),
+  titles:titles,deletedKeys:[...deleted].map(exportDeletedKey)};
+}
+function cleanUrl(u){return (typeof u==='string'&&/^https?:\/\//i.test(u.trim()))?u.trim():null}
+function parseImport(text){
+ let d;
+ try{d=JSON.parse(text)}catch(e){throw new Error('متن واردشده JSON معتبر نیست؛ فایل اکسپورت را کامل بچسبان.')}
+ if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('فرمت فایل درست نیست؛ باید اکسپورت «فیلم‌های سیوشده» باشد.');
+ if(d.format!=='saved-films-sync')throw new Error('فرمت فایل درست نیست؛ باید اکسپورت «فیلم‌های سیوشده» باشد.');
+ if(d.version!==1)throw new Error('نسخه این فایل پشتیبانی نمی‌شود؛ فقط version ۱ قبول است.');
+ if(!Array.isArray(d.titles))throw new Error('در فایل فهرست عنوان‌ها (titles) نیست.');
+ if(d.deletedKeys!=null&&!Array.isArray(d.deletedKeys))throw new Error('deletedKeys فایل باید یک فهرست باشد.');
+ let skipped=0;
+ const titles=[];
+ d.titles.forEach(raw=>{
+  if(!raw||typeof raw!=='object'||typeof raw.title!=='string'||!raw.title.trim()){skipped++;return}
+  const year=Number(raw.year);
+  const rating=Number(raw.rating);
+  titles.push({
+   title:raw.title.trim(),
+   altTitle:(typeof raw.altTitle==='string'&&raw.altTitle.trim())?raw.altTitle.trim():null,
+   year:(Number.isInteger(year)&&year>=1800&&year<=2100)?year:null,
+   type:['film','series','unknown'].includes(raw.type)?raw.type:'unknown',
+   rating:(raw.rating!=null&&isFinite(rating)&&rating>=0&&rating<=10)?rating:null,
+   imdbId:(typeof raw.imdbId==='string'&&/^tt\d+$/.test(raw.imdbId.trim()))?raw.imdbId.trim():null,
+   links:Array.isArray(raw.links)?raw.links.map(cleanUrl).filter(Boolean):[],
+   poster:cleanUrl(raw.poster),
+   seen:raw.seen===true
+  });
+ });
+ const deletedKeys=(d.deletedKeys||[]).filter(k=>typeof k==='string'&&/^(t:.+|imdb:tt\d+|tt\d+)$/.test(k.trim())).map(k=>k.trim());
+ return {titles:titles,deletedKeys:deletedKeys,skipped:skipped,exportedAt:typeof d.exportedAt==='string'?d.exportedAt:null};
+}
+function titleNames(t){return [t.title,t.altTitle].filter(Boolean).map(normalize).filter(Boolean)}
+function sameSyncTitle(a,b){
+ if(a.imdbId&&b.imdbId&&a.imdbId===b.imdbId)return true;
+ const an=titleNames(a),bn=titleNames(b);
+ if(!an.some(n=>bn.includes(n)))return false;
+ const ay=a.year?Number(a.year):null,by=b.year?Number(b.year):null;
+ return ay===by||!ay||!by;
+}
+function syncPool(){
+ const map=new Map();
+ base.forEach(t=>map.set(keyOf(t),t));
+ added.forEach(t=>{if(!map.has(keyOf(t)))map.set(keyOf(t),t)});
+ return [...map.values()];
+}
+function undeleteTitle(t){
+ deleted.delete(keyOf(t));
+ if(t.imdbId)deleted.delete(t.imdbId);
+ deleted.delete('t:'+String(t.title||'').trim().toLowerCase());
+}
+function setSeenExact(t,isSeen){
+ const k=keyOf(t);
+ if(isSeen)seen[k]=true;
+ else{delete seen[k];if(t.id!=null)delete seen[t.id]}
+}
+function previewImport(data){
+ const pool=syncPool();
+ const fresh=data.titles.filter(t=>!pool.some(x=>sameSyncTitle(x,t))).length;
+ return {total:data.titles.length,
+  seen:data.titles.filter(t=>t.seen).length,
+  deleted:data.deletedKeys.length,
+  fresh:fresh,existing:data.titles.length-fresh,skipped:data.skipped||0};
+}
+function applyImport(data){
+ if(!seen)seen={};
+ const pool=syncPool();
+ let addedCount=0;
+ data.titles.forEach(t=>{
+  const match=pool.find(x=>sameSyncTitle(x,t));
+  if(match){
+   undeleteTitle(match);
+   // اگر عنوان محلی است و چیزی کم دارد، از فایل کاملش کن؛ داده پایه دست نمی‌خورد
+   if(added.includes(match)){
+    if(!match.poster&&t.poster)match.poster=t.poster;
+    if(!match.altTitle&&t.altTitle)match.altTitle=t.altTitle;
+    if(match.rating==null&&t.rating!=null)match.rating=t.rating;
+    if(!match.year&&t.year)match.year=t.year;
+    if((!match.links||!match.links.length)&&t.links.length)match.links=t.links;
+   }
+   setSeenExact(match,t.seen);
+  }else{
+   let id='local-'+(t.imdbId||(normalize(t.title).replace(/ /g,'-')+'-'+(t.year||'x')));
+   while(added.some(x=>x.id===id))id+='-2';
+   const nt={id:id,title:t.title,altTitle:t.altTitle,year:t.year,type:t.type,
+    rating:t.rating,imdbId:t.imdbId,links:t.links,poster:t.poster};
+   added.push(nt);pool.push(nt);addedCount++;
+   undeleteTitle(nt);
+   setSeenExact(nt,t.seen);
+  }
+ });
+ // حذف‌شده‌های فایل آخر اعمال می‌شوند تا اگر عنوانی هم در titles بود هم در deletedKeys، حذف برنده باشد
+ data.deletedKeys.forEach(dk=>{
+  const internal=dk.startsWith('imdb:')?dk.slice(5):dk;
+  deleted.add(internal);
+  const match=pool.find(x=>(x.imdbId&&('imdb:'+x.imdbId)===dk)||x.imdbId===internal||
+   (dk.startsWith('t:')&&normalize(x.title)===normalize(dk.slice(2))));
+  if(match){deleted.add(keyOf(match));setSeenExact(match,false)}
+ });
+ saveAll();rebuildCatalog();render();
+ if(typeof backfillPosters==='function')backfillPosters();
+ const seenCount=catalog.filter(t=>seen[t._k]||seen[t.id]).length;
+ return {added:addedCount,total:catalog.length,seen:seenCount};
+}
+/* sync-core:end */
 let lastPickKey=null;
 function pickTonight(){
  if(!catalog.length){toast('فهرست هنوز بارگذاری نشده؛ یه لحظه صبر کن.');return}
@@ -388,6 +542,90 @@ $('pickAgain').onclick=pickTonight;
 $('pickClose').onclick=()=>$('pickModal').classList.remove('open');
 $('addOpen').onclick=()=>{$('addModal').classList.add('open');setTimeout(()=>$('addQ').focus(),50)};
 $('addClose').onclick=()=>$('addModal').classList.remove('open');
+let exportJson='',pendingImport=null;
+$('exportOpen').onclick=()=>{
+ if(!dataLoaded){toast('فهرست هنوز بارگذاری نشده؛ یه لحظه صبر کن.');return}
+ const d=buildExport();
+ exportJson=JSON.stringify(d,null,2);
+ $('exportText').value=exportJson;
+ $('exportSummary').textContent='وضعیت فعلی همین دستگاه صادر می‌شود: '+fa(d.titles.length)+' عنوان، '+
+  fa(d.titles.filter(t=>t.seen).length)+' دیده‌ام و '+fa(d.deletedKeys.length)+' حذف‌شده. '+
+  'این فایل را در ایمپورت نسخه دیگر بده تا مثل هم شوند.';
+ $('exportModal').classList.add('open');
+};
+$('exportClose').onclick=()=>$('exportModal').classList.remove('open');
+$('exportDownload').onclick=()=>{
+ const blob=new Blob([exportJson],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='saved-films-export.json';
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+ toast('فایل اکسپورت دانلود شد.');
+};
+$('exportCopy').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(exportJson);
+  toast('متن اکسپورت کپی شد.');
+ }catch(e){
+  const ta=$('exportText');ta.focus();ta.select();
+  let ok=false;
+  try{ok=document.execCommand('copy')}catch(err){}
+  toast(ok?'متن اکسپورت کپی شد.':'متن انتخاب شد؛ خودت کپی‌اش کن.');
+ }
+};
+function showImportPreview(){
+ const box=$('importPreview');
+ try{
+  pendingImport=parseImport($('importText').value);
+  const p=previewImport(pendingImport);
+  box.className='preview';
+  box.textContent='پیش‌نمایش: '+fa(p.total)+' عنوان ('+fa(p.fresh)+' تازه و '+fa(p.existing)+' موجود)، '+
+   fa(p.seen)+' دیده‌ام و '+fa(p.deleted)+' حذف‌شده.'+
+   (p.skipped?' '+fa(p.skipped)+' مورد نامعتبر رد می‌شود.':'')+
+   ' اگر درسته، «اعمال ایمپورت» را بزن.';
+  $('importApply').disabled=false;
+ }catch(e){
+  pendingImport=null;
+  box.className='preview error';
+  box.textContent=e.message;
+  $('importApply').disabled=true;
+ }
+ box.style.display='';
+}
+$('importOpen').onclick=()=>{
+ if(!dataLoaded){toast('فهرست هنوز بارگذاری نشده؛ یه لحظه صبر کن.');return}
+ pendingImport=null;
+ $('importApply').disabled=true;
+ $('importPreview').style.display='none';
+ $('importModal').classList.add('open');
+};
+$('importClose').onclick=()=>$('importModal').classList.remove('open');
+$('importPreviewBtn').onclick=showImportPreview;
+$('importText').addEventListener('input',()=>{
+ pendingImport=null;
+ $('importApply').disabled=true;
+ $('importPreview').style.display='none';
+});
+$('importFile').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0];
+ if(!f)return;
+ try{
+  const text=f.text?await f.text():await new Promise((res,rej)=>{
+   const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsText(f)});
+  $('importText').value=text;
+  showImportPreview();
+ }catch(err){toast('خواندن فایل نشد؛ متنش را بچسبان.')}
+ e.target.value='';
+});
+$('importApply').onclick=()=>{
+ if(!pendingImport)return;
+ const r=applyImport(pendingImport);
+ pendingImport=null;
+ $('importText').value='';
+ $('importModal').classList.remove('open');
+ toast('ایمپورت شد: '+fa(r.added)+' عنوان تازه اضافه شد؛ الان '+fa(r.total)+' عنوان و '+fa(r.seen)+' دیده‌ام داری.');
+};
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 async function imdbSearch(){
  const q=$('addQ').value.trim();
@@ -567,6 +805,14 @@ $('tonightOpen').innerHTML=ICONS.dice+'امشب چی ببینم؟';
 $('pickTitle').innerHTML=ICONS.dice+'امشب اینو ببین!';
 $('pickAgain').innerHTML=ICONS.shuffle+'یه دیگه';
 $('addOpen').innerHTML=ICONS.plus+'افزودن فیلم';
+$('exportOpen').innerHTML=ICONS.download+'اکسپورت';
+$('importOpen').innerHTML=ICONS.upload+'ایمپورت';
+$('exportTitle').innerHTML=ICONS.download+'اکسپورت فهرست';
+$('exportDownload').innerHTML=ICONS.download+'دانلود فایل JSON';
+$('exportCopy').innerHTML=ICONS.copy+'کپی متن';
+$('importTitle').innerHTML=ICONS.upload+'ایمپورت فهرست';
+$('importPreviewBtn').innerHTML=ICONS.eye+'پیش‌نمایش';
+$('importApply').innerHTML=ICONS.check+'اعمال ایمپورت';
 $('ratedToggle').innerHTML=ICONS.star+'فقط دارای نمره';
 $('ratedToggle').onclick=()=>{const sel=$('rated');sel.value=sel.value?'':'1';$('ratedToggle').classList.toggle('on',!!sel.value);render()};
 $('delTitle').innerHTML=ICONS.trash+'حذف شود؟';
@@ -589,7 +835,7 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
  localStorage.setItem(SEEN_BASE_KEY,JSON.stringify(baseSeenKeys));
  const locallyAddedKeys=new Set(added.map(keyOf));
  (d.deletedKeys||[]).forEach(k=>{if(!locallyAddedKeys.has(k))deleted.add(k)});
- saveAll();rebuildCatalog();render();backfillPosters();
+ saveAll();rebuildCatalog();render();backfillPosters();dataLoaded=true;
 }).catch(()=>{$('list').innerHTML='<div class="empty">بارگذاری فهرست ناموفق بود.</div>'});
 </script>
 </body>
