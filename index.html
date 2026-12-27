@@ -5,24 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>فیلم‌های سیوشده من</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23141a29%27%2F%3E%3Cg%20transform%3D%27rotate%28-8%2032%2034%29%27%3E%3Crect%20x%3D%2710%27%20y%3D%2724%27%20width%3D%2744%27%20height%3D%2730%27%20rx%3D%275%27%20fill%3D%27%23f5c518%27%2F%3E%3Cpath%20d%3D%27M12%2024l5-11h39l-4%2011z%27%20fill%3D%27%23f4f6fb%27%2F%3E%3Cpath%20d%3D%27M20%2013l-4%2011M32%2013l-4%2011M44%2013l-4%2011%27%20stroke%3D%27%23141a29%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M18%2036h28M18%2045h18%27%20stroke%3D%27%23141a29%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2747%27%20r%3D%278%27%20fill%3D%27%23fff3d6%27%2F%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2752%27%20r%3D%276%27%20fill%3D%27%23ffe3a3%27%2F%3E%3Cpath%20d%3D%27M44%2054h14l-3%208h-8z%27%20fill%3D%27%23e5534b%27%2F%3E%3C%2Fsvg%3E">
 <style>
-:root{color-scheme:dark;--bg:#0b0e14;--card:#171c28;--card2:#1e2536;--text:#f4f6fb;--muted:#9aa7bd;--accent:#f5c518;--accent2:#ff7a45;--border:#2a3348;--seen:#35b26f;--danger:#e5534b}
+:root{color-scheme:dark;--bg:#0b0e14;--card:#171c28;--card2:#1e2536;--text:#f4f6fb;--muted:#9aa7bd;--accent:#f5c518;--accent2:#ff7a45;--border:#2a3348;--seen:#35b26f;--danger:#e5534b;--controls:rgba(11,14,20,.88);--soft:rgba(255,255,255,.045)}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#eef0f3;--card:#ffffff;--card2:#f7f8fa;--text:#171a21;--muted:#626b7a;--border:#d9dee7;--controls:rgba(238,240,243,.9);--soft:rgba(20,26,41,.045)}body{background:radial-gradient(900px 420px at 85% -80px,rgba(245,197,24,.18),transparent 60%),radial-gradient(700px 380px at 0% 0%,rgba(255,92,115,.12),transparent 55%),var(--bg)}.card{box-shadow:0 10px 26px rgba(31,41,55,.10)}.stat{background:rgba(255,255,255,.08)}.chip{background:rgba(20,26,41,.04)}button,a.btn{background:rgba(20,26,41,.035)}.poster-fallback,.pick .poster-fallback-big,.result .thumb-fallback{background:linear-gradient(160deg,#e7ebf3,#d7deea)}.toast{background:#fff;color:var(--text)}}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 420px at 85% -80px,rgba(245,197,24,.16),transparent 60%),radial-gradient(700px 380px at 0% 0%,rgba(255,122,69,.12),transparent 55%),var(--bg);color:var(--text);font-family:Tahoma,system-ui,-apple-system,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(900px 420px at 85% -80px,rgba(245,197,24,.16),transparent 60%),radial-gradient(700px 380px at 0% 0%,rgba(255,122,69,.12),transparent 55%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,system-ui,-apple-system,sans-serif;min-height:100vh}
 svg.ic{width:16px;height:16px;flex:none;vertical-align:-3px}
 header{max-width:920px;margin:auto;padding:26px 16px 6px}
-.hero{background:linear-gradient(135deg,#232c44,#141a29 55%,#2a2113);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-h1{margin:0;font-size:clamp(24px,6vw,34px);display:flex;align-items:center;gap:10px}
-h1 .ic{width:34px;height:34px;color:var(--accent)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(520px 220px at 88% -70px,rgba(245,197,24,.24),transparent 62%),radial-gradient(420px 200px at 4% 115%,rgba(139,92,246,.20),transparent 62%),linear-gradient(135deg,#1b2338,#0d111c 56%,#241a0d);border:1px solid #3a435f;border-radius:22px;padding:34px 22px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.hero::before,.hero::after{content:"";position:absolute;inset-inline:0;height:16px;background:#05070c;background-image:radial-gradient(circle at 10px 8px,rgba(244,246,251,.88) 0 3.2px,transparent 3.7px);background-size:26px 16px;background-repeat:repeat-x;opacity:.9;pointer-events:none}
+.hero::before{top:0;border-bottom:1px solid rgba(245,197,24,.28)}
+.hero::after{bottom:0;border-top:1px solid rgba(245,197,24,.28)}
+.hero>*{position:relative;z-index:1}
+.hero .watermark{position:absolute;inset-inline-end:-18px;bottom:-24px;width:150px;height:150px;color:rgba(255,138,92,.13);transform:rotate(-14deg);pointer-events:none;z-index:0}
+.progress-label{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:12px}
+.progress-label b{color:var(--accent)}
+.progress-label .ic{color:#62d894}
+.seg{display:flex;gap:5px;background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:4px;min-width:0}
+.seg button{flex:1;justify-content:center;border:none;background:transparent;padding:8px 6px;border-radius:10px;white-space:nowrap}
+.seg button.active{background:#171c28;color:#fff;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.seg.seen-seg button.active{background:var(--seen)}
+.seg button .ic{width:15px;height:15px}
+.counter{color:var(--muted);font-size:13px;padding:0 2px}
+.counter b{color:var(--text)}
+.hidden-select{display:none!important}
+.toolbar-add{justify-content:center;background:#b3122f;border-color:#b3122f;color:#fff;font-weight:bold}
+@media(max-width:640px){.seg{flex-wrap:wrap}.seg button{flex:1 1 42%}.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}}
+h1{margin:0;font-size:clamp(24px,6vw,34px);display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+h1 .ic{width:36px;height:36px;color:var(--accent);filter:drop-shadow(0 4px 10px rgba(245,197,24,.35))}
+h1 .popcorn-ic{width:34px;height:34px;color:#ff8a5c;margin-inline-start:-4px;filter:drop-shadow(0 4px 10px rgba(255,122,69,.35))}
 .sub{color:var(--muted);font-size:13px;line-height:2;margin-top:8px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:16px}
-.stat{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}
-.stat .ic{width:22px;height:22px;color:var(--accent)}
+.stat{background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}
+.stat .ic{width:24px;height:24px;padding:5px;border-radius:10px;background:rgba(255,255,255,.06)}
+.stat:nth-child(1) .ic{color:#ffd83d;background:rgba(245,197,24,.14)}
+.stat:nth-child(2) .ic{color:#ff7a6e;background:rgba(229,83,75,.15)}
+.stat:nth-child(3) .ic{color:#b79cff;background:rgba(139,92,246,.17)}
+.stat:nth-child(4) .ic{color:#62d894;background:rgba(53,178,111,.15)}
+.stat:nth-child(5) .ic{color:#6ec3ff;background:rgba(56,150,255,.15)}
 .stat b{display:block;font-size:19px;line-height:1.2}
 .stat span{color:var(--muted);font-size:12px}
 .bar{height:10px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:99px;overflow:hidden;margin-top:14px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--seen),#7be0a3);border-radius:99px;transition:width .35s}
-.controls{position:sticky;top:0;z-index:20;background:rgba(11,14,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 16px;margin-top:16px}
+.controls{position:sticky;top:0;z-index:20;background:var(--controls);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 16px;margin-top:16px}
 .controls .inner{max-width:920px;margin:auto;display:flex;flex-direction:column;gap:9px}
 .search{position:relative}
 .search .ic{position:absolute;top:50%;inset-inline-start:13px;transform:translateY(-50%);color:var(--muted);width:18px;height:18px}
@@ -30,12 +57,19 @@ input,select{width:100%;background:var(--card);color:var(--text);border:1px soli
 .search input{padding-inline-start:40px}
 input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,197,24,.15)}
 .row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
+.field{position:relative;display:block;min-width:0}
+.field>.ic{position:absolute;top:50%;inset-inline-start:12px;transform:translateY(-50%);width:17px;height:17px;pointer-events:none;z-index:1}
+.field select{padding-inline-start:38px}
+.field.filter-all>.ic{color:#ffd83d}.field.filter-seen>.ic{color:#62d894}.field.filter-sort>.ic{color:#6ec3ff}.field.filter-rated>.ic{color:#ff9f43}
 main{max-width:920px;margin:auto;padding:16px 16px 44px;display:grid;gap:12px}
 .card{content-visibility:auto;contain-intrinsic-size:auto 190px;position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.32);overflow:hidden}
 .card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
 .card.seen{border-color:rgba(53,178,111,.65)}
 .card.seen::before{background:var(--seen)}
 .card.seen .title{color:#b9e7cb}
+.card.type-film::before{width:5px;background:linear-gradient(180deg,#e5534b,#f5c518)}
+.card.type-series::before{width:5px;background:linear-gradient(180deg,#8b5cf6,#c084fc)}
+.card.type-unknown::before{width:5px;background:linear-gradient(180deg,#64748b,#94a3b8)}
 .top{display:flex;gap:14px;align-items:flex-start}
 .poster{width:72px;height:108px;flex:none;border-radius:12px;object-fit:cover;background:rgba(255,255,255,.05);border:1px solid var(--border)}
 .poster-fallback{width:72px;height:108px;flex:none;border-radius:12px;background:linear-gradient(160deg,#2a3350,#1a2133);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent)}
@@ -48,7 +82,10 @@ main{max-width:920px;margin:auto;padding:16px 16px 44px;display:grid;gap:12px}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:rgba(255,255,255,.04);border-radius:99px;padding:4px 11px;font-size:12px;color:var(--muted);white-space:nowrap}
 .chip .ic{width:13px;height:13px}
 .chip.rating{color:#171106;background:linear-gradient(180deg,#ffd83d,var(--accent));border-color:var(--accent);font-weight:bold}
-.chip.type-film{color:#ffd83d}.chip.type-series{color:#8ecbff}
+.chip.year{color:#6ec3ff;background:rgba(56,150,255,.10);border-color:rgba(56,150,255,.35)}
+.chip.type-film{color:#ffb0a8;background:rgba(229,83,75,.13);border-color:rgba(229,83,75,.42)}
+.chip.type-series{color:#cdb4ff;background:rgba(139,92,246,.15);border-color:rgba(139,92,246,.45)}
+.chip.type-unknown{color:#cbd5e1;background:rgba(100,116,139,.14)}
 .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 button,a.btn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:9px 15px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;transition:.15s}
 button:hover,a.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
@@ -91,48 +128,49 @@ footer{max-width:920px;margin:auto;padding:0 16px 34px;color:var(--muted);font-s
 .toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#20293d;border:1px solid var(--border);color:var(--text);border-radius:14px;padding:11px 18px;font-size:14px;z-index:60;display:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .toast.show{display:block}
 @media(min-width:640px){.modal{align-items:center}}
-@media(max-width:480px){.row{flex-wrap:wrap}.row>*{flex:1 1 46%}.card{padding:14px}.title{font-size:16px}.poster,.poster-fallback{width:58px;height:87px}}
+@media(max-width:480px){.hero{padding:30px 16px}h1{font-size:23px;gap:7px}h1 .ic{width:30px;height:30px}h1 .popcorn-ic{width:28px;height:28px}.row{flex-wrap:wrap}.row>*{flex:1 1 46%}.field select{padding-inline-start:34px;font-size:13px}.card{padding:14px}.title{font-size:16px}.poster,.poster-fallback{width:58px;height:87px}.meta{gap:5px}.chip{padding:4px 8px}}
 </style>
 </head>
 <body>
 <header>
 <div class="hero">
 <h1 id="h1"></h1>
-<div class="sub">فهرست فیلم و سریال‌هایی که سیو کرده‌ام، با نمره IMDb. علامت «دیده‌ام»، حذف و افزودن روی مرورگر همین دستگاه ذخیره می‌شود.</div>
+<div class="sub">همهٔ فیلم و سریال‌هایی که از سیوهای اینستاگرام درآمده‌اند. این فهرست از <b style="color:var(--accent)">۱٬۸۹۲ سیویی</b> که اینستاگرام برگرداند استخراج شده، نه هر ۲٬۷۷۶ سیو. هرکدام را دیدی، دکمهٔ «دیده‌ام» زیرش را بزن؛ چرت‌وپرت‌ها را با دکمهٔ حذف پاک کن و فیلم تازه را با «افزودن فیلم» اضافه کن.<br>در نسخه گیت‌هاب، «دیده‌ام»، حذف و افزودن روی مرورگر همین دستگاه ذخیره می‌شود و بین دستگاه‌ها همگام نیست.</div>
 <div class="stats" id="stats"></div>
-<div class="bar"><i id="progress"></i></div>
+<div class="progress-label"><span id="progressLabel"></span><b id="progressPct"></b></div><div class="bar" style="margin-top:7px"><i id="progress"></i></div>
 </div>
 </header>
 <div class="controls"><div class="inner">
-<div class="search"><span id="searchIc"></span><input id="q" type="search" placeholder="جست‌وجوی اسم فیلم یا سریال…"></div>
-<div class="row">
-<select id="type"><option value="">همه</option><option value="film">فیلم</option><option value="series">سریال</option><option value="unknown">نامشخص</option></select>
-<select id="seen"><option value="">دیده‌ام و ندیده‌ام</option><option value="seen">فقط دیده‌ام</option><option value="unseen">فقط ندیده‌ام</option></select>
+<div class="search"><span id="searchIc"></span><input id="q" type="search" placeholder="جست‌وجوی عنوان… (مثلاً Interstellar یا شاتر)"></div>
+<div class="row"><div class="seg" id="typeSeg" role="group" aria-label="فیلتر نوع"></div><div class="seg seen-seg" id="seenSeg" role="group" aria-label="فیلتر دیده‌ام"></div></div>
+<div class="row hidden-select">
+<label class="field filter-all"><span data-field-icon="filter"></span><select id="type"><option value="">همه</option><option value="film">فیلم</option><option value="series">سریال</option><option value="unknown">نامشخص</option></select></label>
+<label class="field filter-seen"><span data-field-icon="eye"></span><select id="seen"><option value="">دیده‌ام و ندیده‌ام</option><option value="seen">فقط دیده‌ام</option><option value="unseen">فقط ندیده‌ام</option></select></label>
 </div>
-<div class="row">
-<select id="sort"><option value="rating">مرتب‌سازی: نمره IMDb</option><option value="year">مرتب‌سازی: سال</option><option value="title">مرتب‌سازی: نام</option></select>
-<select id="rated"><option value="">همه نمره‌ها</option><option value="1">فقط دارای نمره</option></select>
+<div class="row"><button type="button" id="ratedToggle" style="justify-content:center"></button><label class="field filter-sort"><span data-field-icon="sort"></span><select id="sort"><option value="rating">بالاترین نمره IMDb</option><option value="year">جدیدترین سال</option><option value="yearAsc">قدیمی‌ترین سال</option><option value="title">نام عنوان</option></select></label>
+<label class="field filter-rated hidden-select"><span data-field-icon="star"></span><select id="rated"><option value="">همه نمره‌ها</option><option value="1">فقط دارای نمره</option></select></label>
 </div>
+<div class="counter" id="counter"></div>
 <button class="tonightbtn" id="tonightOpen"></button>
-<button class="primary addbtn" id="addOpen"></button>
+<button class="toolbar-add addbtn" id="addOpen"></button>
 </div></div>
 <main id="list"></main>
 <div style="max-width:920px;margin:auto;padding:0 16px"><button id="more" class="addbtn" style="display:none;width:100%"></button></div>
-<footer>این فهرست به‌صورت خودکار به‌روزرسانی می‌شود. «دیده‌ام»، حذف و افزودن فقط در مرورگر همین دستگاه ذخیره می‌شوند و بین دستگاه‌ها همگام نیستند؛ عنوان حذف‌شده با به‌روزرسانی فهرست هم برنمی‌گردد.</footer>
+<footer><b style="color:var(--text)">دربارهٔ این فهرست</b><br>همهٔ نمره‌ها با دیتاست رسمی IMDb (دسامبر ۲۰۲۶) تطبیق و بازبینی شده‌اند؛ نمره‌هایی که از کپشن پست‌ها آمده بودند هم هرجا با IMDb اختلاف داشتند اصلاح شدند (مثلاً V for Vengeance از ۱۰ به نمرهٔ واقعی IMDb برگشت). فقط ۷ عنوان نمره ندارند: چندتایشان اصلاً فیلم نیستند (آهنگ، میم، نمایش تئاتر یا اسم بازیگر) و برای بقیه در IMDb نمره‌ای ثبت نشده است. نمره‌ها با گذر زمان ممکن است کمی تغییر کنند.<br>عنوان‌های تکراری ادغام شده‌اند و همه لینک‌های پست و اسم دیگر عنوان زیر نام اصلی مانده‌اند. سال و نوع از IMDb کامل شده‌اند؛ کلیک روی نمره صفحه IMDb را باز می‌کند و لینک پست اینستاگرام هم کنار هر عنوان هست.<br>حذف بعد از تأیید برای همیشه است و عنوان حذف‌شده با سیو دوباره برنمی‌گردد. در نسخه گیت‌هاب، «دیده‌ام»، حذف و افزودن فقط در مرورگر همین دستگاه ذخیره می‌شوند و بین دستگاه‌ها همگام نیستند.</footer>
 
 <div class="modal" id="delModal"><div class="sheet">
 <h2 id="delTitle"></h2>
 <p id="delText"></p>
-<div class="actions"><button class="danger" id="delYes"></button><button id="delNo">نه، نگهش دار</button></div>
+<div class="actions"><button class="danger" id="delYes"></button><button id="delNo">لغو</button></div>
 </div></div>
 
 <div class="modal" id="addModal"><div class="sheet">
 <h2 id="addTitle"></h2>
-<p>اسم فیلم یا سریال را بزن تا جست‌وجو شود و از نتیجه‌ها انتخاب کنی؛ عنوان انتخاب‌شده با شناسه IMDb اضافه می‌شود. اگر جست‌وجو جواب نداد، دستی اضافه‌اش کن.</p>
-<div class="search"><span id="addSearchIc"></span><input id="addQ" type="search" placeholder="مثلاً Inception"></div>
+<p>اسم فیلم یا سریال را بنویس تا جست‌وجو شود؛ بعد از بین نتایج انتخابش کن تا با سال و شناسه IMDb به فهرست اضافه شود. در نسخه گیت‌هاب جست‌وجو از TVmaze و Wikidata انجام می‌شود، پس نمره و بازیگران در نتایج نیستند.</p>
+<div class="search"><span id="addSearchIc"></span><input id="addQ" type="search" placeholder="مثلاً Dune یا Breaking Bad"></div>
 <div class="actions"><button class="primary" id="addSearch"></button><button id="addClose">بستن</button></div>
 <div id="addResults"></div>
-<div class="note">افزودن دستی:</div>
+<div class="note"><b style="color:var(--text)">افزودن دستی</b><br>اگر پیدا نشد، خودت با اسم و سال (اختیاری) اضافه‌اش کن.</div>
 <input id="mTitle" placeholder="اسم فیلم یا سریال" style="margin-top:8px">
 <div class="row">
 <input id="mYear" type="number" inputmode="numeric" placeholder="سال (اختیاری)">
@@ -164,9 +202,18 @@ const ICONS={
  chart:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
  help:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1.5"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>',
  dice:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.2" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.3" fill="currentColor" stroke="none"/></svg>',
+ clapper:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5h16.5v8A1.5 1.5 0 0 1 19 20H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="m4.7 10.5 1.7-5.4A1.5 1.5 0 0 1 8.3 4l11 3.2a1.5 1.5 0 0 1 1 1.9l-.5 1.4"/><path d="m8 5.2-1.5 4.7M12.5 6.5 11 11M17 7.8 15.5 11M8 15h8M8 18h5"/></svg>',
+ popcorn:'<svg class="ic popcorn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 10h11l-1.4 10H7.9z"/><path d="M9.5 10.2 10.2 20M14.5 10.2 13.8 20"/><path d="M7 10a3 3 0 0 1-.6-5.9A3.4 3.4 0 0 1 12 3a3.4 3.4 0 0 1 5.6 1.1A3 3 0 0 1 17 10"/><circle cx="9" cy="6.5" r=".4" fill="currentColor"/><circle cx="14.8" cy="6" r=".4" fill="currentColor"/></svg>',
+ filter:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6.2 7.2v5.1L10.2 19v-6.8z"/></svg>',
+ sort:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M4.5 14.5 7 17l2.5-2.5M17 20V7M14.5 9.5 17 7l2.5 2.5"/></svg>',
+ bookmark:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-6-4-6 4z"/></svg>',
+ grid:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+ list:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',
+ eyeOff:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M10.6 6C11 5.7 11.5 5.5 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.7M6.6 7.6A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5c1.2 0 2.3-.3 3.3-.7"/></svg>',
+ sliders:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
  shuffle:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5h4.5V8M4 20 20.5 3.5M16 20.5h4.5V16M4 4l5.5 5.5M13.5 13.5 20.5 20.5"/></svg>'
 };
-const SEEN_KEY='saved-films-seen-v1',DEL_KEY='saved-films-deleted-v1',ADD_KEY='saved-films-added-v1';
+const SEEN_KEY='saved-films-seen-v1',DEL_KEY='saved-films-deleted-v1',ADD_KEY='saved-films-added-v1',SEEN_BASE_KEY='saved-films-seen-base-v1';
 const $=id=>document.getElementById(id);
 const fa=n=>Number(n).toLocaleString('fa-IR');
 function load(k,f){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?f:v}catch(e){return f}}
@@ -186,7 +233,7 @@ function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 let toastTimer;
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
 let catalog=[],filtered=[],shown=60,statEls=null;
-function normalize(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function normalize(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ه').replace(/\u200c/g,' ').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
 function rebuildCatalog(){
  catalog=allTitles();
  catalog.forEach(t=>{t._k=keyOf(t);t._s=normalize((t.title||'')+' '+(t.altTitle||'')+' '+(t.year||''))});
@@ -202,21 +249,22 @@ function posterEl(t){
 }
 function buildCard(t){
  const isSeen=!!(seen[t._k]||seen[t.id]);
- const card=el('article','card'+(isSeen?' seen':''));card.dataset.key=t._k;
+ const card=el('article','card type-'+(t.type||'unknown')+(isSeen?' seen':''));card.dataset.key=t._k;
  const top=el('div','top');top.append(posterEl(t));
  const body=el('div','cardbody'),head=el('div','cardhead'),tw=el('div');
  tw.append(el('div','title',t.title||''));
  if(t.altTitle)tw.append(el('div','alt',t.altTitle));
  const meta=el('div','meta');
- const rc=el('span','chip'+(t.rating?' rating':''));rc.append(iconSpan('star'),document.createTextNode(t.rating?Number(t.rating).toFixed(1):'بدون نمره'));meta.append(rc);
- if(t.year){const yc=el('span','chip');yc.append(iconSpan('calendar'),document.createTextNode(String(t.year)));meta.append(yc)}
+ const rc=el('span','chip'+(t.rating?' rating':''));rc.append(iconSpan('star'),document.createTextNode(t.rating?fa(Number(t.rating).toFixed(1))+' IMDb':(t.imdbId?'— IMDb':'—')));meta.append(rc);
+ const yc=el('span','chip year');yc.append(iconSpan('calendar'),document.createTextNode(t.year?String(t.year).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):'سال نامشخص'));meta.append(yc);
+ if(isSeen){const sc=el('span','chip');sc.style.cssText='color:#62d894;background:rgba(53,178,111,.14);border-color:rgba(53,178,111,.45)';sc.append(iconSpan('check'),document.createTextNode('دیده‌شده'));meta.append(sc)}
  const tc=el('span','chip type-'+(t.type||'unknown'));tc.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'),document.createTextNode(typeFa(t.type)));meta.append(tc);
  head.append(tw,meta);body.append(head);
  const act=el('div','actions');
  const seenBtn=el('button',isSeen?'on':'');seenBtn.dataset.act='seen';seenBtn.dataset.key=t._k;
  seenBtn.append(iconSpan(isSeen?'check':'eye'),document.createTextNode('دیده‌ام'));act.append(seenBtn);
  if(t.imdbId){const a=el('a','btn');a.target='_blank';a.rel='noopener';a.href='https://www.imdb.com/title/'+encodeURIComponent(t.imdbId)+'/';a.append(iconSpan('star'),document.createTextNode('IMDb'));act.append(a)}
- (t.links||[]).forEach((l,i)=>{const a=el('a','btn');a.target='_blank';a.rel='noopener';a.href=l;a.append(iconSpan('link'),document.createTextNode('پست منبع'+(t.links.length>1?' '+fa(i+1):'')));act.append(a)});
+ (t.links||[]).forEach((l,i)=>{const a=el('a','btn');a.target='_blank';a.rel='noopener';a.href=l;a.append(iconSpan('link'),document.createTextNode(t.links.length>1?'پست '+fa(i+1):'پست اینستاگرام'));act.append(a)});
  const del=el('button','del');del.dataset.act='del';del.dataset.key=t._k;del.append(iconSpan('trash'),document.createTextNode('حذف'));act.append(del);
  body.append(act);top.append(body);card.append(top);
  return card;
@@ -224,15 +272,15 @@ function buildCard(t){
 function updateStats(){
  const seenCount=catalog.filter(t=>seen[t._k]||seen[t.id]).length;
  if(!statEls){
-  const defs=[['chart',catalog.length,'مجموع عنوان'],['film',catalog.filter(t=>t.type==='film').length,'فیلم'],['tv',catalog.filter(t=>t.type==='series').length,'سریال'],['eye','','دیده‌ام'],['search','','در حال نمایش']];
+  const defs=[['bookmark',catalog.length,'عنوان'],['film',catalog.filter(t=>t.type==='film').length,'فیلم'],['tv',catalog.filter(t=>t.type==='series').length,'سریال'],['star',catalog.filter(t=>t.rating).length,'دارای نمره IMDb'],['eye','','دیده‌ام']];
   $('stats').replaceChildren(...defs.map(([ic,val,label])=>{
    const d=el('div','stat');d.append(iconSpan(ic));
    const w=el('div'),b=el('b',null,val===''? '' : fa(val));w.append(b,el('span',null,label));d.append(w);d._b=b;return d}));
   statEls=[...$('stats').children];
  }
- statEls[3]._b.textContent=fa(seenCount)+' از '+fa(catalog.length);
- statEls[4]._b.textContent=fa(filtered.length);
- $('progress').style.width=(catalog.length?seenCount/catalog.length*100:0)+'%';
+ document.querySelectorAll('#seenSeg button span').forEach((el,i)=>{el.textContent=['همه','دیده‌ام ('+fa(seenCount)+')','ندیده‌ام ('+fa(catalog.length-seenCount)+')'][i]});
+ statEls[4]._b.textContent=fa(seenCount)+' ('+fa(catalog.length?Math.round(seenCount/catalog.length*100):0)+'٪)';
+ const pct=catalog.length?Math.round(seenCount/catalog.length*100):0;$('progress').style.width=pct+'%';$('progressPct').textContent=fa(pct)+'٪';
 }
 function render(keepShown){
  const q=normalize($('q').value),ty=$('type').value,sn=$('seen').value,rt=$('rated').value,so=$('sort').value;
@@ -244,7 +292,7 @@ function render(keepShown){
   if(sn==='seen'&&!isSeen)return false;
   if(sn==='unseen'&&isSeen)return false;
   return words.every(w=>t._s.includes(w))});
- filtered.sort((a,b)=>so==='rating'?((b.rating||0)-(a.rating||0)):so==='year'?((b.year||0)-(a.year||0)):(a.title||'').localeCompare(b.title||''));
+ filtered.sort((a,b)=>{const byTitle=(a.title||'').localeCompare(b.title||'','fa');if(so==='rating')return ((b.rating||0)-(a.rating||0))||((b.year||0)-(a.year||0))||byTitle;if(so==='year')return (a.year?0:1)-(b.year?0:1)||((b.year||0)-(a.year||0))||byTitle;if(so==='yearAsc')return (a.year?0:1)-(b.year?0:1)||((a.year||0)-(b.year||0))||byTitle;return byTitle});
  if(!keepShown)shown=60;
  const frag=document.createDocumentFragment();
  if(!filtered.length)frag.append(el('div','empty','چیزی پیدا نشد.'));
@@ -253,6 +301,9 @@ function render(keepShown){
  const more=$('more'),rest=filtered.length-shown;
  more.style.display=rest>0?'':'none';
  if(rest>0)more.textContent='نمایش بیشتر ('+fa(rest)+' عنوان دیگر)';
+ const typeLabel=ty==='film'?'فیلم':ty==='series'?'سریال':ty==='unknown'?'عنوان نامشخص':'عنوان';
+ const seenLabel=sn==='seen'?' دیده‌شده':sn==='unseen'?' ندیده':'';
+ $('counter').innerHTML='<b>'+fa(filtered.length)+'</b> '+typeLabel+seenLabel+(rt?' با نمره IMDb':'')+(q?' برای «'+escapeHtml($('q').value.trim())+'»':'');
  updateStats();
 }
 $('more').addEventListener('click',()=>{shown+=60;render(true)});
@@ -271,7 +322,7 @@ $('list').addEventListener('click',e=>{
    updateStats()}
  }else{
   pendingDelete=t;
-  $('delText').innerHTML='«<b dir="ltr">'+escapeHtml(t.title)+'</b>» از فهرست حذف شود؟ حذف روی همین دستگاه ذخیره می‌شود و با به‌روزرسانی فهرست هم برنمی‌گردد.';
+  $('delText').innerHTML='«<b dir="ltr">'+escapeHtml(t.title)+'</b>»'+(t.year?' ('+String(t.year).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+')':'')+' برای همیشه از فهرست حذف می‌شود و برنمی‌گردد.';
   $('delModal').classList.add('open');
  }
 });
@@ -286,7 +337,9 @@ $('delYes').onclick=()=>{
 };
 function addTitle(t){
  const k=keyOf(t);
- if(allTitles().some(x=>keyOf(x)===k)){toast('این عنوان از قبل در فهرست هست.');return false}
+ const normTitle=x=>normalize(x.title||'');
+ const duplicate=allTitles().some(x=>keyOf(x)===k||(t.imdbId&&x.imdbId===t.imdbId)||(normTitle(x)===normTitle(t)&&(!t.year||!x.year||Number(x.year)===Number(t.year))));
+ if(duplicate){toast('این عنوان از قبل در فهرست هست.');return false}
  deleted.delete(k);
  added.push(t);saveAll();rebuildCatalog();render();toast('«'+t.title+'» اضافه شد.');
  return true;
@@ -316,7 +369,7 @@ function pickTonight(){
   if(t.altTitle)frag.append(el('div','palt',t.altTitle));
   const meta=el('div','meta');
   const rc=el('span','chip'+(t.rating?' rating':''));rc.append(iconSpan('star'),document.createTextNode(t.rating?Number(t.rating).toFixed(1):'بدون نمره'));meta.append(rc);
-  if(t.year){const yc=el('span','chip');yc.append(iconSpan('calendar'),document.createTextNode(String(t.year)));meta.append(yc)}
+  if(t.year){const yc=el('span','chip year');yc.append(iconSpan('calendar'),document.createTextNode(String(t.year)));meta.append(yc)}
   const tc=el('span','chip type-'+(t.type||'unknown'));tc.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'),document.createTextNode(typeFa(t.type)));meta.append(tc);
   frag.append(meta);
   if(t.imdbId){
@@ -401,7 +454,8 @@ async function imdbSearch(){
  for(const x of searchResults){if(!x.poster)x.poster=await fetchPoster(x.title,x.imdbId)}
  $('addResults').innerHTML=searchResults.map((x,i)=>{
   const thumb=x.poster?'<img class="thumb" loading="lazy" alt="" src="'+escapeHtml(x.poster)+'">':'<span class="thumb-fallback">'+typeIcon(x.type)+'</span>';
-  return '<button class="result" data-i="'+i+'">'+thumb+'<span class="grow"><span class="t">'+escapeHtml(x.title)+'</span><span class="m" style="display:block">'+typeFa(x.type)+(x.year?' • '+x.year:'')+(x.desc?' • '+escapeHtml(x.desc):'')+'</span></span>'+ICONS.plus+'</button>'}).join('')+
+  const inList=allTitles().some(t=>(x.imdbId&&t.imdbId===x.imdbId)||(normalize(t.title)===normalize(x.title)&&(!x.year||!t.year||Number(t.year)===Number(x.year))));
+  return '<button class="result" data-i="'+i+'"'+(inList?' disabled style="opacity:.55;cursor:default"':'')+'>'+thumb+'<span class="grow"><span class="t">'+escapeHtml(x.title)+'</span><span class="m" style="display:block">'+typeFa(x.type)+(x.year?' • '+x.year:'')+(x.desc?' • '+escapeHtml(x.desc):'')+'</span></span>'+(inList?'<span>در فهرست هست</span>':ICONS.plus)+'</button>'}).join('')+
   '<div class="note">نمره IMDb در نتیجه جست‌وجو نیست، پس عنوان بدون نمره اضافه می‌شود؛ اگر نمره‌اش را مطمئنی، دستی واردش کن.</div>';
 }
 // پوستر از هر منبعی که در مرورگر کار کند: TVmaze، مقاله ویکی‌پدیا (فایل پوستر)، Wikidata P18
@@ -482,6 +536,7 @@ $('mAdd').onclick=async()=>{
  const title=$('mTitle').value.trim();
  if(!title){toast('اسم فیلم را بزن.');return}
  const year=parseInt($('mYear').value,10);
+ if($('mYear').value.trim()&&(isNaN(year)||year<1800||year>2100)){toast('سال باید یک عدد چهاررقمی باشد (مثلاً ۲۰۱۴).');return}
  const rating=parseFloat($('mRating').value);
  const t={id:'local-'+Date.now(),title:title,altTitle:null,
   year:isNaN(year)?null:year,type:$('mType').value,
@@ -491,21 +546,50 @@ $('mAdd').onclick=async()=>{
 let qTimer;
 $('q').addEventListener('input',()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>render(),120)});
 ['type','seen','sort','rated'].forEach(id=>$(id).addEventListener('change',()=>render()));
-$('h1').innerHTML=ICONS.film+'فیلم‌های سیوشده من';
+$('h1').innerHTML=ICONS.clapper+'فیلم‌های سیوشده<span style="color:var(--accent)">.</span>'+ICONS.popcorn;
+document.querySelector('.hero').insertAdjacentHTML('beforeend','<span class="watermark">'+ICONS.popcorn.replace('popcorn-ic','')+'</span>');
+$('progressLabel').innerHTML=ICONS.eye+' پیشرفت دیدن';
 $('searchIc').innerHTML=ICONS.search;$('addSearchIc').innerHTML=ICONS.search;
+document.querySelectorAll('[data-field-icon]').forEach(e=>{e.outerHTML=ICONS[e.dataset.fieldIcon]});
+function buildSeg(id,selectId,items){
+ const seg=$(id),sel=$(selectId);
+ items.forEach(([value,icon,label])=>{
+  const b=document.createElement('button');b.type='button';b.dataset.value=value;
+  b.innerHTML=ICONS[icon]+'<span>'+label+'</span>';
+  b.classList.toggle('active',sel.value===value);
+  b.onclick=()=>{sel.value=value;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()};
+  seg.append(b);
+ });
+}
+buildSeg('typeSeg','type',[['','grid','همه'],['film','film','فیلم'],['series','tv','سریال'],['unknown','help','نامشخص']]);
+buildSeg('seenSeg','seen',[['','list','همه'],['seen','eye','دیده‌ام'],['unseen','eyeOff','ندیده‌ام']]);
 $('tonightOpen').innerHTML=ICONS.dice+'امشب چی ببینم؟';
 $('pickTitle').innerHTML=ICONS.dice+'امشب اینو ببین!';
 $('pickAgain').innerHTML=ICONS.shuffle+'یه دیگه';
 $('addOpen').innerHTML=ICONS.plus+'افزودن فیلم';
-$('delTitle').innerHTML=ICONS.trash+'حذف عنوان';
-$('delYes').innerHTML=ICONS.trash+'آره، حذفش کن';
+$('ratedToggle').innerHTML=ICONS.star+'فقط دارای نمره';
+$('ratedToggle').onclick=()=>{const sel=$('rated');sel.value=sel.value?'':'1';$('ratedToggle').classList.toggle('on',!!sel.value);render()};
+$('delTitle').innerHTML=ICONS.trash+'حذف شود؟';
+$('delYes').innerHTML=ICONS.trash+'بله، حذف کن';
 $('addTitle').innerHTML=ICONS.plus+'افزودن فیلم';
 $('addSearch').innerHTML=ICONS.search+'جست‌وجو';
 $('mAdd').innerHTML=ICONS.plus+'افزودن دستی';
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
  base=d.titles||[];
- if(!seen){seen={};base.forEach(t=>{if(t.seenInitial)seen[keyOf(t)]=true});saveAll()}
- rebuildCatalog();render();backfillPosters();
+ const baseSeenKeys=base.filter(t=>t.seenInitial).map(keyOf);
+ if(!seen){seen={};baseSeenKeys.forEach(k=>seen[k]=true)}
+ else{
+  const previousBaseSeen=load(SEEN_BASE_KEY,null);
+  if(Array.isArray(previousBaseSeen)){
+   const previous=new Set(previousBaseSeen),current=new Set(baseSeenKeys);
+   current.forEach(k=>{if(!previous.has(k))seen[k]=true});
+   previous.forEach(k=>{if(!current.has(k))delete seen[k]});
+  }
+ }
+ localStorage.setItem(SEEN_BASE_KEY,JSON.stringify(baseSeenKeys));
+ const locallyAddedKeys=new Set(added.map(keyOf));
+ (d.deletedKeys||[]).forEach(k=>{if(!locallyAddedKeys.has(k))deleted.add(k)});
+ saveAll();rebuildCatalog();render();backfillPosters();
 }).catch(()=>{$('list').innerHTML='<div class="empty">بارگذاری فهرست ناموفق بود.</div>'});
 </script>
 </body>

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "titles": [
   {
    "id": 1,
@@ -5577,5 +5577,10 @@
    "seenInitial": false,
    "poster": "https://m.media-amazon.com/images/M/MV5BMzJkNzI3ZmEtZmRhOS00YTM1LWI3OTAtZmVjZmNkODIxNmFmXkEyXkFqcGc@._V1_UX182_CR0,0,182,268_AL_.jpg"
   }
+ ],
+ "deletedKeys": [
+  "t:kismetse olur",
+  "t:rah-e bi payan",
+  "t:تق تق"
  ]
 }
