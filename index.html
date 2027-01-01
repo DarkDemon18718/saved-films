@@ -2,171 +2,212 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>فیلم‌های سیوشده من</title>
+<title>فیلم‌های سیوشده</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23141a29%27%2F%3E%3Cg%20transform%3D%27rotate%28-8%2032%2034%29%27%3E%3Crect%20x%3D%2710%27%20y%3D%2724%27%20width%3D%2744%27%20height%3D%2730%27%20rx%3D%275%27%20fill%3D%27%23f5c518%27%2F%3E%3Cpath%20d%3D%27M12%2024l5-11h39l-4%2011z%27%20fill%3D%27%23f4f6fb%27%2F%3E%3Cpath%20d%3D%27M20%2013l-4%2011M32%2013l-4%2011M44%2013l-4%2011%27%20stroke%3D%27%23141a29%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M18%2036h28M18%2045h18%27%20stroke%3D%27%23141a29%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2747%27%20r%3D%278%27%20fill%3D%27%23fff3d6%27%2F%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2752%27%20r%3D%276%27%20fill%3D%27%23ffe3a3%27%2F%3E%3Cpath%20d%3D%27M44%2054h14l-3%208h-8z%27%20fill%3D%27%23e5534b%27%2F%3E%3C%2Fsvg%3E">
 <style>
-:root{color-scheme:dark;--bg:#0b0e14;--card:#171c28;--card2:#1e2536;--text:#f4f6fb;--muted:#9aa7bd;--accent:#f5c518;--accent2:#ff7a45;--border:#2a3348;--seen:#35b26f;--danger:#e5534b;--controls:rgba(11,14,20,.88);--soft:rgba(255,255,255,.045)}
-@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#eef0f3;--card:#ffffff;--card2:#f7f8fa;--text:#171a21;--muted:#626b7a;--border:#d9dee7;--controls:rgba(238,240,243,.9);--soft:rgba(20,26,41,.045)}body{background:radial-gradient(900px 420px at 85% -80px,rgba(245,197,24,.18),transparent 60%),radial-gradient(700px 380px at 0% 0%,rgba(255,92,115,.12),transparent 55%),var(--bg)}.card{box-shadow:0 10px 26px rgba(31,41,55,.10)}.stat{background:rgba(255,255,255,.08)}.chip{background:rgba(20,26,41,.04)}button,a.btn{background:rgba(20,26,41,.035)}.poster-fallback,.pick .poster-fallback-big,.result .thumb-fallback{background:linear-gradient(160deg,#e7ebf3,#d7deea)}.toast{background:#fff;color:var(--text)}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap');
+:root{color-scheme:dark;--bg:#0b1020;--surface:#141b2e;--surface2:#1c2742;--text:#f4f6fb;--dim:#9aa7c2;--muted:#9aa7c2;--border:rgba(154,167,194,.18);--accent:#f5c518;--accent-soft:rgba(245,197,24,.14);--on-accent:#171106;--seen:#2dd4bf;--on-seen:#04211d;--series:#f5c518;--danger:#f87171}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 420px at 85% -80px,rgba(245,197,24,.16),transparent 60%),radial-gradient(700px 380px at 0% 0%,rgba(255,122,69,.12),transparent 55%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,system-ui,-apple-system,sans-serif;min-height:100vh}
+body{margin:0;font-family:Vazirmatn,Tahoma,system-ui,sans-serif;background:radial-gradient(60rem 30rem at 50% -10rem,rgba(245,197,24,.08),transparent 60%),var(--bg);color:var(--text)}
+main.app{max-width:64rem;margin:0 auto;padding:1rem .75rem 2.5rem}
+button{font-family:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font-family:inherit}
 svg.ic{width:16px;height:16px;flex:none;vertical-align:-3px}
-header{max-width:920px;margin:auto;padding:26px 16px 6px}
-.hero{position:relative;overflow:hidden;color:#f4f6fb;background:radial-gradient(520px 220px at 88% -70px,rgba(245,197,24,.24),transparent 62%),radial-gradient(420px 200px at 4% 115%,rgba(139,92,246,.20),transparent 62%),linear-gradient(135deg,#1b2338,#0d111c 56%,#241a0d);border:1px solid #3a435f;border-radius:22px;padding:34px 22px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
-.hero::before,.hero::after{content:"";position:absolute;inset-inline:0;height:16px;background:#05070c;background-image:radial-gradient(circle at 10px 8px,rgba(244,246,251,.88) 0 3.2px,transparent 3.7px);background-size:26px 16px;background-repeat:repeat-x;opacity:.9;pointer-events:none}
-.hero::before{top:0;border-bottom:1px solid rgba(245,197,24,.28)}
-.hero::after{bottom:0;border-top:1px solid rgba(245,197,24,.28)}
-.hero>*{position:relative;z-index:1}
-.hero .sub{color:#aeb9cc}.hero .watermark{position:absolute;inset-inline-end:-18px;bottom:-24px;width:150px;height:150px;color:rgba(255,138,92,.13);transform:rotate(-14deg);pointer-events:none;z-index:0}
-.hero .watermark .ic{width:100%;height:100%}.progress-label{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:12px}
-.progress-label b{color:var(--accent)}
-.progress-label .ic{color:#62d894}
-.seg{display:flex;gap:5px;background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:4px;min-width:0}
-.seg button{flex:1;justify-content:center;border:none;background:transparent;padding:8px 6px;border-radius:10px;white-space:nowrap}
-.seg button.active{background:#171c28;color:#fff;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.seg.seen-seg button.active{background:var(--seen)}
-.seg button .ic{width:15px;height:15px}
-.counter{color:var(--muted);font-size:13px;padding:0 2px}
-.counter b{color:var(--text)}
-.hidden-select{display:none!important}
-.toolbar-add{justify-content:center;background:#b3122f;border-color:#b3122f;color:#fff;font-weight:bold}
-@media(max-width:640px){.seg{flex-wrap:wrap}.seg button{flex:1 1 42%}.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}}
-h1{margin:0;font-size:clamp(24px,6vw,34px);display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
-h1 .ic{width:36px;height:36px;color:var(--accent);filter:drop-shadow(0 4px 10px rgba(245,197,24,.35))}
-h1 .popcorn-ic{width:34px;height:34px;color:#ff8a5c;margin-inline-start:-4px;filter:drop-shadow(0 4px 10px rgba(255,122,69,.35))}
-.sub{color:var(--muted);font-size:13px;line-height:2;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:16px}
-.stat{background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}
-.stat .ic{width:24px;height:24px;padding:5px;border-radius:10px;background:rgba(255,255,255,.06)}
-.stat:nth-child(1) .ic{color:#ffd83d;background:rgba(245,197,24,.14)}
-.stat:nth-child(2) .ic{color:#ff7a6e;background:rgba(229,83,75,.15)}
-.stat:nth-child(3) .ic{color:#b79cff;background:rgba(139,92,246,.17)}
-.stat:nth-child(4) .ic{color:#62d894;background:rgba(53,178,111,.15)}
-.stat:nth-child(5) .ic{color:#6ec3ff;background:rgba(56,150,255,.15)}
-.stat b{display:block;font-size:19px;line-height:1.2}
-.stat span{color:var(--muted);font-size:12px}
-.bar{height:10px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:99px;overflow:hidden;margin-top:14px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--seen),#7be0a3);border-radius:99px;transition:width .35s}
-.controls{position:sticky;top:0;z-index:20;background:var(--controls);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 16px;margin-top:16px}
-.controls .inner{max-width:920px;margin:auto;display:flex;flex-direction:column;gap:9px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:.7rem .25rem;text-align:center;min-width:0}
+.stat b{font-size:1.1rem;font-weight:900;white-space:nowrap}
+.stat span{display:block;font-size:11px;color:var(--dim);margin-top:.15rem;white-space:nowrap}
+.progress{height:.5rem;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:.5rem}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(to left,var(--accent),var(--seen));border-radius:99px;transition:width .35s}
 .search{position:relative}
-.search .ic{position:absolute;top:50%;inset-inline-start:13px;transform:translateY(-50%);color:var(--muted);width:18px;height:18px}
-input,select{width:100%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:13px;padding:11px 13px;font:inherit;font-size:14px;outline:none}
-.search input{padding-inline-start:40px}
-input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,197,24,.15)}
-.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
-.field{position:relative;display:block;min-width:0}
-.field>.ic{position:absolute;top:50%;inset-inline-start:12px;transform:translateY(-50%);width:17px;height:17px;pointer-events:none;z-index:1}
-.field select{padding-inline-start:38px}
-.field.filter-all>.ic{color:#ffd83d}.field.filter-seen>.ic{color:#62d894}.field.filter-sort>.ic{color:#6ec3ff}.field.filter-rated>.ic{color:#ff9f43}
-main{max-width:920px;margin:auto;padding:16px 16px 44px;display:grid;gap:12px}
-.card{content-visibility:auto;contain-intrinsic-size:auto 190px;position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.32);overflow:hidden}
-.card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
-.card.seen{border-color:rgba(53,178,111,.65)}
-.card.seen::before{background:var(--seen)}
-.card.seen .title{color:#b9e7cb}
-.card.type-film::before{width:5px;background:linear-gradient(180deg,#e5534b,#f5c518)}
-.card.type-series::before{width:5px;background:linear-gradient(180deg,#8b5cf6,#c084fc)}
-.card.type-unknown::before{width:5px;background:linear-gradient(180deg,#64748b,#94a3b8)}
-.top{display:flex;gap:14px;align-items:flex-start}
-.poster{width:72px;height:108px;flex:none;border-radius:12px;object-fit:cover;background:rgba(255,255,255,.05);border:1px solid var(--border)}
-.poster-fallback{width:72px;height:108px;flex:none;border-radius:12px;background:linear-gradient(160deg,#2a3350,#1a2133);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent)}
-.poster-fallback .ic{width:30px;height:30px}
-.cardbody{flex:1;min-width:0}
-.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.title{font-size:18px;font-weight:bold;direction:ltr;text-align:left;unicode-bidi:plaintext;overflow-wrap:anywhere}
-.alt{color:var(--muted);font-size:13px;margin-top:3px}
-.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:100%}
-.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:rgba(255,255,255,.04);border-radius:99px;padding:4px 11px;font-size:12px;color:var(--muted);white-space:nowrap}
-.chip .ic{width:13px;height:13px}
-.chip.rating{color:#171106;background:linear-gradient(180deg,#ffd83d,var(--accent));border-color:var(--accent);font-weight:bold}
-.chip.year{color:#6ec3ff;background:rgba(56,150,255,.10);border-color:rgba(56,150,255,.35)}
-.chip.type-film{color:#ffb0a8;background:rgba(229,83,75,.13);border-color:rgba(229,83,75,.42)}
-.chip.type-series{color:#cdb4ff;background:rgba(139,92,246,.15);border-color:rgba(139,92,246,.45)}
-.chip.type-unknown{color:#cbd5e1;background:rgba(100,116,139,.14)}
-.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-button,a.btn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:9px 15px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;transition:.15s}
-button:hover,a.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
-button.on{background:var(--seen);border-color:var(--seen);color:#fff;font-weight:bold}
-button.del{color:#ffb4ae}button.del:hover{border-color:var(--danger);background:rgba(229,83,75,.12)}
-button.primary{background:linear-gradient(180deg,#ffd83d,var(--accent));border-color:var(--accent);color:#171106;font-weight:bold}
-button.danger{background:var(--danger);border-color:var(--danger);color:#fff;font-weight:bold}
-.addbtn{justify-content:center;padding:12px;font-size:15px}
-.tonightbtn{justify-content:center;width:100%;padding:14px;font-size:17px;font-weight:bold;color:#fff;background:linear-gradient(135deg,#ff7a45,#e5534b 55%,#8b5cf6);border:none;border-radius:15px;box-shadow:0 10px 26px rgba(229,83,75,.35)}
-.tonightbtn:hover{border:none;box-shadow:0 14px 32px rgba(229,83,75,.45)}
-.tonightbtn .ic{width:22px;height:22px}
+.search input,.search>input{width:100%;height:3rem;margin-top:1rem;border-radius:.9rem;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:0 1rem;font-size:1rem;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.row{display:grid;gap:.5rem;margin-top:.5rem}
+.row4{grid-template-columns:repeat(4,1fr)}.row3{grid-template-columns:repeat(3,1fr)}.row2{grid-template-columns:repeat(2,1fr)}
+.segbar{display:grid;gap:.3rem;margin-top:.6rem;background:var(--surface);border:1px solid var(--border);border-radius:1.1rem;padding:.3rem}
+.segbar button{height:2.6rem;border:0;border-radius:.85rem;background:transparent;color:var(--dim);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:.4rem;min-width:0;padding:0 .35rem;white-space:nowrap;transition:background .18s,color .18s}
+.segbar button .ic{width:17px;height:17px;opacity:.85}
+.segbar button:active{transform:scale(.98)}
+.segbar button.on{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 14px rgba(245,197,24,.28)}
+.segbar button.on .ic{opacity:1}
+.sortbox{display:flex;align-items:center;gap:.5rem;height:2.75rem;border-radius:.9rem;background:var(--surface);padding:0 .75rem;font-weight:700;font-size:.9rem;color:var(--dim);min-width:0}
+.sortbox select{flex:1;min-width:0;background:transparent;border:0;color:var(--text);outline:none;font-size:.9rem}
+.sortbox option{background:var(--surface)}
+.big{height:3rem;border:0;border-radius:.9rem;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:0 .75rem}
+.big:active{transform:scale(.98)}
+.tonight{background:var(--accent);color:var(--on-accent);box-shadow:0 6px 18px rgba(245,197,24,.22)}
+.add{background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+.export{border:1px solid var(--border);background:var(--surface);color:var(--dim)}
+.import{border:1px solid var(--border);background:var(--surface);color:var(--dim)}
+.count{color:var(--dim);font-size:.9rem;margin:1rem 0 .5rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;align-items:start}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.card{background:none;border:0;padding:0;text-align:right;width:100%;min-width:0;max-width:100%;overflow:hidden;display:block}
+.card:active{transform:scale(.98)}
+.posterwrap{position:relative;display:block;width:100%;overflow:hidden;border-radius:1rem;border:1px solid var(--border);background:var(--surface);aspect-ratio:2/3}
+.posterwrap img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;display:block}
+.noimg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;background:var(--surface2);color:var(--dim);padding:.75rem;text-align:center;font-size:.75rem;font-weight:700;overflow:hidden}
+.noimg .ic{width:34px;height:34px;color:var(--accent)}
+.badge{position:absolute;top:.4rem;border-radius:99px;padding:.1rem .55rem;font-size:11px;font-weight:800;z-index:2}
+.badge.seen{right:.4rem;background:var(--seen);color:var(--on-seen);font-size:10px;padding:.08rem .45rem}
+.badge.rating{left:.4rem;background:rgba(11,16,32,.85);color:var(--accent);direction:ltr}
+.fa{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5rem;margin-top:.5rem;font-size:.9rem;font-weight:800;line-height:1.25rem}
+.en{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.75rem;color:var(--dim);direction:ltr;text-align:right}
+.meta-line{display:flex;flex-wrap:wrap;gap:.25rem .45rem;max-width:100%;margin-top:.25rem;font-size:.72rem;color:var(--dim);line-height:1.5}
+.meta-line .year{white-space:nowrap}
+.more{width:100%;margin-top:1.25rem;background:var(--surface);color:var(--text)}
+.empty{grid-column:1/-1;padding:4rem 0;text-align:center;font-weight:700;color:var(--dim)}
+.hidden-select{display:none!important}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+@media(min-width:640px){.modal{align-items:center;padding:1rem}}
+.sheet{background:var(--surface);width:100%;max-width:32rem;max-height:92dvh;overflow-y:auto;border-radius:1.5rem 1.5rem 0 0;padding:1.25rem}
+@media(min-width:640px){.sheet{border-radius:1.5rem}}
+.sheet h2{margin:0 0 1rem;font-size:1.1rem;font-weight:800;display:flex;align-items:center;gap:.5rem}
+.sheet p{color:var(--dim);line-height:1.9;font-size:.92rem}
+.dflex{display:flex;gap:1rem}
+.dposterwrap{position:relative;width:7rem;flex-shrink:0;border-radius:1rem;overflow:hidden;aspect-ratio:2/3;background:var(--surface2);border:1px solid var(--border)}
+.dposterwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:640px){.dposterwrap{width:9rem}}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.chip{background:rgba(255,255,255,.1);border-radius:99px;padding:.25rem .65rem;font-size:.75rem;font-weight:700;display:inline-flex;align-items:center;gap:.3rem}
+.chip.series{background:var(--accent-soft);color:var(--accent)}
+.chip.ratingchip{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.links a{display:flex;align-items:center;height:2.75rem;padding:0 1rem;border-radius:.9rem;background:rgba(255,255,255,.1);color:var(--text);text-decoration:none;font-weight:700}
+.sheet h4{margin:1.25rem 0 .5rem;font-weight:800}
+.ratings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;direction:ltr}
+.rating{background:var(--bg);border:1px solid var(--border);border-radius:1rem;padding:.65rem .25rem;text-align:center;min-width:0;min-height:4.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem}
+.rating b{color:var(--accent);direction:ltr;display:block;font-size:1.05rem;white-space:nowrap;line-height:1.2}
+.rating.empty b{color:var(--dim)}
+.rating span{font-size:.68rem;color:var(--dim);direction:ltr;display:block;line-height:1.25}
+.chip.genre{background:var(--bg);border:1px solid var(--border);font-size:.85rem;padding:.3rem .8rem}
+.summary{line-height:2;color:var(--text);margin:0}
+.src{font-size:.75rem;color:var(--dim);margin-top:.5rem}
+.detail-loading{text-align:center;color:var(--dim);padding:1.5rem 0 .5rem;line-height:2}
+.detail-empty{color:var(--dim);line-height:2;margin:0}
+.actions{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.actions>*{flex:1;min-width:0}
+.actions button,.actions a.btn{min-height:3rem;border:0;border-radius:.9rem;background:rgba(255,255,255,.1);color:var(--text);font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:0 .75rem;text-decoration:none}
+.actions button.primary,.actions button.accent{background:var(--accent);color:var(--on-accent)}
+.actions button.danger{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.45);color:var(--danger)}
+.actions button.on{background:var(--seen);color:var(--on-seen)}
+.field,input:not([type=file]),select,textarea{width:100%;border-radius:.9rem;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:.8rem;font-size:1rem;outline:none;margin-top:.5rem}
+.field:focus,input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{direction:ltr;text-align:left;font-size:.75rem;resize:vertical}
+.sheet .row{grid-template-columns:repeat(3,1fr)}
+.sheet .row input,.sheet .row select{margin-top:0;min-width:0}
+.note{font-size:.8rem;color:var(--dim);line-height:1.9;margin-top:.9rem}
+.preview{margin-top:1rem;background:var(--bg);border:1px solid var(--border);border-radius:1rem;padding:1rem;line-height:1.9}
+.preview.error{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1);color:#fecaca}
+button:disabled{opacity:.45;cursor:default}
+.result{display:flex;align-items:center;gap:.75rem;width:100%;text-align:right;background:var(--bg);border:1px solid var(--border);border-radius:1rem;padding:.6rem;margin-top:.5rem;color:var(--text)}
+.result .grow{flex:1;min-width:0}
+.result .t{direction:ltr;text-align:left;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result .m{color:var(--dim);font-size:.75rem;margin-top:.2rem}
+.result .thumb{width:44px;height:66px;flex:none;border-radius:.6rem;object-fit:cover;background:var(--surface2)}
+.result .thumb-fallback{width:44px;height:66px;flex:none;border-radius:.6rem;background:var(--surface2);display:flex;align-items:center;justify-content:center;color:var(--accent)}
 .pick{text-align:center}
-.pick .poster-big{width:150px;height:225px;object-fit:cover;border-radius:16px;border:1px solid var(--border);box-shadow:0 16px 38px rgba(0,0,0,.5);margin:6px auto 14px;display:block;background:rgba(255,255,255,.05)}
-.pick .poster-fallback-big{width:150px;height:225px;border-radius:16px;background:linear-gradient(160deg,#2a3350,#1a2133);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent);margin:6px auto 14px}
+.pick h2{justify-content:center}
+.pick .poster-big{width:11rem;aspect-ratio:2/3;object-fit:cover;border-radius:1rem;border:1px solid var(--border);margin:0 auto;display:block;background:var(--surface2)}
+.pick .poster-fallback-big{width:11rem;aspect-ratio:2/3;border-radius:1rem;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent);margin:0 auto}
 .pick .poster-fallback-big .ic{width:54px;height:54px}
-.pick .ptitle{font-size:22px;font-weight:bold;direction:ltr;unicode-bidi:plaintext;overflow-wrap:anywhere}
-.pick .palt{color:var(--muted);font-size:14px;margin-top:4px}
-.pick .meta{justify-content:center;margin-top:12px}
-.pick .actions{justify-content:center;margin-top:18px}
-.pick .actions button{padding:11px 20px;font-size:14px}
+.pick .ptitle{font-size:1.25rem;font-weight:900;margin:1rem 0 0}
+.pick .palt{color:var(--dim);font-size:.9rem;margin-top:.25rem;direction:ltr}
+.pick .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
 .pick.pop{animation:pop .28s ease}
-.empty{text-align:center;color:var(--muted);padding:44px 0}
-footer{max-width:920px;margin:auto;padding:0 16px 34px;color:var(--muted);font-size:12px;line-height:2.1}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.68);display:none;align-items:flex-end;justify-content:center;padding:14px}
-.modal.open{display:flex}
-.sheet{background:var(--card2);border:1px solid var(--border);border-radius:20px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.sheet h2{margin:0 0 8px;font-size:19px;display:flex;gap:9px;align-items:center}
-.sheet h2 .ic{width:22px;height:22px;color:var(--accent)}
-.sheet p{color:var(--muted);line-height:2;font-size:14px}
-.sheet .row{margin-top:10px}
-.sheet .actions{justify-content:flex-start}
-.result{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;margin-top:8px;padding:12px}
-.result .t{direction:ltr;text-align:left;font-weight:bold}
-.result .m{color:var(--muted);font-size:12px;margin-top:3px}
-.result .thumb{width:44px;height:66px;flex:none;border-radius:8px;object-fit:cover;background:rgba(255,255,255,.05);border:1px solid var(--border)}
-.result .thumb-fallback{width:44px;height:66px;flex:none;border-radius:8px;background:linear-gradient(160deg,#2a3350,#1a2133);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent)}
-.result .grow{flex:1;min-width:0}
-.note{font-size:12px;color:var(--muted);line-height:1.9;margin-top:10px}
-.syncrow{display:flex;gap:9px}.syncrow>*{flex:1;min-width:0;justify-content:center;padding:12px;font-size:14px;font-weight:bold}
-#exportOpen{color:#62d894;border-color:rgba(53,178,111,.5);background:rgba(53,178,111,.10)}
-#importOpen{color:#6ec3ff;border-color:rgba(56,150,255,.5);background:rgba(56,150,255,.10)}
-textarea{width:100%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:13px;padding:11px 13px;font:inherit;font-size:12px;outline:none;direction:ltr;text-align:left;resize:vertical;min-height:90px}
-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,197,24,.15)}
-input[type=file]{padding:10px 13px;font-size:13px}
-.preview{border:1px solid rgba(53,178,111,.45);background:rgba(53,178,111,.10);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:2}
-.preview.error{border-color:rgba(229,83,75,.55);background:rgba(229,83,75,.10);color:#ffb4ae}
-button:disabled{opacity:.45;cursor:default;transform:none}
-.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#20293d;border:1px solid var(--border);color:var(--text);border-radius:14px;padding:11px 18px;font-size:14px;z-index:60;display:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.toast{position:fixed;inset-inline:1rem;bottom:1rem;z-index:60;max-width:28rem;margin:0 auto;background:var(--surface2);border:1px solid var(--border);border-radius:1rem;padding:.8rem 1rem;text-align:center;font-weight:700;box-shadow:0 20px 40px rgba(0,0,0,.5);display:none}
 .toast.show{display:block}
-@media(min-width:640px){.modal{align-items:center}}
-@media(max-width:480px){.hero{padding:30px 16px}h1{font-size:23px;gap:7px}h1 .ic{width:30px;height:30px}h1 .popcorn-ic{width:28px;height:28px}.row{flex-wrap:wrap}.row>*{flex:1 1 46%}.field select{padding-inline-start:34px;font-size:13px}.card{padding:14px}.title{font-size:16px}.poster,.poster-fallback{width:58px;height:87px}.meta{gap:5px}.chip{padding:4px 8px}}
+
+/* Liquid glass buttons */
+.segbar,.big,.actions button,.actions a.btn,.links a,.result{
+ -webkit-backdrop-filter:blur(16px) saturate(165%);
+ backdrop-filter:blur(16px) saturate(165%);
+ border:1px solid rgba(255,255,255,.22);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),inset 1px 0 0 rgba(255,255,255,.10),0 10px 28px rgba(0,0,0,.28);
+}
+.segbar{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045) 42%,rgba(20,27,46,.58));border-radius:1.25rem}
+.segbar button{
+ background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));
+ border:1px solid rgba(255,255,255,.10);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04);
+ -webkit-backdrop-filter:blur(12px) saturate(150%);
+ backdrop-filter:blur(12px) saturate(150%);
+ transition:background .18s,color .18s,box-shadow .18s,transform .12s;
+}
+.segbar button.on{
+ background:linear-gradient(145deg,rgba(255,224,130,.92),rgba(245,197,24,.78) 48%,rgba(217,164,6,.72));
+ color:var(--on-accent);
+ border-color:rgba(255,244,196,.75);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(120,72,0,.22),0 8px 22px rgba(245,197,24,.28);
+}
+.big,.actions button,.actions a.btn,.links a,.result{
+ background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055) 45%,rgba(28,39,66,.52));
+ color:var(--text);
+ border-radius:1.05rem;
+ transition:background .18s,box-shadow .18s,transform .12s,filter .18s;
+}
+.big.add,.big.export,.big.import,.big.more{color:var(--text)}
+.big.export,.big.import{color:#cbd5e1}
+.tonight,.actions button.primary,.actions button.accent{
+ background:linear-gradient(145deg,rgba(255,226,138,.94),rgba(245,197,24,.82) 48%,rgba(217,164,6,.76));
+ color:var(--on-accent);
+ border-color:rgba(255,244,196,.78);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(120,72,0,.24),0 10px 26px rgba(245,197,24,.30);
+}
+.actions button.on{
+ background:linear-gradient(145deg,rgba(153,246,228,.92),rgba(45,212,191,.78) 50%,rgba(13,148,136,.72));
+ color:var(--on-seen);
+ border-color:rgba(204,251,241,.75);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(4,47,46,.22),0 10px 24px rgba(45,212,191,.24);
+}
+.actions button.danger{
+ background:linear-gradient(145deg,rgba(254,202,202,.20),rgba(248,113,113,.13) 48%,rgba(127,29,29,.28));
+ color:#fecaca;
+ border-color:rgba(252,165,165,.52);
+}
+.segbar button:hover,.big:hover,.actions button:hover,.actions a.btn:hover,.links a:hover,.result:hover{filter:brightness(1.08)}
+.segbar button:active,.big:active,.actions button:active,.actions a.btn:active,.links a:active,.result:active{transform:scale(.975);filter:brightness(1.03)}
+.segbar button:focus-visible,.big:focus-visible,.actions button:focus-visible,.actions a.btn:focus-visible,.links a:focus-visible,.result:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ .segbar{background:rgba(20,27,46,.96)}
+ .segbar button{background:rgba(28,39,66,.92)}
+ .segbar button.on{background:#f5c518}
+ .big,.actions button,.actions a.btn,.links a,.result{background:rgba(28,39,66,.96)}
+ .tonight,.actions button.primary,.actions button.accent{background:#f5c518}
+ .actions button.on{background:#2dd4bf}
+ .actions button.danger{background:rgba(69,10,10,.96)}
+}
+@media(prefers-reduced-motion:reduce){
+ .segbar button,.big,.actions button,.actions a.btn,.links a,.result{transition:none}
+}
+@media(max-width:380px){.stats{gap:.35rem}.stat b{font-size:.95rem}.stat span{font-size:10px}.seg{font-size:.82rem}.big{font-size:.92rem}}
 </style>
 </head>
 <body>
-<header>
-<div class="hero">
-<h1 id="h1"></h1>
-<div class="sub">«دیده‌ام»، حذف و افزودن روی همین دستگاه ذخیره می‌شود؛ برای سینک از اکسپورت/ایمپورت استفاده کن.</div>
-<div class="stats" id="stats"></div>
-<div class="progress-label"><span id="progressLabel"></span><b id="progressPct"></b></div><div class="bar" style="margin-top:7px"><i id="progress"></i></div>
-</div>
-</header>
-<div class="controls"><div class="inner">
-<div class="search"><span id="searchIc"></span><input id="q" type="search" placeholder="جست‌وجوی عنوان… (مثلاً Interstellar یا شاتر)"></div>
-<div class="row"><div class="seg" id="typeSeg" role="group" aria-label="فیلتر نوع"></div><div class="seg seen-seg" id="seenSeg" role="group" aria-label="فیلتر دیده‌ام"></div></div>
-<div class="row hidden-select">
-<label class="field filter-all"><span data-field-icon="filter"></span><select id="type"><option value="">همه</option><option value="film">فیلم</option><option value="series">سریال</option><option value="unknown">نامشخص</option></select></label>
-<label class="field filter-seen"><span data-field-icon="eye"></span><select id="seen"><option value="">دیده‌ام و ندیده‌ام</option><option value="seen">فقط دیده‌ام</option><option value="unseen">فقط ندیده‌ام</option></select></label>
-</div>
-<div class="row"><button type="button" id="ratedToggle" style="justify-content:center"></button><label class="field filter-sort"><span data-field-icon="sort"></span><select id="sort"><option value="rating">بالاترین نمره IMDb</option><option value="year">جدیدترین سال</option><option value="yearAsc">قدیمی‌ترین سال</option><option value="title">نام عنوان</option></select></label>
-<label class="field filter-rated hidden-select"><span data-field-icon="star"></span><select id="rated"><option value="">همه نمره‌ها</option><option value="1">فقط دارای نمره</option></select></label>
-</div>
-<div class="counter" id="counter"></div>
-<button class="tonightbtn" id="tonightOpen"></button>
-<button class="toolbar-add addbtn" id="addOpen"></button>
-<div class="syncrow"><button type="button" id="exportOpen"></button><button type="button" id="importOpen"></button></div>
+<main class="app">
+<section class="stats" id="stats" aria-label="آمار کتابخانه"></section>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<div class="search"><input id="q" type="search" aria-label="جست‌وجوی عنوان" placeholder="جست‌وجوی عنوان… (مثلاً Interstellar یا میان‌ستاره‌ای)"></div>
+<div class="segbar" style="grid-template-columns:repeat(4,1fr)" id="typeSeg" role="group" aria-label="فیلتر نوع"></div>
+<div class="segbar" style="grid-template-columns:repeat(3,1fr)" id="seenSeg" role="group" aria-label="فیلتر دیده‌ام"></div>
+<div class="row"><label class="sortbox">مرتب‌سازی<select id="sort" aria-label="مرتب‌سازی"><option value="added" selected>بر اساس اضافه‌شدن (تازه‌ترین اول)</option><option value="rating">بالاترین نمره</option><option value="year">جدیدترین سال</option><option value="yearAsc">قدیمی‌ترین سال</option><option value="title">اسم انگلیسی</option></select></label></div>
+<div class="row row2" style="margin-top:.75rem"><button type="button" class="big tonight" id="tonightOpen"></button><button type="button" class="big add" id="addOpen"></button><button type="button" class="big export" id="exportOpen"></button><button type="button" class="big import" id="importOpen"></button></div>
+<p class="count" id="counter" role="status"></p>
+<div class="grid" id="list"></div>
+<button type="button" id="more" class="big more" style="display:none"></button>
+<select id="type" class="hidden-select" aria-hidden="true" tabindex="-1"><option value="">همه</option><option value="film">فیلم</option><option value="series">سریال</option><option value="unknown">نامشخص</option></select>
+<select id="seen" class="hidden-select" aria-hidden="true" tabindex="-1"><option value="">همه</option><option value="seen">دیده‌ام</option><option value="unseen">ندیده‌ام</option></select>
+</main>
+<div class="modal" id="detailModal"><div class="sheet">
+<h2 id="detailTitle"></h2>
+<div id="detailBody"></div>
 </div></div>
-<main id="list"></main>
-<div style="max-width:920px;margin:auto;padding:0 16px"><button id="more" class="addbtn" style="display:none;width:100%"></button></div>
-
 <div class="modal" id="delModal"><div class="sheet">
 <h2 id="delTitle"></h2>
 <p id="delText"></p>
@@ -175,8 +216,8 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 
 <div class="modal" id="addModal"><div class="sheet">
 <h2 id="addTitle"></h2>
-<p>اسم فیلم یا سریال را بنویس تا جست‌وجو شود؛ بعد از بین نتایج انتخابش کن تا با سال و شناسه IMDb به فهرست اضافه شود. در نسخه گیت‌هاب جست‌وجو از TVmaze و Wikidata انجام می‌شود، پس نمره و بازیگران در نتایج نیستند.</p>
-<div class="search"><span id="addSearchIc"></span><input id="addQ" type="search" placeholder="مثلاً Dune یا Breaking Bad"></div>
+<p>اسم فیلم یا سریال را بنویس و از نتایج انتخابش کن.</p>
+<div class="search"><input id="addQ" type="search" placeholder="مثلاً Dune یا Breaking Bad"></div>
 <div class="actions"><button class="primary" id="addSearch"></button><button id="addClose">بستن</button></div>
 <div id="addResults"></div>
 <div class="note"><b style="color:var(--text)">افزودن دستی</b><br>اگر پیدا نشد، خودت با اسم و سال (اختیاری) اضافه‌اش کن.</div>
@@ -244,12 +285,15 @@ const ICONS={
  upload:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4.5m0 0L7.8 8.7M12 4.5l4.2 4.2M5 20h14"/></svg>',
  copy:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V6"/></svg>'
 };
-const SEEN_KEY='saved-films-seen-v1',DEL_KEY='saved-films-deleted-v1',ADD_KEY='saved-films-added-v1',SEEN_BASE_KEY='saved-films-seen-base-v1',POSTER_KEY='saved-films-posters-v1';
+const FA_TITLES={"tt0147800":"۱۰ چیز درباره تو که من ازشان متنفرم","tt0050083":"۱۲ مرد خشمگین","tt0062622":"۲۰۰۱: یک اودیسه فضایی","tt0066921":"پرتقال کوکی","tt21051906":"یک رابطه خانوادگی (فیلم ۲۰۲۴)","tt6644200":"یک مکان ساکت","tt0365376":"افسانه دو خواهر","tt0000417":"سفری به ماه","tt0268126":"اقتباس.","tt0346491":"اسکندر","tt3640424":"پنج ثانیه سکوت","tt0169547":"زیبایی آمریکایی","tt0120586":"تاریخ مجهول آمریکا","tt0211915":"آملی","tt0078718":"...و عدالت برای همه","tt10288566":"یک دور دیگر","tt0119822":"بهتر از این نمیشه","tt4154796":"انتقامجویان پایان بازی: بازسازی","tt0072684":"بری لیندون","tt1980929":"دوباره شروع کن (فیلم)","tt0120601":"جان مالکوویچ بودن","tt37437746":"بی‌داد","tt1355683":"توده سیاه","tt1856101":"بلید رانر ۲۰۴۹","tt0086984":"بادی دابل","tt0115751":"شکستن امواج","tt0388795":"کوهستان بروکبک","tt1172570":"برانسون","tt0765010":"برادران","tt0118789":"بافلو ۶۶","tt0887883":"پس از خواندن بسوزان","tt0381061":"کازینو رویال","tt0264464":"اگه میتونی منو بگیر","tt0076696":"شطرنجبازان","tt0206634":"فرزندان انسان","tt0109424":"چانگکینگ اکسپرس","tt0095765":"سینما پارادیزو","tt0033467":"همشهری کین","tt0115907":"تالار شهر","tt0021749":"روشناییهای شهر","tt0327056":"رودخانه میستیک","tt10366460":"کودا","tt0369339":"وثیقه","tt2468774":"اعتراف به قتل","tt0360486":"کنستانتین","tt0112722":"میمونصفت","tt1756855":"کایوت در برابر اکمی","tt0123948":"درمان","tt0168629":"رقصنده در تاریکی","tt4555426":"سیاهترین ساعت","tt0082096":"داس بوت","tt2304589":"دفاع از جاکوب (مینیسریال)","tt1683526":"جدایی","tt0046912":"ام را به نشانه مرگ بگیر","tt0095016":"جان سخت","tt1853728":"جانگو آزاد شده","tt0276919":"داگویل","tt0119008":"دنی براسکو","tt0246578":"دانی دارکو","tt0057012":"دکتر استرنجلاو","tt0067023":"دوئل","tt13957560":"پول احمقانه","tt31378509":"تلماسه: بخش سه","tt15239678":"تلماسه: بخش دو","tt0879870":"بخور، عبادت کن، عشق بورز","tt1024810":"مدرسه شبانهروزی","tt2316411":"دشمن","tt1191111":"ورود به خلا","tt0338013":"درخشش ابدی یک ذهن پاک","tt0120663":"چشمان کاملاً بسته","tt16311594":"فیلم بدون عنوان جوزف کوشینسکی","tt0119094":"تغییر چهره","tt0137523":"باشگاه مشتزنی","tt35410859":"فیورد (فیلم)","tt7057496":"فراموش شده (فیلم ۲۰۱۷)","tt4332232":"شکستگی","tt2334649":"ایستگاه فروتویل","tt0093058":"غلاف تمامفلزی","tt0119167":"بازیهای مسخره","tt35377279":"گوزنهای اتوبان","tt5052448":"برو بیرون","tt13229894":"خطوط ناموزون خدا","tt0452623":"رفته عزیزم رفته","tt2267998":"دختر گمشده","tt6966692":"کتاب سبز","tt0061029":"پایان خوش","tt0056058":"هاراکیری","tt8239946":"تومباد (فیلم)","tt7526136":"قلب هیولا","tt7784604":"موروثی","tt28015403":"مرتد (فیلم)","tt5478478":"متخاصمان","tt0347149":"قصر متحرک هاول","tt1588170":"من شیطان را دیدم","tt31514146":"قسم میخورم (فیلم)","tt0118694":"در حال و هوای عشق","tt0074102":"در قلمرو احساسات","tt1255953":"ویرانشده","tt0107211":"پیشنهاد بیشرمانه","tt0361748":"حرامزادههای لعنتی","tt0816692":"میان ستارهای","tt0057197":"جیسن و آرگوناتها (فیلم ۱۹۶۳)","tt1783311":"کاغذ","tt0266697":"بیل را بکش بخش ۱","tt4729430":"کلاوس","tt0441773":"پاندای کونگفوکار ۱","tt0077288":"قفسی برای دیوانگان","tt0048280":"بانو و ولگرد","tt0054407":"حفره","tt1872818":"لیبرال آرتس","tt0118799":"زندگی زیباست","tt0335266":"گمشده در ترجمه","tt5486170":"عشق، دروغها","tt0110413":"لئون","tt4034228":"منچستر کنار دریا","tt6336356":"ماری و گل جادوگر","tt9755660":"مسخرهباز","tt0209144":"ممنتو","tt0072443":"آینه","tt1216496":"مادر","tt0166924":"جاده مالهالند","tt0073486":"دیوانه از قفس پرید","tt2625030":"دنیای جدید","tt2872718":"شبگرد","tt19500164":"نیمونا (فیلم)","tt1662557":"بیرحم (فیلم ۲۰۱۰)","tt1527793":"چارهای نیست","tt0481141":"بدون رزرو","tt2382320":"زمانی برای مردن نیست","tt4550098":"حیوانات شبزی","tt29567915":"نورنبرگ (فیلم ۲۰۲۵)","tt0364569":"همکلاسی قدیمی","tt7131622":"روزی روزگاری در هالیوود","tt14170016":"یک روز معمولی","tt15398776":"اوپنهایمر","tt36586020":"آن یکی مامان","tt0087884":"پاریس، تگزاس","tt2362062":"پرویز (فیلم)","tt27503384":"روزهای عالی","tt9738784":"درسهای فارسی","tt0117359":"پونت","tt14230458":"بیچارگان","tt20205276":"Poost-e Shir · پوست شیر","tt0117381":"ترس کهن (فیلم)","tt34206385":"ساعات پربیننده","tt1392214":"زندانیان","tt12042730":"پروژه درود بر مریم","tt0272338":"عشق پریشان","tt0180093":"مرثیه برای یک رؤیا","tt35538033":"رزیدنت ایول","tt11655202":"سواران عدالت","tt0093864":"ریمینی ریمینی","tt3359350":"بار کنار جاده (فیلم ۲۰۲۳)","tt0392728":"چشمانداز باغ روندهی","tt0043983":"عروسی سلطنتی","tt0073650":"سالو یا ۱۲۰ روز در سودوم","tt0175142":"فیلم ترسناک","tt0114369":"هفت","tt1037850":"مخفی","tt13609648":"عقل و احساس","tt27714581":"ارزش عاطفی","tt0814314":"هفت زندگی","tt2649356":"چیزهای تیز","tt0454945":"این دختر همان مرد است","tt0015324":"شرلوک جونیور","tt11314148":"شدت (فیلم ۲۰۲۱)","tt0126029":"شرک (فیلم)","tt1130884":"جزیره شاتر","tt0490215":"سکوت","tt2070649":"بوته چینی (فیلم ۲۰۱۱)","tt3544112":"خیابان آواز","tt0208092":"قاپزنی","tt0069293":"سولاریس","tt1865505":"ترانه دریا","tt1798684":"راستدستی و چپدستی","tt2379713":"اسپکتر","tt0111257":"سرعت","tt0079944":"استاکر","tt0371257":"بمان","tt1682180":"استوکر","tt16428256":"سوزومی نو توجیماری","tt0383028":"بخشگویی، نیویورک","tt0103064":"نابودگر ۲: روز داوری","tt0053604":"آپارتمان","tt3404140":"وکیل مدافع (فیلم ۲۰۱۳)","tt0338751":"هوانورد","tt6412452":"تصنیف باستر اسکروگز","tt0112461":"خاطرات بسکتبال","tt1924396":"بهترین پیشنهاد","tt0109506":"کلاغ","tt0838221":"دارجلینگ محدود","tt0468569":"شوالیه تاریکی (فیلم)","tt1345836":"شوالیه تاریکی برمیخیزد","tt0407887":"رفتگان","tt0118971":"وکیل مدافع شیطان","tt7395114":"شیطان تماموقت","tt1645170":"دیکتاتور (فیلم ۲۰۱۲)","tt0080678":"مرد فیلنما","tt0169858":"پایان اونگلیون","tt0997152":"آزمایش","tt0056732":"ملکالموت","tt5649144":"پروژه فلوریدا","tt36408401":"ماجراهای کلیف بوث","tt10236164":"دختری با سوزن","tt0068646":"پدرخوانده","tt0061722":"فارغالتحصیل","tt2358891":"زیبایی بزرگ (فیلم)","tt9243804":"شوالیه سبز","tt9421570":"گناهکار","tt2106476":"شکار (فیلم ۲۰۱۲)","tt0790628":"برت وانداستون باورنکردنی","tt2788710":"مصاحبه","tt1675434":"دستنیافتنیها","tt1051906":"مرد نامرئی","tt1302006":"مرد ایرلندی","tt0049406":"کشتن","tt0405094":"زندگی دیگران","tt0361862":"ماشینکار","tt0884328":"مه","tt0318462":"خاطرات موتورسیلکت","tt3799694":"مردان خوب","tt6116856":"شب برای ما می آید","tt33764258":"ادیسه","tt1386588":"اونیکیها","tt15435876":"پنگوئن","tt2788432":"داستان مجرمانه آمریکایی","tt0338348":"قطار سریعالسیر قطبی","tt0482571":"پرستیژ","tt20561198":"سرزمین موعود (فیلم ۲۰۲۳)","tt32642706":"روحش شاد","tt27706593":"رقبای امزایا کینگ","tt31973693":"رزها (فیلم)","tt0091670":"قربانی","tt0227445":"امتیاز","tt0050976":"مهر هفتم","tt34610311":"لبه سایه","tt0081505":"درخشش","tt0167404":"حس ششم","tt23649128":"استودیو (مجموعه تلویزیونی)","tt2368619":"جشن ملی فرانسه","tt0413893":"طعم چای","tt0840361":"شهر","tt0120382":"نمایش ترومن","tt0094226":"تسخیرناپذیران","tt36983905":"قیام (فیلم ۲۰۲۶)","tt0114814":"مظنونین همیشگی","tt5215952":"شیون","tt0032138":"جادوگر شهر از","tt0993846":"گرگ وال استریت","tt16968450":"داستان شگفتانگیز هنری شوگر","tt10370710":"بدترین آدم دنیا","tt0469494":"خون به پا خواهد شد","tt1441395":"زیر پوست (فیلم ۲۰۱۳)","tt2084989":"رنگ سرچشمه","tt6857112":"ما","tt0434409":"وی مثل وندتا","tt2005151":"اسلحهها و رفقا","tt36732944":"همه اینجا داریم تلاش میکنیم","tt0475783":"به دانگ مک گال خوش آمدید","tt0092995":"سوءاستفادههای یک دون ژوان جوان","tt2582802":"ویپلش","tt14257582":"گرگها (فیلم آینده)","tt0058625":"زن در ریگ روان","tt0035575":"احمق آمریکایی خوشتیپ","tt36631507":"زن و بچه","tt0443706":"زودیاک","tt13649112":"بچه گوزن","tt2017109":"بانشی","tt9698442":"پشت چشمهایش","tt38755328":"بِرِتا (مجموعه تلویزیونی)","tt13634872":"فراتر از شیطان","tt4301160":"پرنده سیاه (مینیسریال)","tt7366338":"چرنوبیل","tt34245419":"قهوه پدری","tt7901610":"Araghe Sard | عرق سرد","tt11170862":"کیهان: دنیاهای ممکن","tt5753856":"تاریک","tt9458304":"دورورو","tt5687612":"فلیبگ","tt2243973":"هانیبال","tt7375404":"شوخی کردن","tt0203259":"نظم و قانون: واحد قربانیان ویژه","tt14976292":"لینک کلیک","tt8421350":"آشکار","tt5290382":"شکارچی ذهن","tt13634792":"موش","tt7923710":"آجوشی من","tt5071412":"اوزارک","tt1416765":"پدر و مادری (مجموعه تلویزیونی)","tt1839578":"مظنون","tt1615919":"داستان زندگی هوپ","tt5875444":"اسبهای آرام","tt1910272":"اشتاینز;گیت","tt0101205":"گام به گام (مجموعه تلویزیونی)","tt1567432":"گرگینه نوجوان","tt30423279":"نمایش ۸","tt14452776":"خرس (مجموعه تلویزیونی)","tt1190634":"پسرها","tt13210838":"آقایان (مجموعه تلویزیونی)","tt26471649":"رأی کشنده","tt2699128":"باقیماندگان","tt1196946":"ذهن گرا","tt13111040":"پیشنهاد (سریال)","tt5675620":"مجازاتگر","tt0141842":"سوپرانوز","tt6226232":"شلدون جوان","tt8599532":"شرلوک جوان (سریال بریتانیایی)","tt0903747":"بریکینگ بد","tt17074560":"یاغی","tt2560140":"حمله به تایتان","tt0877057":"دفتر مرگ","tt22817632":"توهم بهشتی","tt5311514":"اسم شما.","tt1029234":"شهدا","tt0091251":"بیا و بنگر","tt0095327":"مزار کرمهای شبتاب","tt0253474":"پیانیست","tt0120689":"مسیر سبز","tt0110912":"داستان عامهپسند","tt0111161":"رستگاری در شاوشنک","tt0111495":"سه رنگ: قرمز","tt0109830":"فارست گامپ","tt4857264":"مهمان نامرئی","tt0289992":"زندگی دیوید گیل","tt8772262":"میدسامر","tt0070917":"مرد حصیری","tt0366292":"یک تماس از دست رفته (فیلم)","tt0443453":"بورات","tt1231583":"موعد مقرر","tt1499658":"رئیسهای وحشتناک","tt1172049":"تخریب","tt1798709":"او (فیلم ۲۰۱۳)","tt0412019":"گلهای پژمرده","tt1379182":"دندان نیش","tt0390384":"آغازگر","tt1120985":"ولنتاین غمگین","tt0079417":"کرامر علیه کرامر","tt7653254":"داستان ازدواج","tt0245429":"شهر اشباح","tt5198068":"ولف والکرز","tt7979580":"متصل (فیلم ۲۰۲۰)","tt0454876":"زندگی پی","tt1663202":"بازگشته (فیلم ۲۰۱۵)","tt0472043":"آپوکالیپتو","tt16995302":"مردی با کیسه","tt6723592":"انگاشته","tt32547691":"فشار (فیلم ۲۰۲۶)","tt37287335":"وسوسه (فیلم ۲۰۲۵)","tt36834996":"ناگهانی","tt45368240":"میتوانی همهچیز را ببینی","tt14905854":"همنت","tt33451014":"عزیز (فیلم ۲۰۲۶)"};
+const SEEN_KEY='saved-films-seen-v1',DEL_KEY='saved-films-deleted-v1',ADD_KEY='saved-films-added-v1',SEEN_BASE_KEY='saved-films-seen-base-v1',POSTER_KEY='saved-films-posters-v1',DETAIL_KEY='saved-films-details-v1';
 const $=id=>document.getElementById(id);
 const fa=n=>Number(n).toLocaleString('fa-IR');
 function load(k,f){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?f:v}catch(e){return f}}
 let base=[],seen=load(SEEN_KEY,null),deleted=new Set(load(DEL_KEY,[])),added=load(ADD_KEY,[]),posterOverrides=load(POSTER_KEY,{});
 let pendingDelete=null,searchResults=[],dataLoaded=false;
+let detailCache=load(DETAIL_KEY,{});if(!detailCache||typeof detailCache!=='object'||Array.isArray(detailCache))detailCache={};
+function saveDetailCache(){try{localStorage.setItem(DETAIL_KEY,JSON.stringify(detailCache))}catch(e){}}
 function saveAll(){localStorage.setItem(SEEN_KEY,JSON.stringify(seen||{}));localStorage.setItem(DEL_KEY,JSON.stringify([...deleted]));localStorage.setItem(ADD_KEY,JSON.stringify(added));localStorage.setItem(POSTER_KEY,JSON.stringify(posterOverrides||{}))}
 function keyOf(t){return t.imdbId||('t:'+String(t.title||'').trim().toLowerCase())}
 function allTitles(){
@@ -262,72 +306,76 @@ function allTitles(){
  });
 }
 function typeFa(t){return t==='film'?'فیلم':t==='series'?'سریال':'نامشخص'}
+function faTitle(t){return t.faTitle||FA_TITLES[t.imdbId]||(t.altTitle&&/[\u0600-\u06FF]/.test(t.altTitle)?t.altTitle:null)||t.title||''}
+function faDigits(v){return String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 function typeIcon(t){return t==='film'?ICONS.film:t==='series'?ICONS.tv:ICONS.help}
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let toastTimer;
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
-let catalog=[],filtered=[],shown=60,statEls=null;
+let catalog=[],filtered=[],shown=90,statEls=null;
 function normalize(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ه').replace(/\u200c/g,' ').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
 function rebuildCatalog(){
  catalog=allTitles();
- catalog.forEach(t=>{t._k=keyOf(t);t._s=normalize((t.title||'')+' '+(t.altTitle||'')+' '+(t.year||''))});
+ catalog.forEach(t=>{t._k=keyOf(t);t._fa=faTitle(t);t._s=normalize((t.title||'')+' '+(t.altTitle||'')+' '+(t._fa||'')+' '+(t.year||''))});
  statEls=null;
 }
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function iconSpan(name){const e=el('span');e.innerHTML=ICONS[name];return e.firstChild}
-function posterEl(t){
- if(!t.poster){const f=el('div','poster-fallback');f.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'));return f}
- const img=el('img','poster');img.loading='lazy';img.decoding='async';img.alt='';img.src=t.poster;
- img.addEventListener('error',()=>{const f=el('div','poster-fallback');f.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'));img.replaceWith(f)},{once:true});
+function posterFallbackEl(t,cls){const f=el('span',cls||'noimg');f.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'));const n=el('span',null,t.title||'');n.dir='ltr';f.append(n);return f}
+function hiPoster(src){
+ if(!src||/^data:/.test(src))return src;
+ if(/m\.media-amazon\.com/.test(src))return src.replace(/\._V1_[^.]*\.(jpe?g|png|webp)(\?.*)?$/i,'._V1_UX500_.$1');
+ if(/commons\.wikimedia\.org/.test(src))return src.replace(/([?&]width=)\d+/,'$1500');
+ if(/static\.tvmaze\.com/.test(src))return src.replace('/medium_portrait/','/original_untouched/');
+ return src;
+}
+function posterEl(t,cls){
+ const src=hiPoster(t.posterSrc||t.poster);
+ if(!src)return posterFallbackEl(t,cls?'noimg '+cls:'noimg');
+ const img=el('img',cls||'');img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.alt='پوستر '+(t._fa||faTitle(t));img.src=src;img.dataset.tries='0';
+ img.addEventListener('error',()=>{
+  const tries=Number(img.dataset.tries||0);
+  if(tries===0&&/m\.media-amazon\.com/.test(img.src)){img.dataset.tries='1';img.src=img.src.replace(/\._V1_[^.]*\./,'._V1_UX400_CR0,0,400,600_AL_.');return}
+  if(tries<3&&!/^data:/.test(src)){img.dataset.tries=String(tries+1);setTimeout(()=>{img.src=src+(src.includes('?')?'&':'?')+'retry='+Date.now()},350*tries+150);return}
+  img.replaceWith(posterFallbackEl(t,cls?'noimg '+cls:'noimg'));
+ });
  return img;
 }
 function buildCard(t){
  const isSeen=!!(seen[t._k]||seen[t.id]);
- const card=el('article','card type-'+(t.type||'unknown')+(isSeen?' seen':''));card.dataset.key=t._k;
- const top=el('div','top');top.append(posterEl(t));
- const body=el('div','cardbody'),head=el('div','cardhead'),tw=el('div');
- tw.append(el('div','title',t.title||''));
- if(t.altTitle)tw.append(el('div','alt',t.altTitle));
- const meta=el('div','meta');
- const rc=el('span','chip'+(t.rating?' rating':''));rc.append(iconSpan('star'),document.createTextNode(t.rating?fa(Number(t.rating).toFixed(1))+' IMDb':(t.imdbId?'— IMDb':'—')));meta.append(rc);
- const yc=el('span','chip year');yc.append(iconSpan('calendar'),document.createTextNode(t.year?String(t.year).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):'سال نامشخص'));meta.append(yc);
- if(isSeen){const sc=el('span','chip');sc.style.cssText='color:#62d894;background:rgba(53,178,111,.14);border-color:rgba(53,178,111,.45)';sc.append(iconSpan('check'),document.createTextNode('دیده‌شده'));meta.append(sc)}
- const tc=el('span','chip type-'+(t.type||'unknown'));tc.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'),document.createTextNode(typeFa(t.type)));meta.append(tc);
- head.append(tw,meta);body.append(head);
- const act=el('div','actions');
- const seenBtn=el('button',isSeen?'on':'');seenBtn.dataset.act='seen';seenBtn.dataset.key=t._k;
- seenBtn.append(iconSpan(isSeen?'check':'eye'),document.createTextNode('دیده‌ام'));act.append(seenBtn);
- if(t.imdbId){const a=el('a','btn');a.target='_blank';a.rel='noopener';a.href='https://www.imdb.com/title/'+encodeURIComponent(t.imdbId)+'/';a.append(iconSpan('star'),document.createTextNode('IMDb'));act.append(a)}
- (t.links||[]).forEach((l,i)=>{const a=el('a','btn');a.target='_blank';a.rel='noopener';a.href=l;a.append(iconSpan('link'),document.createTextNode(t.links.length>1?'پست '+fa(i+1):'پست اینستاگرام'));act.append(a)});
- const del=el('button','del');del.dataset.act='del';del.dataset.key=t._k;del.append(iconSpan('trash'),document.createTextNode('حذف'));act.append(del);
- body.append(act);top.append(body);card.append(top);
+ const card=el('button','card'+(isSeen?' seen':''));card.type='button';card.dataset.open=t._k;
+ card.setAttribute('aria-label',(t._fa||t.title)+' — '+(t.title||''));
+ const wrap=el('span','posterwrap');wrap.append(posterEl(t));
+ if(isSeen)wrap.append(el('span','badge seen','✓ دیده‌ام'));
+ card.append(wrap);
+ card.append(el('span','fa',t._fa||t.title||''));
+ if(t.title&&t.title!==(t._fa||t.title))card.append(el('span','en',t.title));
  return card;
 }
 function updateStats(){
  const seenCount=catalog.filter(t=>seen[t._k]||seen[t.id]).length;
  if(!statEls){
-  const defs=[['bookmark',catalog.length,'عنوان'],['film',catalog.filter(t=>t.type==='film').length,'فیلم'],['tv',catalog.filter(t=>t.type==='series').length,'سریال'],['star',catalog.filter(t=>t.rating).length,'دارای نمره IMDb'],['eye','','دیده‌ام']];
-  $('stats').replaceChildren(...defs.map(([ic,val,label])=>{
-   const d=el('div','stat');d.append(iconSpan(ic));
-   const w=el('div'),b=el('b',null,val===''? '' : fa(val));w.append(b,el('span',null,label));d.append(w);d._b=b;return d}));
+  const defs=[[catalog.length,'عنوان'],[catalog.filter(t=>t.type==='film').length,'فیلم'],[catalog.filter(t=>t.type==='series').length,'سریال'],[catalog.filter(t=>t.rating).length,'دارای نمره'],['','دیده‌ام']];
+  $('stats').replaceChildren(...defs.map(([val,label])=>{
+   const d=el('div','stat'),b=el('b',null,val===''? '' : fa(val));d.append(b,el('span',null,label));d._b=b;return d}));
   statEls=[...$('stats').children];
  }
  document.querySelectorAll('#seenSeg button span').forEach((el,i)=>{el.textContent=['همه','دیده‌ام ('+fa(seenCount)+')','ندیده‌ام ('+fa(catalog.length-seenCount)+')'][i]});
- statEls[4]._b.textContent=fa(seenCount)+' ('+fa(catalog.length?Math.round(seenCount/catalog.length*100):0)+'٪)';
- const pct=catalog.length?Math.round(seenCount/catalog.length*100):0;$('progress').style.width=pct+'%';$('progressPct').textContent=fa(pct)+'٪';
+ statEls[4]._b.textContent=fa(seenCount);
+ const pct=catalog.length?Math.round(seenCount/catalog.length*100):0;$('progress').style.width=pct+'%';
 }
+function addedRank(t){const id=t.id;if(typeof id==='number')return id;const m=String(id||'').match(/^local-(\d{10,})$/);return m?Number(m[1]):0}
 function render(keepShown){
- const q=normalize($('q').value),ty=$('type').value,sn=$('seen').value,rt=$('rated').value,so=$('sort').value;
+ const q=normalize($('q').value),ty=$('type').value,sn=$('seen').value,so=$('sort').value;
  const words=q?q.split(' '):[];
  filtered=catalog.filter(t=>{
   if(ty&&t.type!==ty)return false;
-  if(rt&&!t.rating)return false;
   const isSeen=!!(seen[t._k]||seen[t.id]);
   if(sn==='seen'&&!isSeen)return false;
   if(sn==='unseen'&&isSeen)return false;
   return words.every(w=>t._s.includes(w))});
- filtered.sort((a,b)=>{const byTitle=(a.title||'').localeCompare(b.title||'','fa');if(so==='rating')return ((b.rating||0)-(a.rating||0))||((b.year||0)-(a.year||0))||byTitle;if(so==='year')return (a.year?0:1)-(b.year?0:1)||((b.year||0)-(a.year||0))||byTitle;if(so==='yearAsc')return (a.year?0:1)-(b.year?0:1)||((a.year||0)-(b.year||0))||byTitle;return byTitle});
- if(!keepShown)shown=60;
+ filtered.sort((a,b)=>{const byTitle=(a.title||'').localeCompare(b.title||'','fa');if(so==='added')return (addedRank(b)-addedRank(a))||byTitle;if(so==='rating')return ((b.rating||0)-(a.rating||0))||((b.year||0)-(a.year||0))||byTitle;if(so==='year')return (a.year?0:1)-(b.year?0:1)||((b.year||0)-(a.year||0))||byTitle;if(so==='yearAsc')return (a.year?0:1)-(b.year?0:1)||((a.year||0)-(b.year||0))||byTitle;return byTitle});
+ if(!keepShown)shown=90;
  const frag=document.createDocumentFragment();
  if(!filtered.length)frag.append(el('div','empty','چیزی پیدا نشد.'));
  else filtered.slice(0,shown).forEach(t=>frag.append(buildCard(t)));
@@ -335,31 +383,326 @@ function render(keepShown){
  const more=$('more'),rest=filtered.length-shown;
  more.style.display=rest>0?'':'none';
  if(rest>0)more.textContent='نمایش بیشتر ('+fa(rest)+' عنوان دیگر)';
- const typeLabel=ty==='film'?'فیلم':ty==='series'?'سریال':ty==='unknown'?'عنوان نامشخص':'عنوان';
- const seenLabel=sn==='seen'?' دیده‌شده':sn==='unseen'?' ندیده':'';
- $('counter').innerHTML='<b>'+fa(filtered.length)+'</b> '+typeLabel+seenLabel+(rt?' با نمره IMDb':'')+(q?' برای «'+escapeHtml($('q').value.trim())+'»':'');
+ $('counter').textContent=fa(filtered.length)+' عنوان';
  updateStats();
 }
-$('more').addEventListener('click',()=>{shown+=60;render(true)});
+$('more').addEventListener('click',()=>{shown+=90;render(true)});
 function findTitle(k){return catalog.find(t=>t._k===k)}
-$('list').addEventListener('click',e=>{
- const btn=e.target.closest('button[data-act]');if(!btn)return;
- const t=findTitle(btn.dataset.key);if(!t)return;
- if(btn.dataset.act==='seen'){
-  const k=keyOf(t);
-  if(seen[k]||seen[t.id]){delete seen[k];delete seen[t.id]}else seen[k]=true;
-  saveAll();
-  if($('seen').value)render(true);
-  else{const card=btn.closest('.card'),isSeen=!!seen[k];
-   card.classList.toggle('seen',isSeen);btn.classList.toggle('on',isSeen);
-   btn.replaceChildren(iconSpan(isSeen?'check':'eye'),document.createTextNode('دیده‌ام'));
-   updateStats()}
- }else{
-  pendingDelete=t;
-  $('delText').innerHTML='«<b dir="ltr">'+escapeHtml(t.title)+'</b>»'+(t.year?' ('+String(t.year).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+')':'')+' برای همیشه از فهرست حذف می‌شود و برنمی‌گردد.';
-  $('delModal').classList.add('open');
+let detailKey=null;
+const GENRE_FA={"drama":"درام","comedy":"کمدی","thriller":"هیجانی","crime":"جنایی","action":"اکشن","horror":"ترسناک","romance":"عاشقانه","science fiction":"علمی‌تخیلی","fantasy":"فانتزی","animation":"انیمیشن","adventure":"ماجراجویی","mystery":"معمایی","documentary":"مستند","war":"جنگی","western":"وسترن","musical":"موزیکال","family":"خانوادگی","history":"تاریخی","biography":"زندگی‌نامه‌ای","sport":"ورزشی","film noir":"فیلم نوآر","black comedy":"کمدی سیاه","psychological thriller":"هیجانی روان‌شناختی","crime film":"جنایی","drama film":"درام","comedy film":"کمدی","thriller film":"هیجانی","horror film":"ترسناک","action film":"اکشن","science fiction film":"علمی‌تخیلی","animated film":"انیمیشن","romance film":"عاشقانه","adventure film":"ماجراجویی","fantasy film":"فانتزی","mystery film":"معمایی","historical drama":"درام تاریخی","period drama":"درام تاریخی","superhero film":"ابرقهرمانی","spy film":"جاسوسی","heist film":"سرقت","romantic comedy":"کمدی عاشقانه","dark comedy":"کمدی سیاه","anime":"انیمه","supernatural":"فراطبیعی","legal drama":"درام حقوقی","medical drama":"درام پزشکی","spy":"جاسوسی","espionage":"جاسوسی","detective":"کارآگاهی","dystopian":"پادآرمان‌شهری","satire":"طنز تلخ","melodrama":"ملودرام","coming-of-age":"بلوغ","road movie":"جاده‌ای","survival":"بقا","prison":"زندان","gangster":"گانگستری","martial arts":"رزمی","superhero":"ابرقهرمانی","space opera":"اپرای فضایی","cyberpunk":"سایبرپانک","post-apocalyptic":"پساآخرالزمانی","lgbt-related television series":"ال‌جی‌بی‌تی","science fiction television series":"علمی‌تخیلی","drama television series":"درام","thriller television series":"هیجانی","crime television series":"جنایی","comedy television series":"کمدی","horror television series":"ترسناک","fantasy television series":"فانتزی","animated television series":"انیمیشن","dystopian film":"پادآرمان‌شهری","crime thriller film":"جنایی هیجانی","neo-noir":"نئو نوآر","buddy film":"رفاقتی","prison film":"زندان","comedy-drama":"کمدی‌درام","science-fiction":"علمی‌تخیلی","time-travel film":"سفر در زمان","time travel":"سفر در زمان","slice of life":"برشی از زندگی","sitcom":"کمدی موقعیت","talk show":"تاک‌شو","reality":"واقع‌نما","game show":"مسابقه تلویزیونی","children":"کودک","teen":"نوجوان","adult animation":"انیمیشن بزرگسال","dark fantasy":"فانتزی تاریک","urban fantasy":"فانتزی شهری","epic":"حماسی","sword and sorcery":"شمشیر و جادو"};
+function genreFa(g){
+ const raw=String(g||'').trim(),low=raw.toLowerCase();
+ if(GENRE_FA[low])return GENRE_FA[low];
+ const stripped=low.replace(/\s+(film|television series|tv series)$/,'');
+ return GENRE_FA[stripped]||raw;
+}
+function hasFaText(v){return !!v&&/[\u0600-\u06FF]/.test(v)}
+function shortSummary(v){
+ const text=String(v||'').replace(/\s+/g,' ').trim();
+ if(text.length<=520)return text;
+ const cut=text.slice(0,520);
+ const end=Math.max(cut.lastIndexOf('۔'),cut.lastIndexOf('. '),cut.lastIndexOf('؟'),cut.lastIndexOf('!'));
+ return end>220?cut.slice(0,end+1):cut.trim().replace(/[،؛:]+$/,'')+'.';
+}
+function fetchJsonp(url){
+ return new Promise((resolve,reject)=>{
+  const cb='__sf_cb_'+Date.now()+'_'+Math.floor(Math.random()*1e6);
+  const script=document.createElement('script');
+  const timer=setTimeout(()=>{cleanup();reject(new Error('jsonp timeout'))},5000);
+  function cleanup(){clearTimeout(timer);try{delete window[cb]}catch(e){window[cb]=undefined}script.remove()}
+  window[cb]=data=>{cleanup();resolve(data)};
+  script.onerror=()=>{cleanup();reject(new Error('jsonp blocked'))};
+  script.src=url+(url.includes('?')?'&':'?')+'callback='+cb;
+  document.head.append(script);
+ });
+}
+async function fetchJsonRetry(url,tries){
+ let last=null;
+ for(let i=0;i<(tries||2);i++){
+  try{
+   const ctl=typeof AbortController!=='undefined'?new AbortController():null;
+   const timer=ctl?setTimeout(()=>ctl.abort(),6000):null;
+   const r=await fetch(url,ctl?{signal:ctl.signal}:undefined);
+   if(timer)clearTimeout(timer);
+   if(r.ok)return await r.json();
+   last=new Error('HTTP '+r.status);
+   if(r.status!==429&&r.status<500)break;
+  }catch(e){last=e}
+  if(i+1<(tries||2))await new Promise(res=>setTimeout(res,700*(i+1)));
  }
+ // پیش‌نمایش داخل برنامه ممکن است fetch بیرونی را بلاک کند؛ برای APIهای ویکی‌مدیا JSONP هم امتحان می‌شود.
+ if(/wikidata\.org|wikipedia\.org/.test(url)){
+  try{return await fetchJsonp(url)}catch(e){last=e}
+ }
+ throw last||new Error('fetch failed');
+}
+function baseDetail(t){
+ const ratings=[];
+ if(Array.isArray(t.ratings))t.ratings.forEach(r=>{if(r&&r.source&&r.score&&!ratings.some(x=>String(x.source).toLowerCase()===String(r.source).toLowerCase()))ratings.push({source:String(r.source),score:String(r.score)})});
+ if(t.rating!=null&&isFinite(Number(t.rating))&&!ratings.some(r=>r.source.toLowerCase()==='imdb'))ratings.unshift({source:'IMDb',score:Number(t.rating).toFixed(1)+'/10'});
+ return {faTitle:t.faTitle||FA_TITLES[t.imdbId]||null,summaryFa:t.summaryFa||null,summarySource:t.summarySource||null,
+  genres:Array.isArray(t.genres)?t.genres.map(genreFa):[],ratings:ratings,
+  seasons:t.seasons!=null?Number(t.seasons):null,episodes:t.episodes!=null?Number(t.episodes):null,done:!!t.summaryFa,networkFailed:false};
+}
+function mergedDetail(t,d){
+ const b=baseDetail(t);d=d||{};
+ const all=[];
+ const push=r=>{
+  if(!r||!r.source||r.score==null||String(r.score).trim()==='')return;
+  const src=criticName(r.source);
+  if(!src)return;
+  if(!all.some(x=>x.source===src))all.push({source:src,score:String(r.score).trim()});
+ };
+ // نمره IMDb فهرست مرجع است؛ بعد امتیازهای جزئیات و داده همراه
+ if(t.rating!=null&&isFinite(Number(t.rating)))all.push({source:'IMDb',score:Number(t.rating).toFixed(1)+'/10'});
+ (d.ratings||[]).forEach(push);
+ b.ratings.forEach(push);
+ const ratings=['IMDb','Rotten Tomatoes','Metacritic'].map(src=>{
+  const hit=all.find(x=>x.source===src);
+  return {source:src,score:hit?hit.score:null};
+ });
+ return {faTitle:d.faTitle||b.faTitle,summaryFa:d.summaryFa||b.summaryFa,summarySource:d.summarySource||b.summarySource,
+  genres:(d.genres&&d.genres.length?d.genres:b.genres).map(genreFa).filter((g,i,a)=>g&&a.indexOf(g)===i).slice(0,6),
+  ratings:ratings,seasons:d.seasons!=null?d.seasons:b.seasons,episodes:d.episodes!=null?d.episodes:b.episodes,done:!!d.done||!!b.done,networkFailed:!!d.networkFailed};
+}
+function criticName(v){
+ const x=String(v||'').trim(),low=x.toLowerCase();
+ if(low.includes('rotten')||x.includes('راتن'))return 'Rotten Tomatoes';
+ if(low.includes('metacritic')||x.includes('متاکریتیک'))return 'Metacritic';
+ if(low.includes('imdb'))return 'IMDb';
+ if(low.includes('letterboxd'))return 'Letterboxd';
+ if(low.includes('allociné')||low.includes('allocine'))return 'AlloCiné';
+ if(low.includes('cinemascore')||x.includes('سینماسکور'))return 'CinemaScore';
+ if(low.includes('allmovie')||x.includes('آل مووی'))return 'AllMovie';
+ if(low.includes('justwatch'))return 'JustWatch';
+ if(low.includes('tvmaze'))return 'TVmaze';
+ if(x.includes('دادگان اینترنتی فیلم'))return 'IMDb';
+ if(/rotten|metacritic|letterboxd|imdb/.test(low))return x;
+ return null;
+}
+async function wikidataByImdb(imdb,d){
+ const search=await fetchJsonRetry('https://www.wikidata.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent('haswbstatement:P345='+imdb)+'&format=json&origin=*',2);
+ const hit=search&&search.query&&search.query.search&&search.query.search[0];
+ if(!hit||!/^Q\d+$/.test(hit.title))return null;
+ const data=await fetchJsonRetry('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+hit.title+'&props=labels|claims|sitelinks&languages=fa|en&sitefilter=fawiki|enwiki&format=json&origin=*',2);
+ const e=data&&data.entities&&data.entities[hit.title];
+ if(!e)return null;
+ if(!d.faTitle&&e.labels&&e.labels.fa&&hasFaText(e.labels.fa.value))d.faTitle=e.labels.fa.value;
+ const claims=e.claims||{};
+ const genreIds=(claims.P136||[]).map(c=>c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value&&c.mainsnak.datavalue.value.id).filter(Boolean);
+ const scoreRows=(claims.P444||[]).map(c=>{
+  const score=c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value;
+  const q=c.qualifiers&&c.qualifiers.P447&&c.qualifiers.P447[0];
+  const criticId=q&&q.datavalue&&q.datavalue.value&&q.datavalue.value.id;
+  return score&&criticId?{score:String(score),criticId:criticId}:null;
+ }).filter(Boolean);
+ const labelIds=[...new Set(genreIds.concat(scoreRows.map(r=>r.criticId)))];
+ let labels={};
+ if(labelIds.length){
+  const ld=await fetchJsonRetry('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+labelIds.join('|')+'&props=labels&languages=fa|en&format=json&origin=*',2);
+  labels=(ld&&ld.entities)||{};
+ }
+ const labelOf=id=>{
+  const ent=labels[id];
+  return ent&&ent.labels&&((ent.labels.fa&&ent.labels.fa.value)||(ent.labels.en&&ent.labels.en.value))||null;
+ };
+ if(genreIds.length){
+  const gs=genreIds.map(id=>{
+   const ent=labels[id];
+   if(ent&&ent.labels&&ent.labels.fa&&hasFaText(ent.labels.fa.value))return ent.labels.fa.value;
+   const en=ent&&ent.labels&&ent.labels.en&&ent.labels.en.value;
+   return en?genreFa(en):null;
+  }).filter(Boolean);
+  if(gs.length)d.genres=[...new Set(gs)].slice(0,6);
+ }
+ scoreRows.forEach(r=>{
+  const critic=criticName(labelOf(r.criticId));
+  if(critic&&!d.ratings.some(x=>String(x.source).toLowerCase()===critic.toLowerCase()))
+   d.ratings.push({source:critic,score:r.score});
+ });
+ return {faArticle:e.sitelinks&&e.sitelinks.fawiki&&e.sitelinks.fawiki.title||null,
+  enArticle:e.sitelinks&&e.sitelinks.enwiki&&e.sitelinks.enwiki.title||null};
+}
+async function enrichDetail(t,force){
+ const key=keyOf(t);
+ const cached=detailCache[key];
+ if(!force&&cached&&cached.done&&cached.summaryFa)return cached;
+ if(!force&&t.summaryFa)return baseDetail(t);
+ const d=baseDetail(t);
+ if(cached){ // کش قبلی را نگه دار ولی نتیجه خالی/ناموفق را نهایی حساب نکن
+  if(cached.summaryFa){d.summaryFa=cached.summaryFa;d.summarySource=cached.summarySource}
+  if(cached.genres&&cached.genres.length)d.genres=cached.genres;
+  (cached.ratings||[]).forEach(r=>{if(r&&r.source&&r.score&&!d.ratings.some(x=>x.source.toLowerCase()===String(r.source).toLowerCase()))d.ratings.push(r)});
+  if(cached.seasons!=null)d.seasons=cached.seasons;
+  if(cached.episodes!=null)d.episodes=cached.episodes;
+ }
+ let networkFailed=false,networkTried=false;
+ let faArticle=null,enArticle=null;
+ const imdb=/^tt\d+$/.test(t.imdbId||'')?t.imdbId:null;
+ if(imdb){
+  const q='SELECT ?itemLabel ?genreLabel ?score ?criticLabel ?faArticle ?enArticle WHERE {'
+   +' ?item wdt:P345 "'+imdb+'".'
+   +' OPTIONAL { ?item wdt:P136 ?genre. }'
+   +' OPTIONAL { ?item p:P444 ?st. ?st ps:P444 ?score. OPTIONAL { ?st pq:P447 ?critic. } }'
+   +' OPTIONAL { ?faArticle schema:about ?item; schema:isPartOf <https://fa.wikipedia.org/>. }'
+   +' OPTIONAL { ?enArticle schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>. }'
+   +' SERVICE wikibase:label { bd:serviceParam wikibase:language "fa,en". } }';
+  try{
+   const data=await fetchJsonRetry('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q),2);
+   const bindings=(data&&data.results&&data.results.bindings)||[];
+   const genreSet=new Set();
+   bindings.forEach(b=>{
+    if(!d.faTitle&&b.itemLabel&&b.itemLabel['xml:lang']==='fa'&&hasFaText(b.itemLabel.value))d.faTitle=b.itemLabel.value;
+    if(b.genreLabel&&b.genreLabel.value)genreSet.add(b.genreLabel['xml:lang']==='fa'?b.genreLabel.value:genreFa(b.genreLabel.value));
+    const score=b.score&&b.score.value,critic=b.criticLabel&&b.criticLabel.value;
+    const criticNorm=critic?criticName(critic):null;
+    if(score&&criticNorm&&!d.ratings.some(r=>String(r.source).toLowerCase()===criticNorm.toLowerCase()))
+     d.ratings.push({source:criticNorm,score:score});
+    if(b.faArticle&&b.faArticle.value)faArticle=decodeURIComponent(b.faArticle.value.split('/wiki/')[1]||'');
+    if(b.enArticle&&b.enArticle.value)enArticle=decodeURIComponent(b.enArticle.value.split('/wiki/')[1]||'');
+   });
+   if(genreSet.size)d.genres=[...genreSet].slice(0,6);
+   networkTried=true;
+   if(!bindings.length)throw new Error('empty wikidata result');
+  }catch(e){
+   try{
+    const wd=await wikidataByImdb(imdb,d);
+    if(wd){faArticle=wd.faArticle;enArticle=wd.enArticle}else networkFailed=true;
+   }catch(e2){networkFailed=true}
+  }
+ }
+ if(imdb&&(t.type==='series'||t.type==='unknown')){
+  try{
+   const show=await fetchJsonRetry('https://api.tvmaze.com/lookup/shows?imdb='+encodeURIComponent(imdb),2);
+   networkTried=true;
+    if(show&&show.id){
+    if(show.rating&&show.rating.average!=null&&!d.ratings.some(r=>r.source==='TVmaze'))
+     d.ratings.push({source:'TVmaze',score:Number(show.rating.average).toFixed(1)+'/10'});
+    if(!d.genres.length&&Array.isArray(show.genres)&&show.genres.length)d.genres=show.genres.map(genreFa);
+    try{
+     const seasons=await fetchJsonRetry('https://api.tvmaze.com/shows/'+show.id+'/seasons',2);
+     if(Array.isArray(seasons)&&seasons.length){
+      d.seasons=seasons.length;
+      const total=seasons.reduce((a,x)=>a+(Number(x.episodeOrder)||0),0);
+      if(total>0)d.episodes=total;
+     }
+    }catch(e){}
+    if(d.episodes==null){
+     try{
+      const eps=await fetchJsonRetry('https://api.tvmaze.com/shows/'+show.id+'/episodes',2);
+      if(Array.isArray(eps)&&eps.length)d.episodes=eps.length;
+     }catch(e){}
+    }
+   }
+  }catch(e){}
+ }
+ const faName=faArticle;
+ if(faName){
+  try{
+   const page=await fetchJsonRetry('https://fa.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(String(faName).replace(/ /g,'_')),2);
+   if(page&&page.extract&&page.type!=='disambiguation'&&hasFaText(page.extract)){
+    d.summaryFa=shortSummary(page.extract);
+    d.summarySource='ویکی‌پدیای فارسی';
+   }
+  }catch(e){networkFailed=true}
+ }
+ // فقط وقتی واقعاً چیزی گرفتیم کش نهایی شود؛ شکست شبکه قابل تلاش دوباره می‌ماند.
+ d.networkFailed=networkFailed&&!d.summaryFa;
+ d.done=!!d.summaryFa||(!networkFailed&&networkTried);
+ detailCache[key]=d;
+ saveDetailCache();
+ return d;
+}
+function detailExtra(t,d,loading){
+ const m=mergedDetail(t,d);
+ const frag=document.createDocumentFragment();
+ frag.append(el('h4',null,'امتیازها'));
+ const rbox=el('div','ratings');
+ m.ratings.forEach(r=>{
+  const card=el('div','rating'+(r.score?'':' empty'));
+  card.append(el('b',null,r.score?'★ '+r.score:'—'),el('span',null,r.source));
+  rbox.append(card);
+ });
+ frag.append(rbox);
+ if(m.genres.length){
+  frag.append(el('h4',null,'ژانر'));
+  const box=el('div','chips');box.style.marginTop='0';
+  m.genres.forEach(g=>box.append(el('span','chip genre',g)));
+  frag.append(box);
+ }
+ frag.append(el('h4',null,'خلاصه فارسی'));
+ if(m.summaryFa){
+  frag.append(el('p','summary',shortSummary(m.summaryFa)));
+  if(m.summarySource)frag.append(el('p','src','منبع: '+m.summarySource));
+ }else if(loading){
+  frag.append(el('p','detail-loading','در حال گرفتن خلاصه فارسی، امتیازها و بقیه جزئیات…'));
+ }else if(m.networkFailed){
+  frag.append(el('p','detail-empty','اتصال به منبع خلاصه برقرار نشد (ممکن است پیش‌نمایش درخواست بیرونی را بلاک کند). فیلم سر جایش است؛ بعداً با «تازه‌سازی جزئیات» دوباره امتحان کن.'));
+ }else{
+  frag.append(el('p','detail-empty','برای این عنوان خلاصه فارسی در ویکی‌پدیای فارسی پیدا نشد.'));
+ }
+ return frag;
+}
+function openDetail(t,detail,loading){
+ if(!t)return;detailKey=t._k;
+ const key=keyOf(t);
+ const cached=detail||detailCache[key]||null;
+ if(loading==null)loading=!t.summaryFa&&!(cached&&cached.done&&cached.summaryFa);
+ const m=mergedDetail(t,cached);
+ const isSeen=!!(seen[t._k]||seen[t.id]);
+ $('detailTitle').textContent=m.faTitle||t._fa||t.title||'';
+ const body=$('detailBody');body.replaceChildren();
+ const flex=el('div','dflex'),wrap=el('div','dposterwrap');wrap.append(posterEl(t));flex.append(wrap);
+ const info=el('div');info.style.minWidth='0';
+ const h=el('h3',null,m.faTitle||t._fa||t.title||'');h.style.cssText='margin:0;font-size:1.25rem;font-weight:900;line-height:2rem';info.append(h);
+ if(t.title&&t.title!==(m.faTitle||t._fa||t.title)){const en=el('p',null,t.title);en.dir='ltr';en.style.cssText='color:var(--dim);text-align:right;margin:.25rem 0 0';info.append(en)}
+ if(t.altTitle&&t.altTitle!==(m.faTitle||'')&&t.altTitle!==t.title)info.append(el('p',null,t.altTitle));
+ const chips=el('div','chips');
+ chips.append(el('span','chip'+(t.type==='series'?' series':''),typeFa(t.type)));
+ chips.append(el('span','chip',t.year?faDigits(t.year):'سال نامشخص'));
+ if(t.type==='series'&&(m.seasons!=null||m.episodes!=null)){
+  chips.append(el('span','chip series',(m.seasons!=null?fa(m.seasons)+' فصل':'فصل نامشخص')+(m.episodes!=null?' · '+fa(m.episodes)+' قسمت':'')));
+ }
+ info.append(chips);flex.append(info);body.append(flex);
+ const extra=el('div');extra.id='detailExtra';
+ extra.append(detailExtra(t,cached,loading));
+ body.append(extra);
+ const links=el('div','links');
+ if(t.imdbId){const a=el('a',null,'★ صفحه IMDb');a.target='_blank';a.rel='noopener';a.href='https://www.imdb.com/title/'+encodeURIComponent(t.imdbId)+'/';links.append(a)}
+ (t.links||[]).forEach((l,i)=>{const a=el('a',null,'🔗 پست اینستاگرام'+(t.links.length>1?' '+fa(i+1):''));a.target='_blank';a.rel='noopener';a.href=l;links.append(a)});
+ if(links.children.length)body.append(links);
+ const act=el('div','actions');
+ const seenBtn=el('button',isSeen?'on':'',isSeen?'✓ دیده‌ام':'👁 دیدم، علامت بزن');seenBtn.type='button';
+ seenBtn.onclick=()=>{
+  if(seen[key]||seen[t.id]){delete seen[key];delete seen[t.id]}else seen[key]=true;
+  saveAll();render(true);openDetail(findTitle(detailKey),detailCache[key]||cached,false);
+  toast(seen[key]?'به دیده‌ام اضافه شد.':'از دیده‌ام برداشته شد.');
+ };
+ const refreshBtn=el('button',null,'↻ تازه‌سازی جزئیات');refreshBtn.type='button';
+ refreshBtn.onclick=async()=>{
+  refreshBtn.disabled=true;refreshBtn.textContent='در حال تازه‌سازی…';
+  const nd=await enrichDetail(t,true);
+  if(detailKey===t._k&&$('detailModal').classList.contains('open')){openDetail(findTitle(detailKey),nd,false);toast('جزئیات تازه شد.')}
+ };
+ const closeBtn=el('button',null,'بستن');closeBtn.type='button';closeBtn.onclick=()=>$('detailModal').classList.remove('open');
+ act.append(seenBtn,refreshBtn,closeBtn);body.append(act);
+ const delAct=el('div','actions'),delBtn=el('button','danger','🗑 حذف از کتابخانه');delBtn.type='button';
+ delBtn.onclick=()=>{pendingDelete=t;$('detailModal').classList.remove('open');
+  $('delText').innerHTML='«<b dir="ltr">'+escapeHtml(t.title)+'</b>»'+(t.year?' ('+faDigits(t.year)+')':'')+' برای همیشه از فهرست حذف می‌شود و برنمی‌گردد.';
+  $('delModal').classList.add('open')};
+ delAct.append(delBtn);body.append(delAct);
+ $('detailModal').classList.add('open');
+ if(!t.summaryFa&&(!cached||!cached.done||!cached.summaryFa)){
+  enrichDetail(t,false).then(nd=>{
+   if(detailKey===t._k&&$('detailModal').classList.contains('open'))openDetail(findTitle(detailKey),nd,false);
+  }).catch(()=>{});
+ }
+}
+$('list').addEventListener('click',e=>{
+ const card=e.target.closest('button[data-open]');if(!card)return;
+ openDetail(findTitle(card.dataset.open));
 });
+$('detailModal').addEventListener('click',e=>{if(e.target.id==='detailModal')$('detailModal').classList.remove('open')});
 $('delNo').onclick=()=>{$('delModal').classList.remove('open');pendingDelete=null};
 $('delYes').onclick=()=>{
  if(!pendingDelete)return;
@@ -376,6 +719,8 @@ function addTitle(t){
  if(duplicate){toast('این عنوان از قبل در فهرست هست.');return false}
  deleted.delete(k);
  added.push(t);saveAll();rebuildCatalog();render();toast('«'+t.title+'» اضافه شد.');
+ // جزئیات فیلم تازه زنده گرفته و کش می‌شود؛ اگر شبکه جواب نداد، افزودن سر جایش می‌ماند.
+ if(t.imdbId&&!t.summaryFa)enrichDetail(t,false).catch(()=>{});
  return true;
 }
 /* sync-core:start */
@@ -409,12 +754,19 @@ function buildExport(){
  const titles=allTitles().map(t=>({
   title:t.title||'',
   altTitle:t.altTitle||null,
+  faTitle:t.faTitle||FA_TITLES[t.imdbId]||null,
   year:t.year?Number(t.year):null,
   type:['film','series','unknown'].includes(t.type)?t.type:'unknown',
   rating:(t.rating!=null&&isFinite(Number(t.rating)))?Number(t.rating):null,
   imdbId:t.imdbId||null,
   links:Array.isArray(t.links)?t.links:[],
   poster:resolvePoster(t),
+  summaryFa:(detailCache[keyOf(t)]&&detailCache[keyOf(t)].summaryFa)||t.summaryFa||null,
+  summarySource:(detailCache[keyOf(t)]&&detailCache[keyOf(t)].summarySource)||t.summarySource||null,
+  genres:(detailCache[keyOf(t)]&&detailCache[keyOf(t)].genres&&detailCache[keyOf(t)].genres.length)?detailCache[keyOf(t)].genres:(Array.isArray(t.genres)?t.genres:[]),
+  ratings:(detailCache[keyOf(t)]&&detailCache[keyOf(t)].ratings&&detailCache[keyOf(t)].ratings.length)?detailCache[keyOf(t)].ratings:(Array.isArray(t.ratings)?t.ratings:[]),
+  seasons:(detailCache[keyOf(t)]&&detailCache[keyOf(t)].seasons!=null)?detailCache[keyOf(t)].seasons:(t.seasons!=null?Number(t.seasons):null),
+  episodes:(detailCache[keyOf(t)]&&detailCache[keyOf(t)].episodes!=null)?detailCache[keyOf(t)].episodes:(t.episodes!=null?Number(t.episodes):null),
   seen:!!(seenMap[keyOf(t)]||seenMap[t.id])
  }));
  return {format:'saved-films-sync',version:1,exportedAt:new Date().toISOString(),
@@ -438,19 +790,26 @@ function parseImport(text){
   titles.push({
    title:raw.title.trim(),
    altTitle:(typeof raw.altTitle==='string'&&raw.altTitle.trim())?raw.altTitle.trim():null,
+   faTitle:(typeof raw.faTitle==='string'&&raw.faTitle.trim())?raw.faTitle.trim():null,
    year:(Number.isInteger(year)&&year>=1800&&year<=2100)?year:null,
    type:['film','series','unknown'].includes(raw.type)?raw.type:'unknown',
    rating:(raw.rating!=null&&isFinite(rating)&&rating>=0&&rating<=10)?rating:null,
    imdbId:(typeof raw.imdbId==='string'&&/^tt\d+$/.test(raw.imdbId.trim()))?raw.imdbId.trim():null,
    links:Array.isArray(raw.links)?raw.links.map(cleanUrl).filter(Boolean):[],
    poster:cleanUrl(raw.poster)||cleanUrl(raw.posterUrl)||cleanUrl(raw.poster_url),
+   summaryFa:(typeof raw.summaryFa==='string'&&raw.summaryFa.trim())?raw.summaryFa.trim():null,
+   summarySource:(typeof raw.summarySource==='string'&&raw.summarySource.trim())?raw.summarySource.trim():null,
+   genres:Array.isArray(raw.genres)?raw.genres.filter(g=>typeof g==='string'&&g.trim()).map(g=>g.trim()).slice(0,6):[],
+   ratings:Array.isArray(raw.ratings)?raw.ratings.filter(r=>r&&typeof r.source==='string'&&r.source.trim()&&r.score!=null&&String(r.score).trim()).map(r=>({source:r.source.trim(),score:String(r.score).trim()})).slice(0,8):[],
+   seasons:(Number.isInteger(Number(raw.seasons))&&Number(raw.seasons)>0)?Number(raw.seasons):null,
+   episodes:(Number.isInteger(Number(raw.episodes))&&Number(raw.episodes)>0)?Number(raw.episodes):null,
    seen:raw.seen===true
   });
  });
  const deletedKeys=(d.deletedKeys||[]).filter(k=>typeof k==='string'&&/^(t:.+|imdb:tt\d+|tt\d+)$/.test(k.trim())).map(k=>k.trim());
  return {titles:titles,deletedKeys:deletedKeys,skipped:skipped,exportedAt:typeof d.exportedAt==='string'?d.exportedAt:null};
 }
-function titleNames(t){return [t.title,t.altTitle].filter(Boolean).map(normalize).filter(Boolean)}
+function titleNames(t){return [t.title,t.altTitle,t.faTitle,FA_TITLES[t.imdbId]].filter(Boolean).map(normalize).filter(Boolean)}
 function sameSyncTitle(a,b){
  if(a.imdbId&&b.imdbId&&a.imdbId===b.imdbId)return true;
  const an=titleNames(a),bn=titleNames(b);
@@ -497,17 +856,25 @@ function applyImport(data){
    // اگر عنوان محلی است و چیزی کم دارد، از فایل کاملش کن؛ داده پایه دست نمی‌خورد
    if(added.includes(match)){
     if(!match.altTitle&&t.altTitle)match.altTitle=t.altTitle;
+    if(!match.faTitle&&t.faTitle)match.faTitle=t.faTitle;
     if(match.rating==null&&t.rating!=null)match.rating=t.rating;
     if(!match.year&&t.year)match.year=t.year;
     if((!match.links||!match.links.length)&&t.links.length)match.links=t.links;
+   }
+   if(t.summaryFa||t.genres.length||t.ratings.length||t.seasons!=null||t.episodes!=null){
+    detailCache[keyOf(match)]=Object.assign({},detailCache[keyOf(match)]||{},{faTitle:t.faTitle||null,summaryFa:t.summaryFa,summarySource:t.summarySource,genres:t.genres,ratings:t.ratings,seasons:t.seasons,episodes:t.episodes,done:true});
    }
    setSeenExact(match,t.seen);
   }else{
    let id='local-'+(t.imdbId||(normalize(t.title).replace(/ /g,'-')+'-'+(t.year||'x')));
    while(added.some(x=>x.id===id))id+='-2';
    const poster=t.poster||catalogPoster(t);
-   const nt={id:id,title:t.title,altTitle:t.altTitle,year:t.year,type:t.type,
-    rating:t.rating,imdbId:t.imdbId,links:t.links,poster:poster};
+   const nt={id:id,title:t.title,altTitle:t.altTitle,faTitle:t.faTitle||null,year:t.year,type:t.type,
+    rating:t.rating,imdbId:t.imdbId,links:t.links,poster:poster,summaryFa:t.summaryFa,summarySource:t.summarySource,
+    genres:t.genres,ratings:t.ratings,seasons:t.seasons,episodes:t.episodes};
+   if(t.summaryFa||t.genres.length||t.ratings.length||t.seasons!=null||t.episodes!=null){
+    detailCache[keyOf(nt)]={faTitle:t.faTitle||null,summaryFa:t.summaryFa,summarySource:t.summarySource,genres:t.genres,ratings:t.ratings,seasons:t.seasons,episodes:t.episodes,done:true};
+   }
    added.push(nt);pool.push(nt);addedCount++;
    if(poster)rememberPoster(nt,poster);
    undeleteTitle(nt);
@@ -522,7 +889,7 @@ function applyImport(data){
    (dk.startsWith('t:')&&normalize(x.title)===normalize(dk.slice(2))));
   if(match){deleted.add(keyOf(match));setSeenExact(match,false)}
  });
- saveAll();rebuildCatalog();render();
+ saveDetailCache();saveAll();rebuildCatalog();render();
  if(typeof backfillPosters==='function')backfillPosters();
  const seenCount=catalog.filter(t=>seen[t._k]||seen[t.id]).length;
  return {added:addedCount,total:catalog.length,seen:seenCount};
@@ -542,18 +909,18 @@ function pickTonight(){
   const t=choices[Math.floor(Math.random()*choices.length)];
   lastPickKey=t._k;
   const frag=document.createDocumentFragment();
-  if(t.poster){
-   const img=el('img','poster-big');img.alt='';img.src=t.poster;
+  if(t.poster||t.posterSrc){
+   const img=el('img','poster-big');img.alt='';img.referrerPolicy='no-referrer';img.src=hiPoster(t.posterSrc||t.poster);
    img.addEventListener('error',()=>{const f=el('div','poster-fallback-big');f.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'));img.replaceWith(f)},{once:true});
    frag.append(img);
   }else{
    const f=el('div','poster-fallback-big');f.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'));frag.append(f);
   }
-  frag.append(el('div','ptitle',t.title||''));
-  if(t.altTitle)frag.append(el('div','palt',t.altTitle));
+  frag.append(el('div','ptitle',t._fa||t.title||''));
+  if(t.title&&t.title!==(t._fa||t.title))frag.append(el('div','palt',t.title));
   const meta=el('div','meta');
   const rc=el('span','chip'+(t.rating?' rating':''));rc.append(iconSpan('star'),document.createTextNode(t.rating?Number(t.rating).toFixed(1):'بدون نمره'));meta.append(rc);
-  if(t.year){const yc=el('span','chip year');yc.append(iconSpan('calendar'),document.createTextNode(String(t.year)));meta.append(yc)}
+  if(t.year){const yc=el('span','chip',faDigits(t.year));meta.append(yc)}
   const tc=el('span','chip type-'+(t.type||'unknown'));tc.append(iconSpan(t.type==='series'?'tv':t.type==='film'?'film':'help'),document.createTextNode(typeFa(t.type)));meta.append(tc);
   frag.append(meta);
   if(t.imdbId){
@@ -657,15 +1024,41 @@ $('importApply').onclick=()=>{
  toast('ایمپورت شد: '+fa(r.added)+' عنوان تازه اضافه شد؛ الان '+fa(r.total)+' عنوان و '+fa(r.seen)+' دیده‌ام داری.');
 };
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+const SEARCH_INDEX_EMBEDDED=null;
+let searchIndexCache=null,searchIndexPromise=null;
+function loadSearchIndex(){
+ if(searchIndexCache)return Promise.resolve(searchIndexCache);
+ if(SEARCH_INDEX_EMBEDDED){searchIndexCache=SEARCH_INDEX_EMBEDDED;return Promise.resolve(searchIndexCache)}
+ if(!searchIndexPromise)searchIndexPromise=fetch('search-index.json?v=1').then(r=>r.ok?r.json():[]).then(d=>{searchIndexCache=Array.isArray(d)?d:[];return searchIndexCache}).catch(()=>{searchIndexCache=[];return searchIndexCache});
+ return searchIndexPromise;
+}
+function offlineSearch(q){
+ const nq=normalize(q);if(!nq||!searchIndexCache)return[];
+ const words=nq.split(' ').filter(Boolean);
+ const scored=[];
+ for(const row of searchIndexCache){
+  const [title,faTitle,year,type,imdbId,rating]=row;
+  const nt=normalize(title),nf=normalize(faTitle||'');
+  let score=-1;
+  if(nt===nq||nf===nq)score=0;
+  else if(nt.startsWith(nq)||nf.startsWith(nq))score=1;
+  else if(nt.includes(nq)||nf.includes(nq))score=2;
+  else if(words.length>1&&words.every(w=>nt.includes(w)||nf.includes(w)))score=3;
+  if(score>=0)scored.push({score,title:title,faTitle:faTitle||null,year:year||null,type:type,imdbId:imdbId,rating:rating!=null?rating:null,poster:null,desc:faTitle||''});
+ }
+ return scored.sort((a,b)=>a.score-b.score||(b.year||0)-(a.year||0)).slice(0,8);
+}
 async function imdbSearch(){
  const q=$('addQ').value.trim();
  if(!q){toast('اول اسم فیلم را بزن.');return}
  $('addResults').innerHTML='<div class="note">در حال جست‌وجو…</div>';
  const results=new Map();
  const jobs=[];
+ await loadSearchIndex().then(()=>{offlineSearch(q).forEach(x=>{if(!results.has(x.imdbId))results.set(x.imdbId,x)})}).catch(()=>{});
+ let searchErrors=0,searchOk=0;
  // TVmaze: سریال‌ها با پوستر و شناسه IMDb (CORS دارد)
- jobs.push(fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q))
-  .then(r=>r.ok?r.json():[]).then(list=>{
+ jobs.push(fetchJsonRetry('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q),2)
+  .then(list=>{searchOk++;
    (list||[]).slice(0,6).forEach(x=>{
     const sh=x.show;if(!sh)return;
     const imdbId=sh.externals&&sh.externals.imdb?sh.externals.imdb:null;
@@ -674,19 +1067,16 @@ async function imdbSearch(){
      type:'series',imdbId:imdbId,poster:sh.image?sh.image.medium:null,
      desc:(sh.genres||[]).join('، ')});
    });
-  }).catch(()=>{}));
+  }).catch(()=>{searchErrors++}));
  // Wikidata: فیلم و سریال با شناسه IMDb (CORS دارد؛ خود IMDb از مرورگر بلاک است)
  jobs.push((async()=>{
-  let sr=await fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(q)+'&language=en&limit=20&format=json&origin=*');
-  if(sr.status===429){await new Promise(r=>setTimeout(r,1500));
-   sr=await fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(q)+'&language=en&limit=20&format=json&origin=*');}
-  if(!sr.ok)return;
-  const found=(await sr.json()).search||[];
+  const srj=await fetchJsonRetry('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(q)+'&language='+(/[\u0600-\u06FF]/.test(q)?'fa':'en')+'&uselang='+(/[\u0600-\u06FF]/.test(q)?'fa':'en')+'&limit=20&format=json&origin=*',2);
+  searchOk++;
+  const found=(srj&&srj.search)||[];
   if(!found.length)return;
   const ids=found.map(x=>x.id).join('|');
-  const er=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+ids+'&props=claims&format=json&origin=*');
-  if(!er.ok)return;
-  const ents=(await er.json()).entities||{};
+  const erj=await fetchJsonRetry('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+ids+'&props=claims&format=json&origin=*',2);
+  const ents=(erj&&erj.entities)||{};
   const claim=(e,p)=>{const c=e.claims&&e.claims[p];return c&&c[0]&&c[0].mainsnak&&c[0].mainsnak.datavalue?c[0].mainsnak.datavalue.value:null};
   found.forEach(x=>{
    const e=ents[x.id];if(!e)return;
@@ -700,31 +1090,41 @@ async function imdbSearch(){
    const date=claim(e,'P577')||claim(e,'P580');
    const year=date&&date.time?Number(String(date.time).replace('+','').slice(0,4)):null;
    const imgFile=claim(e,'P18');
-   const poster=imgFile?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(imgFile)+'?width=182':null;
+   const poster=imgFile?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(imgFile)+'?width=500':null;
    const prev=results.get(imdbId);
    if(prev){if(!prev.poster&&poster)prev.poster=poster;if(!prev.year&&year)prev.year=year}
    else results.set(imdbId,{title:x.label,year:year||null,type:isSeries?'series':'film',
      imdbId:imdbId,poster:poster,desc:desc});
   });
- })().catch(()=>{}));
- await Promise.all(jobs);
- const ql=q.toLowerCase();
+ })().catch(()=>{searchErrors++}));
+ await Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,results.size?900:3500))]);
+ const nq=normalize(q);
  searchResults=[...results.values()]
-  .filter(x=>x.title.toLowerCase().includes(ql)||ql.split(/\s+/).every(w=>x.title.toLowerCase().includes(w)))
+  .filter(x=>{const nt=normalize(x.title),nf=normalize(x.faTitle||'');return nt.includes(nq)||nf.includes(nq)||nq.split(' ').every(w=>nt.includes(w)||nf.includes(w))})
   .sort((a,b)=>{
-   const rank=x=>x.title.toLowerCase()===ql?0:x.title.toLowerCase().startsWith(ql)?1:2;
+   const rank=x=>{const nt=normalize(x.title),nf=normalize(x.faTitle||'');return (nt===nq||nf===nq)?0:(nt.startsWith(nq)||nf.startsWith(nq))?1:2};
    return rank(a)-rank(b)||(b.year||0)-(a.year||0)})
   .slice(0,8);
  if(!searchResults.length){
-  $('addResults').innerHTML='<div class="note">نتیجه‌ای پیدا نشد؛ پایین دستی اضافه‌اش کن.</div>';
+  $('addResults').innerHTML='<div class="note">'+(searchOk===0
+   ?'اتصال به منبع جست‌وجو برقرار نشد (ممکن است پیش‌نمایش درخواست بیرونی را بلاک کند)؛ این یعنی «پیدا نشد» نیست. دوباره امتحان کن یا پایین دستی اضافه‌اش کن.'
+   :'نتیجه‌ای پیدا نشد؛ پایین دستی اضافه‌اش کن.')+'</div>';
   $('mTitle').value=q;return;
  }
- for(const x of searchResults){if(!x.poster)x.poster=await fetchPoster(x.title,x.imdbId)}
  $('addResults').innerHTML=searchResults.map((x,i)=>{
   const thumb=x.poster?'<img class="thumb" loading="lazy" alt="" src="'+escapeHtml(x.poster)+'">':'<span class="thumb-fallback">'+typeIcon(x.type)+'</span>';
   const inList=allTitles().some(t=>(x.imdbId&&t.imdbId===x.imdbId)||(normalize(t.title)===normalize(x.title)&&(!x.year||!t.year||Number(t.year)===Number(x.year))));
   return '<button class="result" data-i="'+i+'"'+(inList?' disabled style="opacity:.55;cursor:default"':'')+'>'+thumb+'<span class="grow"><span class="t">'+escapeHtml(x.title)+'</span><span class="m" style="display:block">'+typeFa(x.type)+(x.year?' • '+x.year:'')+(x.desc?' • '+escapeHtml(x.desc):'')+'</span></span>'+(inList?'<span>در فهرست هست</span>':ICONS.plus)+'</button>'}).join('')+
-  '<div class="note">نمره IMDb در نتیجه جست‌وجو نیست، پس عنوان بدون نمره اضافه می‌شود؛ اگر نمره‌اش را مطمئنی، دستی واردش کن.</div>';
+  '<div class="note">برای دیدن پوسترها چند لحظه صبر کن؛ انتخاب نتیجه همین حالا هم ممکن است.</div>';
+ searchResults.forEach(async(x,i)=>{
+  if(x.poster)return;
+  const poster=await fetchPoster(x.title,x.imdbId);
+  if(!poster)return;
+  x.poster=poster;
+  const btn=$('addResults').querySelector('button[data-i="'+i+'"]');
+  const fb=btn&&btn.querySelector('.thumb-fallback');
+  if(fb){const img=document.createElement('img');img.className='thumb';img.alt='';img.src=poster;fb.replaceWith(img)}
+ });
 }
 // پوستر از هر منبعی که در مرورگر کار کند: TVmaze، مقاله ویکی‌پدیا (فایل پوستر)، Wikidata P18
 async function fetchRetry(url){
@@ -769,7 +1169,7 @@ async function fetchPoster(title,imdbId){
       const p=await wikiPoster(art);
       if(p)return p;
      }
-     if(b.image)return b.image.value+'?width=182';
+     if(b.image)return b.image.value+'?width=500';
     }
    }
   }catch(e){}
@@ -798,9 +1198,11 @@ $('addQ').addEventListener('keydown',e=>{if(e.key==='Enter')imdbSearch()});
 $('addResults').addEventListener('click',async e=>{
  const btn=e.target.closest('button[data-i]');if(!btn)return;
  const x=searchResults[Number(btn.dataset.i)];if(!x)return;
- if(!x.poster)x.poster=await fetchPoster(x.title,x.imdbId);
- if(addTitle({id:'local-'+(x.imdbId||Date.now()),title:x.title,altTitle:null,year:x.year||null,type:x.type,rating:null,imdbId:x.imdbId||null,poster:x.poster||null,links:[]}))
+ const t={id:'local-'+(x.imdbId||Date.now()),title:x.title,altTitle:null,faTitle:x.faTitle||null,year:x.year||null,type:x.type,rating:x.rating!=null?x.rating:null,imdbId:x.imdbId||null,poster:x.poster||null,links:[]};
+ if(addTitle(t)){
   $('addModal').classList.remove('open');
+  if(!t.poster)fetchPoster(t.title,t.imdbId).then(poster=>{if(poster){rememberPoster(t,poster);saveAll();rebuildCatalog();render(true)}}).catch(()=>{});
+ }
 });
 $('mAdd').onclick=async()=>{
  const title=$('mTitle').value.trim();
@@ -810,48 +1212,42 @@ $('mAdd').onclick=async()=>{
  const rating=parseFloat($('mRating').value);
  const t={id:'local-'+Date.now(),title:title,altTitle:null,
   year:isNaN(year)?null:year,type:$('mType').value,
-  rating:(isNaN(rating)||rating<0||rating>10)?null:rating,imdbId:null,poster:await fetchPoster(title,null),links:[]};
- if(addTitle(t)){$('addModal').classList.remove('open');$('mTitle').value='';$('mYear').value='';$('mRating').value=''}
+  rating:(isNaN(rating)||rating<0||rating>10)?null:rating,imdbId:null,poster:null,links:[]};
+ if(addTitle(t)){$('addModal').classList.remove('open');$('mTitle').value='';$('mYear').value='';$('mRating').value='';fetchPoster(t.title,null).then(poster=>{if(poster){rememberPoster(t,poster);saveAll();rebuildCatalog();render(true)}}).catch(()=>{})}
 };
 let qTimer;
 $('q').addEventListener('input',()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>render(),120)});
-['type','seen','sort','rated'].forEach(id=>$(id).addEventListener('change',()=>render()));
-$('h1').innerHTML=ICONS.clapper+'فیلم‌های سیوشده<span style="color:var(--accent)">.</span>'+ICONS.popcorn;
-document.querySelector('.hero').insertAdjacentHTML('beforeend','<span class="watermark">'+ICONS.popcorn.replace('popcorn-ic','')+'</span>');
-$('progressLabel').innerHTML=ICONS.eye+' پیشرفت دیدن';
-$('searchIc').innerHTML=ICONS.search;$('addSearchIc').innerHTML=ICONS.search;
-document.querySelectorAll('[data-field-icon]').forEach(e=>{e.outerHTML=ICONS[e.dataset.fieldIcon]});
+['type','seen','sort'].forEach(id=>$(id).addEventListener('change',()=>render()));
 function buildSeg(id,selectId,items){
  const seg=$(id),sel=$(selectId);
  items.forEach(([value,icon,label])=>{
   const b=document.createElement('button');b.type='button';b.dataset.value=value;
-  b.innerHTML=ICONS[icon]+'<span>'+label+'</span>';
-  b.classList.toggle('active',sel.value===value);
-  b.onclick=()=>{sel.value=value;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()};
+  b.innerHTML=ICONS[icon]+'<span>'+label+'</span>';b.setAttribute('aria-pressed',sel.value===value?'true':'false');
+  b.classList.toggle('on',sel.value===value);
+  b.onclick=()=>{sel.value=value;seg.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});render()};
   seg.append(b);
  });
 }
 buildSeg('typeSeg','type',[['','grid','همه'],['film','film','فیلم'],['series','tv','سریال'],['unknown','help','نامشخص']]);
 buildSeg('seenSeg','seen',[['','list','همه'],['seen','eye','دیده‌ام'],['unseen','eyeOff','ندیده‌ام']]);
-$('tonightOpen').innerHTML=ICONS.dice+'امشب چی ببینم؟';
-$('pickTitle').innerHTML=ICONS.dice+'امشب اینو ببین!';
-$('pickAgain').innerHTML=ICONS.shuffle+'یه دیگه';
-$('addOpen').innerHTML=ICONS.plus+'افزودن فیلم';
-$('exportOpen').innerHTML=ICONS.download+'اکسپورت';
-$('importOpen').innerHTML=ICONS.upload+'ایمپورت';
+$('tonightOpen').textContent='🎲 امشب چی ببینم؟';
+$('pickTitle').textContent='🎲 امشب چی ببینم؟';
+$('pickAgain').textContent='🎲 یکی دیگه';
+$('addOpen').textContent='＋ افزودن فیلم';
+$('exportOpen').textContent='⬇ اکسپورت';
+$('importOpen').textContent='⬆ ایمپورت';
 $('exportTitle').innerHTML=ICONS.download+'اکسپورت فهرست';
 $('exportDownload').innerHTML=ICONS.download+'دانلود فایل JSON';
 $('exportCopy').innerHTML=ICONS.copy+'کپی متن';
 $('importTitle').innerHTML=ICONS.upload+'ایمپورت فهرست';
 $('importPreviewBtn').innerHTML=ICONS.eye+'پیش‌نمایش';
 $('importApply').innerHTML=ICONS.check+'اعمال ایمپورت';
-$('ratedToggle').innerHTML=ICONS.star+'فقط دارای نمره';
-$('ratedToggle').onclick=()=>{const sel=$('rated');sel.value=sel.value?'':'1';$('ratedToggle').classList.toggle('on',!!sel.value);render()};
 $('delTitle').innerHTML=ICONS.trash+'حذف شود؟';
 $('delYes').innerHTML=ICONS.trash+'بله، حذف کن';
 $('addTitle').innerHTML=ICONS.plus+'افزودن فیلم';
 $('addSearch').innerHTML=ICONS.search+'جست‌وجو';
 $('mAdd').innerHTML=ICONS.plus+'افزودن دستی';
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
  base=d.titles||[];
  const baseSeenKeys=base.filter(t=>t.seenInitial).map(keyOf);
