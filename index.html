@@ -516,9 +516,13 @@ async function wikidataByImdb(imdb,d){
  const labelIds=[...new Set(genreIds.concat(scoreRows.map(r=>r.criticId)))];
  let labels={};
  if(labelIds.length){
-  const ld=await fetchJsonRetry('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+labelIds.join('|')+'&props=labels&languages=fa|en&format=json&origin=*',2);
-  labels=(ld&&ld.entities)||{};
+  try{
+   const ld=await fetchJsonRetry('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+labelIds.join('|')+'&props=labels&languages=fa|en&format=json&origin=*',2);
+   labels=(ld&&ld.entities)||{};
+  }catch(e){labels={}}
  }
+ // اگر برچسب منتقد نیامد، شناسه‌های شناخته‌شده Rotten Tomatoes و Metacritic مستقیم شناخته می‌شوند
+ const CRITIC_Q={Q105584:'Rotten Tomatoes',Q150248:'Metacritic',Q37312:'IMDb'};
  const labelOf=id=>{
   const ent=labels[id];
   return ent&&ent.labels&&((ent.labels.fa&&ent.labels.fa.value)||(ent.labels.en&&ent.labels.en.value))||null;
@@ -533,7 +537,7 @@ async function wikidataByImdb(imdb,d){
   if(gs.length)d.genres=[...new Set(gs)].slice(0,6);
  }
  scoreRows.forEach(r=>{
-  const critic=criticName(labelOf(r.criticId));
+  const critic=criticName(labelOf(r.criticId))||CRITIC_Q[r.criticId]||null;
   if(critic&&!d.ratings.some(x=>String(x.source).toLowerCase()===critic.toLowerCase()))
    d.ratings.push({source:critic,score:r.score});
  });
@@ -548,13 +552,74 @@ function enrichDetail(t,force){
  enrichInFlight[key]=job;
  return job;
 }
+function ratingsComplete(list){
+ const srcs=(list||[]).filter(r=>r&&r.score).map(r=>criticName(r.source));
+ return ['IMDb','Rotten Tomatoes','Metacritic'].every(x=>srcs.includes(x));
+}
+function needsEnrich(t,cached){
+ if(cached&&ratingsComplete(cached.ratings)&&cached.summaryFa)return false;
+ if(!cached)return true;
+ if(!cached.attemptedAt)return true; // کش قدیمیِ ناقص: دوباره تلاش کن
+ return Date.now()-cached.attemptedAt>10*60*1000&&!ratingsComplete(cached.ratings);
+}
+async function resolveImdbId(t){
+ if(/^tt\d+$/.test(t.imdbId||''))return t.imdbId;
+ const nt=normalize(t.title||''),nf=normalize(t.faTitle||t.altTitle||'');
+ try{
+  const idx=await loadSearchIndex();
+  const hits=idx.filter(r=>normalize(r[0])===nt||(nf&&normalize(r[1]||'')===nf));
+  const hit=hits.find(r=>!t.year||!r[2]||Number(r[2])===Number(t.year))||hits[0];
+  if(hit&&hit[4])return hit[4];
+ }catch(e){}
+ try{
+  const lang=/[\u0600-\u06FF]/.test(t.title||'')?'fa':'en';
+  const srj=await fetchJsonRetry('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(t.title||'')+'&language='+lang+'&uselang='+lang+'&limit=10&format=json&origin=*',2);
+  const found=(srj&&srj.search)||[];
+  if(!found.length)return null;
+  const erj=await fetchJsonRetry('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+found.map(x=>x.id).join('|')+'&props=claims&format=json&origin=*',2);
+  const ents=(erj&&erj.entities)||{};
+  const claim=(e,pr)=>{const c=e.claims&&e.claims[pr];return c&&c[0]&&c[0].mainsnak&&c[0].mainsnak.datavalue?c[0].mainsnak.datavalue.value:null};
+  for(const x of found){
+   const e=ents[x.id];if(!e)continue;
+   const imdbId=claim(e,'P345');
+   if(!imdbId||!/^tt\d+$/.test(imdbId))continue;
+   const p31=(e.claims&&e.claims.P31||[]).map(c=>c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value&&c.mainsnak.datavalue.value.id);
+   const desc=x.description||'';
+   if(!p31.includes('Q11424')&&!p31.includes('Q5398426')&&!/\bfilm\b|television series|TV series/i.test(desc))continue;
+   const date=claim(e,'P577')||claim(e,'P580');
+   const year=date&&date.time?Number(String(date.time).replace('+','').slice(0,4)):null;
+   if(t.year&&year&&Math.abs(year-Number(t.year))>1)continue;
+   return imdbId;
+  }
+ }catch(e){}
+ return null;
+}
+async function indexRating(imdbId){
+ try{
+  const idx=await loadSearchIndex();
+  const row=idx.find(r=>r[4]===imdbId);
+  return row&&row[5]!=null?Number(row[5]):null;
+ }catch(e){return null}
+}
+function syncAddedDetail(t,d){
+ const entry=added.find(x=>x===t||keyOf(x)===keyOf(t)||(t.imdbId&&x.imdbId===t.imdbId));
+ if(!entry)return;
+ if(t.imdbId&&!entry.imdbId)entry.imdbId=t.imdbId;
+ const m=mergedDetail(entry,d);
+ const got=m.ratings.filter(r=>r.score);
+ if(got.length)entry.ratings=got;
+ const im=got.find(r=>r.source==='IMDb');
+ if(im&&entry.rating==null){const v=parseFloat(im.score);if(isFinite(v))entry.rating=v}
+ if(d.summaryFa&&!entry.summaryFa){entry.summaryFa=d.summaryFa;entry.summarySource=d.summarySource}
+ saveAll();
+}
 async function enrichDetailInner(t,force){
  const key=keyOf(t);
  const cached=detailCache[key];
- if(!force&&cached&&cached.done)return cached;
- if(!force&&t.summaryFa&&Array.isArray(t.ratings)&&t.ratings.length)return baseDetail(t);
+ if(!force&&cached&&!needsEnrich(t,cached))return cached;
+ if(!force&&t.summaryFa&&ratingsComplete(t.ratings))return baseDetail(t);
  const d=baseDetail(t);
- if(cached){ // کش قبلی را نگه دار ولی نتیجه خالی/ناموفق را نهایی حساب نکن
+ if(cached){
   if(cached.summaryFa){d.summaryFa=cached.summaryFa;d.summarySource=cached.summarySource}
   if(cached.genres&&cached.genres.length)d.genres=cached.genres;
   (cached.ratings||[]).forEach(r=>{if(r&&r.source&&r.score&&!d.ratings.some(x=>x.source.toLowerCase()===String(r.source).toLowerCase()))d.ratings.push(r)});
@@ -563,13 +628,26 @@ async function enrichDetailInner(t,force){
  }
  let networkFailed=false,networkTried=false;
  let faArticle=null,enArticle=null;
- const imdb=/^tt\d+$/.test(t.imdbId||'')?t.imdbId:null;
- if(imdb){
-  // API ویکیدیتا سریع و قابل اعتماد است؛ SPARQL محدود و کند بود و نمره فیلم تازه را نمی‌رساند.
+ let imdb=/^tt\d+$/.test(t.imdbId||'')?t.imdbId:null;
+ if(!imdb){
+  imdb=await resolveImdbId(t);
+  if(imdb){t.imdbId=imdb;networkTried=true}
+ }
+ if(imdb&&!d.ratings.some(r=>criticName(r.source)==='IMDb')){
+  const ir=await indexRating(imdb);
+  if(ir!=null&&isFinite(ir))d.ratings.unshift({source:'IMDb',score:ir.toFixed(1)+'/10'});
+ }
+ if(imdb&&!ratingsComplete(d.ratings)){
   try{
    const wd=await wikidataByImdb(imdb,d);
    networkTried=true;
    if(wd){faArticle=wd.faArticle;enArticle=wd.enArticle}else networkFailed=true;
+  }catch(e){networkFailed=true}
+ }else if(imdb&&!d.summaryFa){
+  try{
+   const wd=await wikidataByImdb(imdb,d);
+   networkTried=true;
+   if(wd){faArticle=wd.faArticle;enArticle=wd.enArticle}
   }catch(e){networkFailed=true}
  }
  if(imdb&&(t.type==='series'||t.type==='unknown')){
@@ -598,7 +676,7 @@ async function enrichDetailInner(t,force){
   }catch(e){}
  }
  const faName=faArticle;
- if(faName){
+ if(faName&&!d.summaryFa){
   try{
    const page=await fetchJsonRetry('https://fa.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(String(faName).replace(/ /g,'_')),2);
    if(page&&page.extract&&page.type!=='disambiguation'&&hasFaText(page.extract)){
@@ -607,11 +685,13 @@ async function enrichDetailInner(t,force){
    }
   }catch(e){networkFailed=true}
  }
- // فقط وقتی واقعاً چیزی گرفتیم کش نهایی شود؛ شکست شبکه قابل تلاش دوباره می‌ماند.
  d.networkFailed=networkFailed&&!d.summaryFa&&!d.ratings.length;
- d.done=!!d.summaryFa||d.ratings.length>0||(!networkFailed&&networkTried);
- detailCache[key]=d;
+ d.done=ratingsComplete(d.ratings)&&!!d.summaryFa;
+ d.attemptedAt=Date.now();
+ detailCache[keyOf(t)]=d;
+ if(keyOf(t)!==key)detailCache[key]=d;
  saveDetailCache();
+ syncAddedDetail(t,d);
  return d;
 }
 function detailExtra(t,d,loading){
@@ -648,7 +728,7 @@ function openDetail(t,detail,loading){
  if(!t)return;detailKey=t._k;
  const key=keyOf(t);
  const cached=detail||detailCache[key]||null;
- if(loading==null)loading=!t.summaryFa&&!(cached&&cached.done&&cached.summaryFa);
+ if(loading==null)loading=needsEnrich(t,cached);
  const m=mergedDetail(t,cached);
  const isSeen=!!(seen[t._k]||seen[t.id]);
  $('detailTitle').textContent=m.faTitle||t._fa||t.title||'';
@@ -691,7 +771,7 @@ function openDetail(t,detail,loading){
   $('delModal').classList.add('open')};
  act.append(seenBtn,refreshBtn,delBtn);body.append(act);
  $('detailModal').classList.add('open');
- if(!cached||!cached.done){
+ if(needsEnrich(t,cached)){
   enrichDetail(t,false).then(nd=>{
    if(detailKey===t._k&&$('detailModal').classList.contains('open'))openDetail(findTitle(detailKey),nd,false);
   }).catch(()=>{});
@@ -721,10 +801,9 @@ function addTitle(t){
  deleted.delete(k);
  added.push(t);saveAll();rebuildCatalog();render();toast('«'+t.title+'» اضافه شد.');
  // نمره‌ها و جزئیات فیلم تازه زنده گرفته و روی خود عنوان ذخیره می‌شود؛ اگر شبکه جواب نداد، افزودن سر جایش می‌ماند.
- if(t.imdbId)enrichDetail(t,true).then(d=>{
-  const m=mergedDetail(t,d);
-  const got=m.ratings.filter(r=>r.score);
-  if(got.length){t.ratings=got;const im=got.find(r=>r.source==='IMDb');if(im&&t.rating==null){const v=parseFloat(im.score);if(isFinite(v))t.rating=v}saveAll();rebuildCatalog();render(true);if(detailKey===keyOf(t)&&$('detailModal').classList.contains('open'))openDetail(findTitle(detailKey),d,false)}
+ enrichDetail(t,true).then(d=>{
+  rebuildCatalog();render(true);
+  if(detailKey===keyOf(t)&&$('detailModal').classList.contains('open'))openDetail(findTitle(detailKey),d,false);
  }).catch(()=>{});
  return true;
 }
@@ -1199,6 +1278,15 @@ async function backfillPosters(){
  }
  if(changed){saveAll();rebuildCatalog();render(true)}
 }
+async function backfillAddedRatings(){
+ for(const t of [...added]){
+  const cached=detailCache[keyOf(t)];
+  if(ratingsComplete(t.ratings))continue;
+  if(cached&&cached.attemptedAt&&Date.now()-cached.attemptedAt<10*60*1000)continue;
+  try{await enrichDetail(t,false)}catch(e){}
+ }
+ rebuildCatalog();render(true);
+}
 $('addSearch').onclick=imdbSearch;
 $('addQ').addEventListener('keydown',e=>{if(e.key==='Enter')imdbSearch()});
 $('addResults').addEventListener('click',async e=>{
@@ -1269,7 +1357,7 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
  localStorage.setItem(SEEN_BASE_KEY,JSON.stringify(baseSeenKeys));
  const locallyAddedKeys=new Set(added.map(keyOf));
  (d.deletedKeys||[]).forEach(k=>{if(!locallyAddedKeys.has(k))deleted.add(k)});
- saveAll();rebuildCatalog();render();backfillPosters();dataLoaded=true;
+ saveAll();rebuildCatalog();render();backfillPosters();backfillAddedRatings();dataLoaded=true;
 }).catch(()=>{$('list').innerHTML='<div class="list-empty">بارگذاری فهرست ناموفق بود.</div>'});
 </script>
 </body>
