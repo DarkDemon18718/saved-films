@@ -10,7 +10,11 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap');
 :root{color-scheme:dark;--bg:#0b1020;--surface:#141b2e;--surface2:#1c2742;--text:#f4f6fb;--dim:#9aa7c2;--muted:#9aa7c2;--border:rgba(154,167,194,.18);--accent:#f5c518;--accent-soft:rgba(245,197,24,.14);--on-accent:#171106;--seen:#2dd4bf;--on-seen:#04211d;--series:#f5c518;--danger:#f87171}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,a,.card,.result,input,select,textarea,label{-webkit-tap-highlight-color:transparent}
+button:focus,a:focus,.card:focus{outline:none}
+button:focus-visible,a:focus-visible,.card:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:var(--accent-soft)}
 body{margin:0;font-family:Vazirmatn,Tahoma,system-ui,sans-serif;background:radial-gradient(60rem 30rem at 50% -10rem,rgba(245,197,24,.08),transparent 60%),var(--bg);color:var(--text)}
 main.app{max-width:64rem;margin:0 auto;padding:1rem .75rem 2.5rem}
 button{font-family:inherit;cursor:pointer;color:inherit}
@@ -186,6 +190,19 @@ button:disabled{opacity:.45;cursor:default}
 @media(prefers-reduced-motion:reduce){
  .segbar button,.big,.actions button,.actions a.btn,.links a,.result{transition:none}
 }
+
+/* Detail sheet: close stays on top, actions stick to bottom */
+#detailModal .sheet{padding-top:0;padding-bottom:0}
+.sheet-head{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:0 -1.25rem;padding:.9rem 1.25rem .75rem;background:linear-gradient(180deg,rgba(20,27,46,.92),rgba(20,27,46,.78));-webkit-backdrop-filter:blur(16px) saturate(165%);backdrop-filter:blur(16px) saturate(165%);border-bottom:1px solid var(--border)}
+.sheet-head h2{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-close{flex:none;min-height:2.6rem;padding:0 1rem;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06) 45%,rgba(28,39,66,.55));color:var(--text);font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:.4rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 22px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(16px) saturate(165%);backdrop-filter:blur(16px) saturate(165%);transition:transform .12s,filter .18s}
+.sheet-close:active{transform:scale(.96);filter:brightness(1.1)}
+.detail-actions{position:sticky;bottom:0;z-index:6;margin:1rem -1.25rem 0;padding:.75rem 1.25rem calc(.9rem + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(20,27,46,.94),rgba(20,27,46,.80));-webkit-backdrop-filter:blur(16px) saturate(165%);backdrop-filter:blur(16px) saturate(165%);border-top:1px solid var(--border)}
+.detail-actions .iconbtn{flex:0 0 3.2rem}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ .sheet-head,.detail-actions{background:rgba(20,27,46,.98)}
+ .sheet-close{background:rgba(28,39,66,.96)}
+}
 @media(max-width:380px){.stats{gap:.35rem}.stat b{font-size:.95rem}.stat span{font-size:10px}.seg{font-size:.82rem}.big{font-size:.92rem}}
 </style>
 </head>
@@ -205,7 +222,7 @@ button:disabled{opacity:.45;cursor:default}
 <select id="seen" class="hidden-select" aria-hidden="true" tabindex="-1"><option value="">همه</option><option value="seen">دیده‌ام</option><option value="unseen">ندیده‌ام</option></select>
 </main>
 <div class="modal" id="detailModal"><div class="sheet">
-<h2 id="detailTitle"></h2>
+<div class="sheet-head"><h2 id="detailTitle"></h2><button type="button" class="sheet-close" id="detailCloseTop" aria-label="بستن">✕ بستن</button></div>
 <div id="detailBody"></div>
 </div></div>
 <div class="modal" id="delModal"><div class="sheet">
@@ -671,26 +688,24 @@ function openDetail(t,detail,loading){
  if(t.imdbId){const a=el('a',null,'★ صفحه IMDb');a.target='_blank';a.rel='noopener';a.href='https://www.imdb.com/title/'+encodeURIComponent(t.imdbId)+'/';links.append(a)}
  (t.links||[]).forEach((l,i)=>{const a=el('a',null,'🔗 پست اینستاگرام'+(t.links.length>1?' '+fa(i+1):''));a.target='_blank';a.rel='noopener';a.href=l;links.append(a)});
  if(links.children.length)body.append(links);
- const act=el('div','actions');
+ const act=el('div','actions detail-actions');
  const seenBtn=el('button',isSeen?'on':'',isSeen?'✓ دیده‌ام':'👁 دیدم، علامت بزن');seenBtn.type='button';
  seenBtn.onclick=()=>{
   if(seen[key]||seen[t.id]){delete seen[key];delete seen[t.id]}else seen[key]=true;
   saveAll();render(true);openDetail(findTitle(detailKey),detailCache[key]||cached,false);
   toast(seen[key]?'به دیده‌ام اضافه شد.':'از دیده‌ام برداشته شد.');
  };
- const refreshBtn=el('button',null,'↻ تازه‌سازی جزئیات');refreshBtn.type='button';
+ const refreshBtn=el('button',null,'↻ تازه‌سازی');refreshBtn.type='button';
  refreshBtn.onclick=async()=>{
   refreshBtn.disabled=true;refreshBtn.textContent='در حال تازه‌سازی…';
   const nd=await enrichDetail(t,true);
   if(detailKey===t._k&&$('detailModal').classList.contains('open')){openDetail(findTitle(detailKey),nd,false);toast('جزئیات تازه شد.')}
  };
- const closeBtn=el('button',null,'بستن');closeBtn.type='button';closeBtn.onclick=()=>$('detailModal').classList.remove('open');
- act.append(seenBtn,refreshBtn,closeBtn);body.append(act);
- const delAct=el('div','actions'),delBtn=el('button','danger','🗑 حذف از کتابخانه');delBtn.type='button';
+ const delBtn=el('button','danger iconbtn','🗑');delBtn.type='button';delBtn.title='حذف از کتابخانه';delBtn.setAttribute('aria-label','حذف از کتابخانه');
  delBtn.onclick=()=>{pendingDelete=t;$('detailModal').classList.remove('open');
   $('delText').innerHTML='«<b dir="ltr">'+escapeHtml(t.title)+'</b>»'+(t.year?' ('+faDigits(t.year)+')':'')+' برای همیشه از فهرست حذف می‌شود و برنمی‌گردد.';
   $('delModal').classList.add('open')};
- delAct.append(delBtn);body.append(delAct);
+ act.append(seenBtn,refreshBtn,delBtn);body.append(act);
  $('detailModal').classList.add('open');
  if(!t.summaryFa&&(!cached||!cached.done||!cached.summaryFa)){
   enrichDetail(t,false).then(nd=>{
@@ -703,6 +718,8 @@ $('list').addEventListener('click',e=>{
  openDetail(findTitle(card.dataset.open));
 });
 $('detailModal').addEventListener('click',e=>{if(e.target.id==='detailModal')$('detailModal').classList.remove('open')});
+$('detailCloseTop').onclick=()=>$('detailModal').classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
 $('delNo').onclick=()=>{$('delModal').classList.remove('open');pendingDelete=null};
 $('delYes').onclick=()=>{
  if(!pendingDelete)return;
