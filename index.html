@@ -85,10 +85,10 @@ svg.ic{width:16px;height:16px;flex:none;vertical-align:-3px}
 .links a{display:flex;align-items:center;height:2.75rem;padding:0 1rem;border-radius:.9rem;background:rgba(255,255,255,.1);color:var(--text);text-decoration:none;font-weight:700}
 .sheet h4{margin:1.25rem 0 .5rem;font-weight:800}
 .ratings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;direction:ltr}
-.rating{background:var(--bg);border:1px solid var(--border);border-radius:1rem;padding:.65rem .25rem;text-align:center;min-width:0;min-height:4.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem}
+.rating{background:var(--bg);border:1px solid var(--border);border-radius:1rem;padding:.65rem .25rem;text-align:center;min-width:0;width:100%;height:4.6rem;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;overflow:hidden}
 .rating b{color:var(--accent);direction:ltr;display:block;font-size:1.05rem;white-space:nowrap;line-height:1.2}
 .rating.empty b{color:var(--dim)}
-.rating span{font-size:.68rem;color:var(--dim);direction:ltr;display:block;line-height:1.25}
+.rating span{font-size:.62rem;color:var(--dim);direction:ltr;display:block;line-height:1.25;white-space:nowrap}
 .chip.genre{background:var(--bg);border:1px solid var(--border);font-size:.85rem;padding:.3rem .8rem}
 .summary{line-height:2;color:var(--text);margin:0}
 .src{font-size:.75rem;color:var(--dim);margin-top:.5rem}
@@ -689,7 +689,7 @@ function openDetail(t,detail,loading){
  (t.links||[]).forEach((l,i)=>{const a=el('a',null,'🔗 پست اینستاگرام'+(t.links.length>1?' '+fa(i+1):''));a.target='_blank';a.rel='noopener';a.href=l;links.append(a)});
  if(links.children.length)body.append(links);
  const act=el('div','actions detail-actions');
- const seenBtn=el('button',isSeen?'on':'',isSeen?'✓ دیده‌ام':'👁 دیدم، علامت بزن');seenBtn.type='button';
+ const seenBtn=el('button',isSeen?'on':'','دیده‌ام');seenBtn.type='button';
  seenBtn.onclick=()=>{
   if(seen[key]||seen[t.id]){delete seen[key];delete seen[t.id]}else seen[key]=true;
   saveAll();render(true);openDetail(findTitle(detailKey),detailCache[key]||cached,false);
@@ -736,8 +736,12 @@ function addTitle(t){
  if(duplicate){toast('این عنوان از قبل در فهرست هست.');return false}
  deleted.delete(k);
  added.push(t);saveAll();rebuildCatalog();render();toast('«'+t.title+'» اضافه شد.');
- // جزئیات فیلم تازه زنده گرفته و کش می‌شود؛ اگر شبکه جواب نداد، افزودن سر جایش می‌ماند.
- if(t.imdbId&&!t.summaryFa)enrichDetail(t,false).catch(()=>{});
+ // نمره‌ها و جزئیات فیلم تازه زنده گرفته و روی خود عنوان ذخیره می‌شود؛ اگر شبکه جواب نداد، افزودن سر جایش می‌ماند.
+ if(t.imdbId)enrichDetail(t,true).then(d=>{
+  const m=mergedDetail(t,d);
+  const got=m.ratings.filter(r=>r.score);
+  if(got.length){t.ratings=got;const im=got.find(r=>r.source==='IMDb');if(im&&t.rating==null){const v=parseFloat(im.score);if(isFinite(v))t.rating=v}saveAll();rebuildCatalog();render(true)}
+ }).catch(()=>{});
  return true;
 }
 /* sync-core:start */
@@ -1080,8 +1084,9 @@ async function imdbSearch(){
     const sh=x.show;if(!sh)return;
     const imdbId=sh.externals&&sh.externals.imdb?sh.externals.imdb:null;
     const key=imdbId||('tv:'+sh.name.toLowerCase());
-    results.set(key,{title:sh.name,year:sh.premiered?Number(sh.premiered.slice(0,4)):null,
-     type:'series',imdbId:imdbId,poster:sh.image?sh.image.medium:null,
+    const prevTv=results.get(key);
+    results.set(key,{title:sh.name,faTitle:prevTv?prevTv.faTitle||null:null,year:sh.premiered?Number(sh.premiered.slice(0,4)):(prevTv?prevTv.year:null),
+     type:'series',imdbId:imdbId,rating:prevTv&&prevTv.rating!=null?prevTv.rating:null,poster:sh.image?sh.image.medium:(prevTv?prevTv.poster:null),
      desc:(sh.genres||[]).join('، ')});
    });
   }).catch(()=>{searchErrors++}));
