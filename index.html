@@ -560,7 +560,10 @@ function needsEnrich(t,cached){
  if(cached&&ratingsComplete(cached.ratings)&&cached.summaryFa)return false;
  if(!cached)return true;
  if(!cached.attemptedAt)return true; // کش قدیمیِ ناقص: دوباره تلاش کن
- return Date.now()-cached.attemptedAt>10*60*1000&&!ratingsComplete(cached.ratings);
+ if(cached.v!==2)return true; // کش نسخه قبلی که منبع زنده نمره IMDb را نداشت: حتماً دوباره تلاش کن
+ const hasImdb=(cached.ratings||[]).some(r=>r&&r.score&&criticName(r.source)==='IMDb')||t.rating!=null;
+ // اگر هنوز نمره IMDb نداریم، زودتر دوباره تلاش کن؛ برای بقیه نمره‌ها همان فاصله ۱۰ دقیقه‌ای
+ return Date.now()-cached.attemptedAt>(hasImdb?10*60*1000:60*1000)&&!ratingsComplete(cached.ratings);
 }
 async function resolveImdbId(t){
  if(/^tt\d+$/.test(t.imdbId||''))return t.imdbId;
@@ -571,6 +574,17 @@ async function resolveImdbId(t){
   const hit=hits.find(r=>!t.year||!r[2]||Number(r[2])===Number(t.year))||hits[0];
   if(hit&&hit[4])return hit[4];
  }catch(e){}
+ // سریال‌ها: TVmaze شناسه IMDb را دارد، حتی وقتی عنوان در ایندکس آفلاین نیست (مثل سریال‌های کره‌ای)
+ if(t.type!=='film'){
+  try{
+   const list=await fetchJsonRetry('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(t.title||''),2);
+   const cands=(list||[]).map(x=>x.show).filter(sh=>sh&&sh.externals&&/^tt\d+$/.test(sh.externals.imdb||''));
+   const exact=cands.filter(sh=>normalize(sh.name)===nt);
+   const pool=exact.length?exact:cands;
+   const hit=pool.find(sh=>!t.year||!sh.premiered||Math.abs(Number(sh.premiered.slice(0,4))-Number(t.year))<=1);
+   if(hit)return hit.externals.imdb;
+  }catch(e){}
+ }
  try{
   const lang=/[\u0600-\u06FF]/.test(t.title||'')?'fa':'en';
   const srj=await fetchJsonRetry('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(t.title||'')+'&language='+lang+'&uselang='+lang+'&limit=10&format=json&origin=*',2);
@@ -585,7 +599,7 @@ async function resolveImdbId(t){
    if(!imdbId||!/^tt\d+$/.test(imdbId))continue;
    const p31=(e.claims&&e.claims.P31||[]).map(c=>c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value&&c.mainsnak.datavalue.value.id);
    const desc=x.description||'';
-   if(!p31.includes('Q11424')&&!p31.includes('Q5398426')&&!/\bfilm\b|television series|TV series/i.test(desc))continue;
+   if(!p31.includes('Q11424')&&!p31.includes('Q5398426')&&!p31.includes('Q1259759')&&!/\bfilm\b|television series|TV series|miniseries|animated series|web series/i.test(desc))continue;
    const date=claim(e,'P577')||claim(e,'P580');
    const year=date&&date.time?Number(String(date.time).replace('+','').slice(0,4)):null;
    if(t.year&&year&&Math.abs(year-Number(t.year))>1)continue;
@@ -601,8 +615,18 @@ async function indexRating(imdbId){
   return row&&row[5]!=null?Number(row[5]):null;
  }catch(e){return null}
 }
+// نمره IMDb زنده برای هر شناسه‌ای، حتی عنوان‌هایی که در ایندکس آفلاین ۱۴هزارتایی نیستند.
+// منبع: پروکسی آزاد Agregarr روی دیتاست رسمی غیرتجاری IMDb (بدون کلید، CORS دارد).
+async function liveImdbRating(imdbId){
+ try{
+  const data=await fetchJsonRetry('https://api.agregarr.org/api/ratings?id='+encodeURIComponent(imdbId),2);
+  const row=Array.isArray(data)?data.find(r=>r&&r.imdbId===imdbId)||data[0]:null;
+  const v=row&&row.rating!=null?Number(row.rating):null;
+  return v!=null&&isFinite(v)&&v>0&&v<=10?v:null;
+ }catch(e){return null}
+}
 function syncAddedDetail(t,d){
- const entry=added.find(x=>x===t||keyOf(x)===keyOf(t)||(t.imdbId&&x.imdbId===t.imdbId));
+ const entry=added.find(x=>x===t)||added.find(x=>keyOf(x)===keyOf(t)||(t.imdbId&&x.imdbId===t.imdbId));
  if(!entry)return;
  if(t.imdbId&&!entry.imdbId)entry.imdbId=t.imdbId;
  const m=mergedDetail(entry,d);
@@ -634,13 +658,21 @@ async function enrichDetailInner(t,force){
   if(imdb){t.imdbId=imdb;networkTried=true}
  }
  if(imdb&&!d.ratings.some(r=>criticName(r.source)==='IMDb')){
-  const ir=await indexRating(imdb);
+  // اول ایندکس آفلاین (فوری)، بعد منبع زنده؛ عنوان‌های خارج از ایندکس هم نمره IMDb می‌گیرند
+  let ir=await indexRating(imdb);
+  if(ir==null||!isFinite(ir)){ir=await liveImdbRating(imdb);networkTried=true}
   if(ir!=null&&isFinite(ir))d.ratings.unshift({source:'IMDb',score:ir.toFixed(1)+'/10'});
  }
  if(imdb&&!ratingsComplete(d.ratings)){
   try{
-   const wd=await wikidataByImdb(imdb,d);
+   let wd=await wikidataByImdb(imdb,d);
    networkTried=true;
+   // ویکیدیتا گاهی موقتاً محدود می‌شود؛ اگر نمره منتقدان نیامد یک بار دیگر تلاش کن
+   if(!ratingsComplete(d.ratings)){
+    await new Promise(res=>setTimeout(res,1200));
+    const wd2=await wikidataByImdb(imdb,d).catch(()=>null);
+    if(wd2)wd=wd2;
+   }
    if(wd){faArticle=wd.faArticle;enArticle=wd.enArticle}else networkFailed=true;
   }catch(e){networkFailed=true}
  }else if(imdb&&!d.summaryFa){
@@ -687,6 +719,7 @@ async function enrichDetailInner(t,force){
  }
  d.networkFailed=networkFailed&&!d.summaryFa&&!d.ratings.length;
  d.done=ratingsComplete(d.ratings)&&!!d.summaryFa;
+ d.v=2;
  d.attemptedAt=Date.now();
  detailCache[keyOf(t)]=d;
  if(keyOf(t)!==key)detailCache[key]=d;
@@ -1282,7 +1315,9 @@ async function backfillAddedRatings(){
  for(const t of [...added]){
   const cached=detailCache[keyOf(t)];
   if(ratingsComplete(t.ratings))continue;
-  if(cached&&cached.attemptedAt&&Date.now()-cached.attemptedAt<10*60*1000)continue;
+  // کش نسخه قبلی یا عنوان بدون نمره IMDb حتماً ترمیم شود؛ بقیه با فاصله ۱۰ دقیقه‌ای
+  const hasImdb=t.rating!=null||(t.ratings||[]).some(r=>r&&r.score&&criticName(r.source)==='IMDb');
+  if(cached&&cached.v===2&&hasImdb&&cached.attemptedAt&&Date.now()-cached.attemptedAt<10*60*1000)continue;
   try{await enrichDetail(t,false)}catch(e){}
  }
  rebuildCatalog();render(true);
